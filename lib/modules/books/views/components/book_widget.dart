@@ -105,34 +105,7 @@ class _BookWidgetState extends State<BookWidget> {
         ),
       );
 
-  Widget _spriteItemBuilder(String src) {
-    final Image image = Image.network(src);
-    final Completer<ui.Image> completer = Completer<ui.Image>();
-    image.image.resolve(ImageConfiguration.empty).addListener(
-          ImageStreamListener(
-            (ImageInfo info, _) => completer.complete(info.image),
-          ),
-        );
-
-    return FutureBuilder<ui.Image>(
-      future: completer.future,
-      builder: (BuildContext context, AsyncSnapshot<ui.Image> snapshot) {
-        if (snapshot.hasData) {
-          return Container(
-            margin: const EdgeInsets.only(right: 5),
-            child: WebImage(
-              src,
-              fit: BoxFit.none,
-              width: snapshot.data?.width.toDouble(),
-              backgroundColor: Colors.transparent,
-              borderColor: Colors.transparent,
-            ),
-          );
-        }
-        return Container(width: 32);
-      },
-    );
-  }
+  Widget _spriteItemBuilder(String src) => _SpriteImage(src);
 
   Widget _name() {
     if (expandedView) {
@@ -302,4 +275,81 @@ class _BookWidgetState extends State<BookWidget> {
       );
 
   void _toggleView() => setState(() => expandedView = !expandedView);
+}
+
+/// Loads a book sprite once to measure its natural width, then renders it
+/// with [WebImage].
+///
+/// The sprite used to be resolved inline in [_BookWidgetState._spriteItemBuilder],
+/// which attached a new [ImageStreamListener] on every build without ever
+/// removing it, leaking one listener per rebuild, and a failed download left
+/// the [Completer] pending forever because no error handler was registered.
+class _SpriteImage extends StatefulWidget {
+  const _SpriteImage(this.src);
+
+  final String src;
+
+  @override
+  State<_SpriteImage> createState() => _SpriteImageState();
+}
+
+class _SpriteImageState extends State<_SpriteImage> {
+  late ImageStream _stream;
+  late ImageStreamListener _listener;
+  late Future<ui.Image?> _imageFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolve();
+  }
+
+  void _resolve() {
+    final Completer<ui.Image?> completer = Completer<ui.Image?>();
+    _listener = ImageStreamListener(
+      (ImageInfo info, _) {
+        if (!completer.isCompleted) completer.complete(info.image);
+      },
+      onError: (_, __) {
+        if (!completer.isCompleted) completer.complete(null);
+      },
+    );
+    _stream = Image.network(widget.src).image.resolve(ImageConfiguration.empty);
+    _stream.addListener(_listener);
+    _imageFuture = completer.future;
+  }
+
+  @override
+  void didUpdateWidget(_SpriteImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.src == widget.src) return;
+    _stream.removeListener(_listener);
+    setState(_resolve);
+  }
+
+  @override
+  void dispose() {
+    _stream.removeListener(_listener);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<ui.Image?>(
+        future: _imageFuture,
+        builder: (BuildContext context, AsyncSnapshot<ui.Image?> snapshot) {
+          if (snapshot.data != null) {
+            return Container(
+              margin: const EdgeInsets.only(right: 5),
+              child: WebImage(
+                widget.src,
+                fit: BoxFit.none,
+                width: snapshot.data?.width.toDouble(),
+                backgroundColor: Colors.transparent,
+                borderColor: Colors.transparent,
+              ),
+            );
+          }
+          return Container(width: 32);
+        },
+      );
 }
