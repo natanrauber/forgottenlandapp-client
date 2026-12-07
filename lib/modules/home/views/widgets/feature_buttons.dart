@@ -148,7 +148,7 @@ class FeatureButtons {
   GridButtonModel _creatures() => GridButtonModel(
         enabled: _isEnabled('Creatures'),
         name: 'Creatures',
-        icon: FontAwesomeIcons.bookOpen,
+        icon: FontAwesomeIcons.paw,
         resizeBy: -2,
         onTap: () => Get.toNamed<dynamic>(Routes.creatures.name),
       );
