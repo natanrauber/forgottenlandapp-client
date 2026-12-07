@@ -66,6 +66,7 @@ flutter:
   assets:
     - assets/
     - assets/creatures/
+    - assets/library/
     - assets/icons/
     - assets/icons/battleye_type/
     - assets/icons/location/

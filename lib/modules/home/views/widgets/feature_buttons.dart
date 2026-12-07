@@ -44,6 +44,7 @@ class FeatureButtons {
   List<GridButtonModel> get library => <GridButtonModel>[
         _books(),
         _npcs(),
+        _library(),
         _about(),
       ];
 
@@ -142,6 +143,14 @@ class FeatureButtons {
         shortName: 'Transcripts',
         icon: CupertinoIcons.doc_text_fill,
         onTap: () => Get.toNamed<dynamic>(Routes.npcs.name),
+      );
+
+  GridButtonModel _library() => GridButtonModel(
+        enabled: _isEnabled('Library'),
+        name: 'Library',
+        icon: FontAwesomeIcons.bookOpen,
+        resizeBy: -2,
+        onTap: () => Get.toNamed<dynamic>(Routes.library.name),
       );
 
   GridButtonModel _about() => GridButtonModel(
