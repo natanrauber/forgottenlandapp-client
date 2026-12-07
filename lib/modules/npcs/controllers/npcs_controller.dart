@@ -21,15 +21,23 @@ class NpcsController extends Controller {
     if (_rawList.isNotEmpty) return null;
 
     isLoading.value = true;
+    // Clear a stale error (e.g. from a failed transcript load) so the
+    // page's "Try again" action can actually recover the list.
+    response = MyHttpResponse();
 
-    final String raw = await rootBundle.loadString('assets/npcs/npc_list.json');
-    final List<dynamic> data = jsonDecode(raw) as List<dynamic>;
-    for (final dynamic e in data) {
-      if (e is Map<String, dynamic>) _rawList.add(NPC.fromJson(e));
+    try {
+      final String raw = await rootBundle.loadString('assets/npcs/npc_list.json');
+      final List<dynamic> data = jsonDecode(raw) as List<dynamic>;
+      for (final dynamic e in data) {
+        if (e is Map<String, dynamic>) _rawList.add(NPC.fromJson(e));
+      }
+
+      filterList();
+    } catch (_) {
+      response = MyHttpResponse(statusCode: 500);
+    } finally {
+      isLoading.value = false;
     }
-
-    filterList();
-    isLoading.value = false;
     return response;
   }
 
@@ -37,11 +45,17 @@ class NpcsController extends Controller {
     if (isLoadingNpc.value) return null;
 
     isLoadingNpc.value = true;
-    final String name = npc.name?.replaceAll(' ', '_') ?? '';
-    final String raw = await rootBundle.loadString('assets/npcs/text/Rookgaard/$name.txt');
-    npc.updateFromJson(<String, dynamic>{'data': raw});
-
-    isLoadingNpc.value = false;
+    try {
+      final String name = npc.name?.replaceAll(' ', '_') ?? '';
+      final String raw = await rootBundle.loadString('assets/npcs/text/Rookgaard/$name.txt');
+      npc.updateFromJson(<String, dynamic>{'data': raw});
+    } catch (_) {
+      // A missing asset must never leave the row stuck on a spinner with
+      // retries disabled: report the failure and always reset the flag.
+      response = MyHttpResponse(statusCode: 500);
+    } finally {
+      isLoadingNpc.value = false;
+    }
     return response;
   }
 

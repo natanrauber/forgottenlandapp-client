@@ -49,6 +49,8 @@ dependencies:
   flutter_dotenv: ^6.0.0
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   flutter_launcher_icons: ^0.14.4
   lints: ^5.0.0
 
@@ -68,6 +70,7 @@ flutter:
     - assets/books/
     - assets/creatures/
     - assets/npcs/
+    - assets/npcs/text/Rookgaard/
     - assets/icons/
     - assets/icons/battleye_type/
     - assets/icons/location/
