@@ -14,10 +14,27 @@ class CreaturesPage extends StatefulWidget {
   State<CreaturesPage> createState() => _CreaturesPageState();
 }
 
-class _CreaturesPageState extends State<CreaturesPage> {
+class _CreaturesPageState extends State<CreaturesPage>
+    with SingleTickerProviderStateMixin {
   CreatureController creatureCtrl = Get.find<CreatureController>();
 
   Timer searchTimer = Timer(Duration.zero, () {});
+  late TabController tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    tabController = TabController(
+      length: CreatureController.categories.length,
+      vsync: this,
+    );
+  }
+
+  @override
+  void dispose() {
+    tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => AppPage(
@@ -29,6 +46,8 @@ class _CreaturesPageState extends State<CreaturesPage> {
             _title(),
             _divider(),
             _searchBar(),
+            const SizedBox(height: 10),
+            _categoryTabs(),
             const SizedBox(height: 10),
             _body(),
           ],
@@ -57,6 +76,19 @@ class _CreaturesPageState extends State<CreaturesPage> {
             () => creatureCtrl.filterList(),
           );
         },
+      );
+
+  Widget _categoryTabs() => TabBar(
+        controller: tabController,
+        isScrollable: true,
+        labelColor: AppColors.primary,
+        unselectedLabelColor: AppColors.textSecondary,
+        indicatorColor: AppColors.primary,
+        onTap: (int index) => creatureCtrl
+            .selectCategory(CreatureController.categories[index]),
+        tabs: CreatureController.categories
+            .map((String category) => Tab(text: category))
+            .toList(),
       );
 
   Widget _body() => Obx(
