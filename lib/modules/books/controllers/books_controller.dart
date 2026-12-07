@@ -1,17 +1,14 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:forgottenlandapp_adapters/adapters.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
-import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../core/controller.dart';
-import '../../../main.dart';
-import 'package:forgottenlandapp_designsystem/designsystem.dart';
 
 class BooksController extends Controller {
-  BooksController(this.httpClient);
-
-  final IHttpClient httpClient;
-
   final List<Book> _rawList = <Book>[];
   RxList<Book> books = <Book>[].obs;
   MyHttpResponse response = MyHttpResponse();
@@ -24,12 +21,10 @@ class BooksController extends Controller {
 
     isLoading.value = true;
 
-    response = await httpClient.get('${env[EnvVar.pathForgottenLandApi]}/books');
-
-    if (response.success && response.dataAsMap['data'] is List) {
-      for (final dynamic e in response.dataAsMap['data'] as List<dynamic>) {
-        if (e is Map<String, dynamic>) _rawList.add(Book.fromJson(e));
-      }
+    final String raw = await rootBundle.loadString('assets/books/book_entries.json');
+    final List<dynamic> data = jsonDecode(raw) as List<dynamic>;
+    for (final dynamic e in data) {
+      if (e is Map<String, dynamic>) _rawList.add(Book.fromJson(e));
     }
 
     filterList();
