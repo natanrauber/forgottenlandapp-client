@@ -1,17 +1,14 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:forgottenlandapp_adapters/adapters.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
-import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../core/controller.dart';
-import '../../../main.dart';
 
 class NpcsController extends Controller {
-  NpcsController(this.httpClient);
-
-  final IHttpClient httpClient;
-
   final List<NPC> _rawList = <NPC>[];
   RxList<NPC> npcs = <NPC>[].obs;
   MyHttpResponse response = MyHttpResponse();
@@ -24,16 +21,23 @@ class NpcsController extends Controller {
     if (_rawList.isNotEmpty) return null;
 
     isLoading.value = true;
-    response = await httpClient.get('${env[EnvVar.pathForgottenLandApi]}/npcs');
+    // Clear a stale error (e.g. from a failed transcript load) so the
+    // page's "Try again" action can actually recover the list.
+    response = MyHttpResponse();
 
-    if (response.success && response.dataAsMap['data'] is List) {
-      for (final dynamic e in response.dataAsMap['data'] as List<dynamic>) {
+    try {
+      final String raw = await rootBundle.loadString('assets/npcs/npc_list.json');
+      final List<dynamic> data = jsonDecode(raw) as List<dynamic>;
+      for (final dynamic e in data) {
         if (e is Map<String, dynamic>) _rawList.add(NPC.fromJson(e));
       }
-    }
 
-    filterList();
-    isLoading.value = false;
+      filterList();
+    } catch (_) {
+      response = MyHttpResponse(statusCode: 500);
+    } finally {
+      isLoading.value = false;
+    }
     return response;
   }
 
@@ -41,11 +45,17 @@ class NpcsController extends Controller {
     if (isLoadingNpc.value) return null;
 
     isLoadingNpc.value = true;
-    response = await httpClient.get('${env[EnvVar.pathForgottenLandApi]}/npcs/${npc.name?.replaceAll(' ', '_')}');
-
-    if (response.success) npc.updateFromJson(response.dataAsMap);
-
-    isLoadingNpc.value = false;
+    try {
+      final String name = npc.name?.replaceAll(' ', '_') ?? '';
+      final String raw = await rootBundle.loadString('assets/npcs/text/Rookgaard/$name.txt');
+      npc.updateFromJson(<String, dynamic>{'data': raw});
+    } catch (_) {
+      // A missing asset must never leave the row stuck on a spinner with
+      // retries disabled: report the failure and always reset the flag.
+      response = MyHttpResponse(statusCode: 500);
+    } finally {
+      isLoadingNpc.value = false;
+    }
     return response;
   }
 

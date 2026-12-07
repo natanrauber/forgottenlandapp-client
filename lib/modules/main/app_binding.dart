@@ -39,8 +39,8 @@ class AppBinding implements Bindings {
     Get.put(BazaarController(httpClient: _httpClient, worldsCtrl: Get.find<WorldsController>()));
     Get.put(SettingsController(_httpClient));
     Get.put(LiveStreamsController(_httpClient));
-    Get.put(BooksController(_httpClient));
-    Get.put(NpcsController(_httpClient));
+    Get.put(BooksController());
+    Get.put(NpcsController());
     Get.put(CreatureController());
   }
 }
