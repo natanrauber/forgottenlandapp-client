@@ -73,7 +73,11 @@ class HighscoresController extends Controller {
 
     pageCtrl.value = newPage ? pageCtrl.value + 1 : 1;
     if (!newPage) loadedAll = false.obs;
-    if (pageCtrl.value > 20) return;
+    if (pageCtrl.value > 20) {
+      loadedAll.value = true;
+      isLoading.value = false;
+      return;
+    }
     if (pageCtrl.value == 1) rankLastUpdate = null;
     if (pageCtrl.value == 1) rawList.clear();
     if (pageCtrl.value == 1) filteredList.clear();
@@ -109,8 +113,12 @@ class HighscoresController extends Controller {
 
         _populateList(aux.list);
       } else {
-        pageCtrl = pageCtrl--;
-        return loadHighscores(newPage: newPage, resetTimer: false);
+        // Roll the page back so the next "load more" retries this page,
+        // and stop here: retrying immediately would hammer the API with
+        // no backoff until the 5-second guard trips.
+        pageCtrl.value = pageCtrl.value - 1;
+        isLoading.value = false;
+        return;
       }
     } catch (e) {
       customPrint(e, color: PrintColor.red);
