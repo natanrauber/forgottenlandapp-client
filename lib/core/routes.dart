@@ -8,6 +8,7 @@ import '../modules/books/views/books_page.dart';
 import '../modules/character/character.dart';
 import '../modules/highscores/highscores.dart';
 import '../modules/home/home.dart';
+import '../modules/creatures/views/creatures_page.dart';
 import '../modules/live_streams/views/live_streams_page.dart';
 import '../modules/npcs/views/npcs_page.dart';
 import '../modules/online/online.dart';
@@ -33,6 +34,7 @@ class Routes {
   static final MyPage guild = MyPage('/guild', AboutPage());
   static final MyPage highscores = MyPage('/highscores', const HighscoresPage());
   static final MyPage home = MyPage('/home', HomePage());
+  static final MyPage creatures = MyPage('/creatures', CreaturesPage());
   static final MyPage livestreams = MyPage('/livestreams', LiveStreamsPage());
   static final MyPage login = MyPage('/login', LoginPage());
   static final MyPage npcs = MyPage('/npcs', NpcsPage());
@@ -47,6 +49,7 @@ class Routes {
       guild,
       highscores,
       home,
+      creatures,
       livestreams,
       login,
       npcs,
