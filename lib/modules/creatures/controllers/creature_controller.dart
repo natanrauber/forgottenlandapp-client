@@ -11,7 +11,7 @@ import '../models/creature_entry.dart';
 class CreatureController extends Controller {
   static const List<String> categories = <String>[
     'All',
-    'Creatures',
+    'Normal',
     'Bosses',
     'Quest',
     'Inaccessible',
