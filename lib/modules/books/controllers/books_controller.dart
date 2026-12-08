@@ -20,15 +20,26 @@ class BooksController extends Controller {
     if (_rawList.isNotEmpty) return null;
 
     isLoading.value = true;
+    // Clear a stale error (e.g. from a failed asset load) so the
+    // page's "Try again" action can actually recover the list.
+    response = MyHttpResponse();
 
-    final String raw = await rootBundle.loadString('assets/books/book_entries.json');
-    final List<dynamic> data = jsonDecode(raw) as List<dynamic>;
-    for (final dynamic e in data) {
-      if (e is Map<String, dynamic>) _rawList.add(Book.fromJson(e));
+    try {
+      final String raw =
+          await rootBundle.loadString('assets/books/book_entries.json');
+      final List<dynamic> data = jsonDecode(raw) as List<dynamic>;
+      for (final dynamic e in data) {
+        if (e is Map<String, dynamic>) _rawList.add(Book.fromJson(e));
+      }
+
+      filterList();
+    } catch (_) {
+      // A missing or malformed asset must never leave the page stuck on
+      // a spinner: report the failure and always reset the flag.
+      response = MyHttpResponse(statusCode: 500);
+    } finally {
+      isLoading.value = false;
     }
-
-    filterList();
-    isLoading.value = false;
     return response;
   }
 
