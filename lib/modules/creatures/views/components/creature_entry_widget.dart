@@ -5,6 +5,7 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../../main.dart';
+import '../../../../utils/utils.dart';
 import '../../controllers/creature_controller.dart';
 import '../../models/creature_entry.dart';
 
@@ -117,17 +118,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
 
   String get _resultText {
     final String filter = creatureCtrl.searchController.text;
-    String result = widget.entry.text ?? '';
-    if (filter.isEmpty) return result;
-    result = result.replaceAll(filter, '<primary>$filter<primary>');
-    result = result.replaceAll(filter.toLowerCase(), '<primary>${filter.toLowerCase()}<primary>');
-    result = result.replaceAll(filter.toUpperCase(), '<primary>${filter.toUpperCase()}<primary>');
-    result = result.replaceAll(
-      filter.substring(0, 1).toUpperCase() + filter.substring(1).toLowerCase(),
-      '<primary>${filter.substring(0, 1).toUpperCase() + filter.substring(1).toLowerCase()}<primary>',
-    );
-    result = result.replaceAll('<primary><primary>', '<primary>');
-    return result;
+    return highlightSearchMatches(widget.entry.text ?? '', filter);
   }
 
   Widget _toggleViewButton() => ClickableContainer(
