@@ -64,7 +64,7 @@ class _BooksPageState extends State<BooksPage> {
           if (booksCtrl.isLoading.value) return _loading();
           if (booksCtrl.response.error) {
             return ErrorBuilder(
-              'Internal server error',
+              'Could not load the list',
               reloadButtonText: 'Try again',
               onTapReload: booksCtrl.getAll,
             );

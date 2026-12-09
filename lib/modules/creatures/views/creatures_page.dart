@@ -96,7 +96,7 @@ class _CreaturesPageState extends State<CreaturesPage>
           if (creatureCtrl.isLoading.value) return _loading();
           if (creatureCtrl.response.error) {
             return ErrorBuilder(
-              'Internal server error',
+              'Could not load the list',
               reloadButtonText: 'Try again',
               onTapReload: creatureCtrl.getAll,
             );
