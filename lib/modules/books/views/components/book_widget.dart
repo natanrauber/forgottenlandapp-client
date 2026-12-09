@@ -9,6 +9,7 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../../main.dart';
+import '../../../../utils/utils.dart';
 import '../../controllers/books_controller.dart';
 
 class BookWidget extends StatefulWidget {
@@ -171,15 +172,7 @@ class _BookWidgetState extends State<BookWidget> {
     String result = widget.book.description ?? '';
     if (filter.isEmpty) return result;
     if (widget.book.text == null) return result;
-    result = result.replaceAll(filter, '<primary>$filter<primary>');
-    result = result.replaceAll(filter.toLowerCase(), '<primary>${filter.toLowerCase()}<primary>');
-    result = result.replaceAll(filter.toUpperCase(), '<primary>${filter.toUpperCase()}<primary>');
-    result = result.replaceAll(
-      filter.substring(0, 1).toUpperCase() + filter.substring(1).toLowerCase(),
-      '<primary>${filter.substring(0, 1).toUpperCase() + filter.substring(1).toLowerCase()}<primary>',
-    );
-    result = result.replaceAll('<primary><primary>', '<primary>');
-    return result;
+    return highlightSearchMatches(result, filter);
   }
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
@@ -202,15 +195,7 @@ class _BookWidgetState extends State<BookWidget> {
     String result = widget.book.text ?? '';
     if (filter.isEmpty) return result;
     if (widget.book.text == null) return result;
-    result = result.replaceAll(filter, '<primary>$filter<primary>');
-    result = result.replaceAll(filter.toLowerCase(), '<primary>${filter.toLowerCase()}<primary>');
-    result = result.replaceAll(filter.toUpperCase(), '<primary>${filter.toUpperCase()}<primary>');
-    result = result.replaceAll(
-      filter.substring(0, 1).toUpperCase() + filter.substring(1).toLowerCase(),
-      '<primary>${filter.substring(0, 1).toUpperCase() + filter.substring(1).toLowerCase()}<primary>',
-    );
-    result = result.replaceAll('<primary><primary>', '<primary>');
-    return result;
+    return highlightSearchMatches(result, filter);
   }
 
   Widget _locations() => Column(
