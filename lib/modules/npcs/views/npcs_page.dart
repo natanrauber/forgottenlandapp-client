@@ -64,7 +64,7 @@ class _NpcsPageState extends State<NpcsPage> {
           if (npcsCtrl.isLoading.value) return _loading();
           if (npcsCtrl.response.error) {
             return ErrorBuilder(
-              'Internal server error',
+              'Could not load the list',
               reloadButtonText: 'Try again',
               onTapReload: npcsCtrl.getAll,
             );
