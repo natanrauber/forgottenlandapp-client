@@ -36,6 +36,14 @@ class WorldsController extends Controller {
       }
     }
 
+    // MOCK PREVIEW ONLY — if the worlds API did not answer, add a few real
+    // world names so the Events world filter has options to try.
+    if (list.length == 1) {
+      for (final String name in <String>['Antica', 'Belobra', 'Calmera', 'Damora']) {
+        list.add(World(name: name));
+      }
+    }
+
     isLoading.value = false;
     return response;
   }
