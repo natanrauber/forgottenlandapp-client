@@ -14,6 +14,7 @@ import '../../main.dart';
 import '../bazaar/controllers/bazaar_controller.dart';
 import '../books/controllers/books_controller.dart';
 import '../creatures/controllers/creature_controller.dart';
+import '../events/controllers/events_controller.dart';
 import '../live_streams/controllers/live_streams_controller.dart';
 import '../npcs/controllers/npcs_controller.dart';
 import '../settings/controllers/settings_controller.dart';
@@ -36,6 +37,7 @@ class AppBinding implements Bindings {
     Get.put(GuildsController(_httpClient));
     Get.put(OnlineController(_httpClient));
     Get.put(HighscoresController(_databaseClient, _httpClient));
+    Get.put(EventsController(_httpClient));
     Get.put(BazaarController(httpClient: _httpClient, worldsCtrl: Get.find<WorldsController>()));
     Get.put(SettingsController(_httpClient));
     Get.put(CreatureController());
