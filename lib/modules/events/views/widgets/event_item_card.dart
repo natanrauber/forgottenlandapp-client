@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
@@ -22,34 +21,10 @@ class EventItemCard extends StatelessWidget {
   final CharacterController characterCtrl;
   final EventsController eventsCtrl;
 
-  /// One color per event type, used consistently for the accent bar, the
-  /// icon badge, the type label and the level delta, so the type is
-  /// readable at a glance while scrolling.
-  Color get _typeColor {
-    switch (item.type) {
-      case 'advancement':
-        return AppColors.green;
-      case 'death':
-        return AppColors.red;
-      case 'regression':
-        return AppColors.yellow;
-      default:
-        return AppColors.textSecondary;
-    }
-  }
-
-  IconData get _typeIcon {
-    switch (item.type) {
-      case 'advancement':
-        return FontAwesomeIcons.arrowTrendUp;
-      case 'death':
-        return FontAwesomeIcons.skull;
-      case 'regression':
-        return FontAwesomeIcons.arrowTrendDown;
-      default:
-        return FontAwesomeIcons.circle;
-    }
-  }
+  /// The event's color, from the design system (EventStyle), used for the
+  /// accent bar, the badge, the type label and the level delta, so the type
+  /// is readable at a glance while scrolling.
+  Color get _typeColor => EventStyle.colorFor(item.type);
 
   /// Level change shown on the right: "+1" for advancements, "-1" for
   /// regressions, and the exp lost ("-70k exp") for deaths.
@@ -88,20 +63,9 @@ class EventItemCard extends StatelessWidget {
         ],
       );
 
-  Widget _iconBadge() => Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: _typeColor.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Center(
-          child: FaIcon(
-            _typeIcon,
-            color: _typeColor,
-            size: 18,
-          ),
-        ),
+  Widget _iconBadge() => StatusBadge(
+        icon: EventStyle.iconFor(item.type),
+        color: _typeColor,
       );
 
   Widget _infoColumn() => Column(
