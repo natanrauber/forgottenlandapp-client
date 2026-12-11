@@ -50,4 +50,8 @@ class EventEntry {
   }
 
   String get levelChange => '${previousLevel ?? ''} → ${level ?? ''}';
+
+  /// Signed level change: +1/+2 for advancements, -1 for regressions, 0 for
+  /// deaths (same level, exp lost instead).
+  int get levelDelta => (level ?? 0) - (previousLevel ?? 0);
 }
