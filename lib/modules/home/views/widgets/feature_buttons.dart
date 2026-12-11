@@ -32,6 +32,7 @@ class FeatureButtons {
         _rookmaster(),
         _expgained(),
         _onlineTime(),
+        _events(),
       ];
 
   List<GridButtonModel> get other => <GridButtonModel>[
@@ -96,6 +97,14 @@ class FeatureButtons {
           final String timeframe = highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
           return Get.toNamed<dynamic>('${Routes.highscores.name}/onlinetime/$timeframe');
         },
+      );
+
+  GridButtonModel _events() => GridButtonModel(
+        enabled: _isEnabled('Highscores'),
+        name: 'Events',
+        icon: CupertinoIcons.bell,
+        resizeBy: -2,
+        onTap: () => Get.toNamed<dynamic>(Routes.events.name),
       );
 
   GridButtonModel _onlineCharacters() => GridButtonModel(
