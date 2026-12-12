@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import '../../../core/controller.dart';
 import '../../../core/routes.dart';
 import '../../../main.dart';
+import '../../events/models/event_entry.dart';
 
 class HomeController extends Controller {
   HomeController(this.httpClient);
@@ -21,6 +22,8 @@ class HomeController extends Controller {
   RxList<HighscoresEntry> overviewRookmaster = <HighscoresEntry>[].obs;
   RxList<HighscoresEntry> overviewExperience = <HighscoresEntry>[].obs;
   RxList<HighscoresEntry> overviewOnline = <HighscoresEntry>[].obs;
+  RxList<EventEntry> latestEvents = <EventEntry>[].obs;
+  RxBool isLoadingLatestEvents = false.obs;
 
   Timer? timerOverview;
   Timer? timerNews;
@@ -68,6 +71,25 @@ class HomeController extends Controller {
     }
 
     return response;
+  }
+
+  /// Latest 5 events for the home "Latest events" card, from the same
+  /// endpoint as the Events page (first page, all worlds/types).
+  Future<void> getLatestEvents() async {
+    if (isLoadingLatestEvents.value) return;
+    isLoadingLatestEvents.value = true;
+    try {
+      final MyHttpResponse response = await httpClient.get(
+        '${env[EnvVar.pathForgottenLandApi]}/events/all/all/1',
+      );
+      if (response.success && response.dataAsMap['data'] is List<dynamic>) {
+        final List<dynamic> rows = response.dataAsMap['data'] as List<dynamic>;
+        latestEvents.value = rows.whereType<Map<String, dynamic>>().map(EventEntry.fromJson).take(5).toList();
+      }
+    } catch (e) {
+      customPrint(e, color: PrintColor.red);
+    }
+    isLoadingLatestEvents.value = false;
   }
 
   void runTimer() {

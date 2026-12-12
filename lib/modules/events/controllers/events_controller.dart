@@ -23,6 +23,9 @@ class EventsController extends Controller {
   RxBool loadedAll = false.obs;
 
   Future<void> loadEvents({bool newPage = false}) async {
+    // Re-entrancy guard: pull-to-refresh during an in-flight load would run
+    // a second load concurrently and duplicate every row (issue #22).
+    if (isLoading.value) return;
     pageCtrl.value = newPage ? pageCtrl.value + 1 : 1;
     if (!newPage) {
       loadedAll.value = false;
@@ -39,10 +42,12 @@ class EventsController extends Controller {
     if (_worldsCtrl.list.isEmpty) await _worldsCtrl.getWorlds();
 
     try {
+      // Send the world name in proper case, exactly as stored by the ETL
+      // (e.g. 'Antica'); only 'All' becomes the API's 'all' sentinel.
+      // Lowercasing the whole URL made the world filter never match (#21).
+      final String worldSegment = world.value.name == 'All' ? 'all' : (world.value.name ?? 'all');
       final MyHttpResponse response = await httpClient.get(
-        '${env[EnvVar.pathForgottenLandApi]}/events/${world.value.name}/${type.value}/$pageCtrl'
-            .toLowerCase()
-            .replaceAll(' ', ''),
+        '${env[EnvVar.pathForgottenLandApi]}/events/${Uri.encodeComponent(worldSegment)}/${type.value}/$pageCtrl',
       );
 
       if (response.statusCode == 204 || response.statusCode == 404) {
