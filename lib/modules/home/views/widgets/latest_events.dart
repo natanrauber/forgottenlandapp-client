@@ -120,13 +120,10 @@ class _LatestEventsState extends State<LatestEvents> {
           children: <Widget>[
             SizedBox(
               width: 20,
-              child: Text(
-                _iconFor(item.type),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 13,
-                  height: 17 / 13,
-                ),
+              child: Icon(
+                EventStyle.iconFor(item.type),
+                size: 15,
+                color: EventStyle.colorFor(item.type),
               ),
             ),
             const SizedBox(width: 2),
@@ -165,18 +162,6 @@ class _LatestEventsState extends State<LatestEvents> {
         ),
       );
 
-  String _iconFor(String? type) {
-    switch (type) {
-      case 'advancement':
-        return '📈';
-      case 'regression':
-        return '📉';
-      case 'death':
-        return '💀';
-      default:
-        return '•';
-    }
-  }
 
   String _valueText(EventEntry item) {
     if (item.type == 'death') return 'Lv ${item.level ?? ''}';
