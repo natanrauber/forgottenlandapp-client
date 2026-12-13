@@ -82,9 +82,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           width: 125,
           padding: const EdgeInsets.all(50),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );

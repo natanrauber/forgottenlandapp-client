@@ -1,6 +1,4 @@
-// Flutter imports:
-import 'package:flutter/material.dart';
-
-/// [dismiss keyboard]
-/// calls [unfocus()] on the focused widget that is using keyboard
-void dismissKeyboard(BuildContext context) => FocusScope.of(context).unfocus();
+// Centralized in the design system (2026-12-13 migration); this shim
+// keeps existing imports working with identical behavior.
+export 'package:forgottenlandapp_designsystem/designsystem.dart'
+    show dismissKeyboard;

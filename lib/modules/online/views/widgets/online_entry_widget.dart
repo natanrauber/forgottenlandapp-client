@@ -4,7 +4,6 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
-import '../../../../utils/utils.dart';
 import '../../../shared/views/widgets/other/blinking_circle.dart';
 import '../../../character/controllers/character_controller.dart';
 import '../../controllers/online_controller.dart';
