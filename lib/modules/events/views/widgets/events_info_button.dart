@@ -42,7 +42,10 @@ class EventsInfoButton extends StatelessWidget {
               'For example, dying, losing a level and advancing back on the '
               'same day may show as a death or as nothing at all, depending '
               'on the final experience. Multiple deaths in a day collapse '
-              'into a single entry.',
+              'into a single entry.\n\n'
+              'Death entries show the killer, assists and reason from the '
+              'character page when available; older deaths may not have '
+              'them.',
               style: TextStyle(
                 fontSize: 13,
                 height: 20 / 13,

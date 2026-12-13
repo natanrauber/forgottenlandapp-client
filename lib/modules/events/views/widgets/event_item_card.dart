@@ -75,8 +75,8 @@ class EventItemCard extends StatelessWidget {
           const SizedBox(height: 2),
           _infoLine(),
           _info(item.date ?? '', opacity: 0.5),
-          if (item.type == 'death' && (item.killer?.isNotEmpty ?? false))
-            _killerLine(),
+          if (item.type == 'death' && _deathReason.isNotEmpty)
+            _reasonLine(),
         ],
       );
 
@@ -127,12 +127,20 @@ class EventItemCard extends StatelessWidget {
         ),
       );
 
-  Widget _killerLine() => Padding(
+  /// Verbatim death reason from the character page (includes killer and
+  /// assists), falling back to the killer alone for older rows.
+  String get _deathReason {
+    if (item.reason?.isNotEmpty ?? false) return item.reason!;
+    if (item.killer?.isNotEmpty ?? false) return 'Killed by ${item.killer}';
+    return '';
+  }
+
+  Widget _reasonLine() => Padding(
         padding: const EdgeInsets.only(top: 2),
         child: BetterText(
-          'Killed by ${item.killer}',
+          _deathReason,
           selectable: false,
-          maxLines: 1,
+          maxLines: 2,
           style: TextStyle(
             fontSize: 12,
             color: AppColors.red.withValues(alpha: 0.8),
