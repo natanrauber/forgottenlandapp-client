@@ -54,7 +54,7 @@ class _AppHeaderState extends State<AppHeader> {
               focusColor: context.colors.onBrand.withValues(alpha: 0.18),
               hoverColor: context.colors.onBrand.withValues(alpha: 0.08),
               mouseCursor: SystemMouseCursors.click,
-              child: const ConstrainedBox(
+              child: ConstrainedBox(
                 constraints: BoxConstraints(minWidth: 44, minHeight: 44),
                 child: SvgImage(
                   asset: 'assets/svg/logo.svg',
