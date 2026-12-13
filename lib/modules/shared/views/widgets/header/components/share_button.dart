@@ -28,10 +28,11 @@ class _ShareButtonState extends State<ShareButton> {
         padding: const EdgeInsets.only(right: 10),
         child: PopupMenuButton<Widget>(
           tooltip: 'Share',
-          color: AppColors.bgPaper,
-          icon: const Icon(
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          color: context.colors.bgPaper,
+          icon: Icon(
             Icons.share,
-            color: AppColors.bgDefault,
+            color: context.colors.onBrand,
           ),
           itemBuilder: (_) => <PopupMenuEntry<Widget>>[
             _copyUrlButton(),
@@ -48,21 +49,21 @@ class _ShareButtonState extends State<ShareButton> {
 
   PopupMenuItem<Widget> _copyUrlButton() => PopupMenuItem<Widget>(
         onTap: appCtrl.copyUrl,
-        child: const MouseRegion(
+        child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
             children: <Widget>[
               Icon(
                 CupertinoIcons.link,
                 size: 20,
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
               ),
               SizedBox(width: 10),
               Text(
                 'Copy link',
                 style: TextStyle(
                   fontSize: AppTypography.body,
-                  color: AppColors.textPrimary,
+                  color: context.colors.textPrimary,
                 ),
               ),
             ],
@@ -72,21 +73,21 @@ class _ShareButtonState extends State<ShareButton> {
 
   PopupMenuItem<Widget> _downloadScreenshotButton() => PopupMenuItem<Widget>(
         onTap: () => appCtrl.shareScreenshot(widget.screenshotCtrl!),
-        child: const MouseRegion(
+        child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
             children: <Widget>[
               Icon(
                 CupertinoIcons.photo_on_rectangle,
                 size: 20,
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
               ),
               SizedBox(width: 10),
               Text(
                 'Screenshot',
                 style: TextStyle(
                   fontSize: AppTypography.body,
-                  color: AppColors.textPrimary,
+                  color: context.colors.textPrimary,
                 ),
               ),
             ],
@@ -96,21 +97,21 @@ class _ShareButtonState extends State<ShareButton> {
 
   PopupMenuItem<Widget> _shareAltButton() => PopupMenuItem<Widget>(
         onTap: () => SharePlus.instance.share(ShareParams(uri: Uri.base)),
-        child: const MouseRegion(
+        child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
             children: <Widget>[
               Icon(
                 CupertinoIcons.share,
                 size: 20,
-                color: AppColors.textPrimary,
+                color: context.colors.textPrimary,
               ),
               SizedBox(width: 10),
               Text(
                 'Share via...',
                 style: TextStyle(
                   fontSize: AppTypography.body,
-                  color: AppColors.textPrimary,
+                  color: context.colors.textPrimary,
                 ),
               ),
             ],

@@ -28,8 +28,8 @@ class _OverviewOnlinetimeState extends State<OverviewOnlinetime> {
           list: homeCtrl.overviewOnlinetime,
           customValueText: _itemValueText,
           showBar: true,
-          barColorFirst: AppColors.red,
-          barColorLast: AppColors.yellow,
+          barColorFirst: context.colors.danger,
+          barColorLast: context.colors.warning,
           topValue: _sinceServerSave,
         ),
       );

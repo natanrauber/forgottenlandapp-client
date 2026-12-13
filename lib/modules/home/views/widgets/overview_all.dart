@@ -42,7 +42,7 @@ class _OverviewAllState extends State<OverviewAll> {
           // width: 400,
           padding: EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: AppColors.bgDefault,
+            color: context.colors.bgDefault,
             borderRadius: BorderRadius.circular(6),
           ),
           child: Column(
@@ -75,7 +75,7 @@ class _OverviewAllState extends State<OverviewAll> {
         style: TextStyle(
           fontSize: AppTypography.captionSmall,
           height: 22 / 11,
-          color: AppColors.textSecondary.withValues(alpha: 0.8),
+          color: context.colors.textSecondary,
         ),
       );
 

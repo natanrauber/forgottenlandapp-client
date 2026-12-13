@@ -11,7 +11,11 @@ class ForgottenLand extends StatelessWidget {
   Widget build(BuildContext context) => GetMaterialApp(
         title: 'Forgotten Land',
         debugShowCheckedModeBanner: false,
-        theme: _typographyExperimentTheme(),
+        // Theme follows the system (Phase E): solid chrome in both
+        // modes, no translucent iOS 26+ effect.
+        theme: _withSystemTypography(appLightTheme()),
+        darkTheme: _withSystemTypography(appDarkTheme()),
+        themeMode: ThemeMode.system,
         initialRoute: Routes.splash.name,
         initialBinding: AppBinding(),
         getPages: Routes.getPages(),
@@ -26,13 +30,10 @@ class ForgottenLand extends StatelessWidget {
       );
 }
 
-/// Typography experiment (feat/design-system-typography, visual,
-/// approval-gated): iOS-style system font stack for UI text — SF Pro on
-/// Apple devices via -apple-system, native sans elsewhere — instead of
-/// MartianMono everywhere. Data values keep tabular figures so exp/level
-/// columns do not jitter. Revert = theme: appTheme().
-ThemeData _typographyExperimentTheme() {
-  final ThemeData base = appTheme();
+/// iOS-style system font stack for UI text — SF Pro on Apple devices
+/// via -apple-system, native sans elsewhere — instead of MartianMono
+/// everywhere (approved 2026-12-13). Applied to both brightnesses.
+ThemeData _withSystemTypography(ThemeData base) {
   const List<String> systemStack = <String>[
     '-apple-system',
     'BlinkMacSystemFont',

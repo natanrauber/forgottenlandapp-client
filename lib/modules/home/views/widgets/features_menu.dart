@@ -27,11 +27,10 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
 
   @override
   Widget build(BuildContext context) => Container(
-        height: (_allButtons.length * 55) - 10 + 24,
         width: 225,
         padding: EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: AppColors.bgDefault,
+          color: context.colors.bgDefault,
           borderRadius: BorderRadius.circular(6),
         ),
         child: ListView.builder(
@@ -49,12 +48,13 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
       children: <Widget>[
         if (index != 0) SizedBox(height: 10, width: 10),
         ClickableContainer(
-          height: 45,
+          constraints: const BoxConstraints(minHeight: 45),
           enabled: item.enabled,
           onTap: item.onTap,
+          semanticLabel: item.shortName ?? item.name.replaceAll('\n', ' '),
           analyticsLabel: 'feature_${item.name}',
-          color: AppColors.bgPaper,
-          hoverColor: AppColors.bgHover,
+          color: context.colors.bgPaper,
+          hoverColor: context.colors.bgHover,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
           ),
@@ -64,16 +64,21 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
               Icon(
                 item.icon,
                 size: 26 + item.resizeBy,
-                color: item.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
+                color: item.enabled ? context.colors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
               ),
               SizedBox(width: 12),
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  item.shortName ?? item.name,
-                  style: TextStyle(
-                    height: 1,
-                    fontSize: AppTypography.body,
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 2, bottom: 2),
+                  child: Text(
+                    item.shortName ?? item.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      height: 1.2,
+                      fontSize: AppTypography.body,
+                      color: context.colors.textPrimary,
+                    ),
                   ),
                 ),
               ),

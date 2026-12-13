@@ -126,18 +126,15 @@ class _EventsPageState extends State<EventsPage> {
     if (eventsCtrl.pageCtrl.value >= 20) return Container(height: 100);
     if (eventsCtrl.loadedAll.value) return Container(height: 100);
 
-    return GestureDetector(
-      onTap: () => _loadEvents(newPage: true),
-      child: Container(
-        height: 100,
-        width: 100,
-        padding: const EdgeInsets.all(30),
-        child: const Icon(
+    return IconButton(
+        tooltip: 'Reload',
+        constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
+        onPressed: () => _loadEvents(newPage: true),
+        icon: Icon(
           Icons.refresh,
           size: 40,
-          color: AppColors.bgPaper,
+          color: context.colors.textSecondary,
         ),
-      ),
-    );
+      );
   }
 }

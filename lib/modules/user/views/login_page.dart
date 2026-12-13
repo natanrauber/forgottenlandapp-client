@@ -16,6 +16,7 @@ class _LoginPageState extends State<LoginPage> {
   final UserController userCtrl = Get.find<UserController>();
 
   bool switchSignup = false;
+  bool _obscurePassword = true;
 
   @override
   Widget build(BuildContext context) => AppPage(
@@ -56,7 +57,7 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget _title(String text) => Padding(
         padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(text),
+        child: Semantics(header: true, child: SelectableText(text)),
       );
 
   CustomTextField _nameInput() => CustomTextField(
@@ -64,6 +65,8 @@ class _LoginPageState extends State<LoginPage> {
         label: 'Character name',
         controller: userCtrl.nameCtrl,
         keyboardType: TextInputType.emailAddress,
+        autofillHints: const <String>[AutofillHints.username],
+        textInputAction: TextInputAction.next,
         onChanged: (_) {
           if (userCtrl.error != null) {
             userCtrl.error = null;
@@ -76,7 +79,25 @@ class _LoginPageState extends State<LoginPage> {
         loading: userCtrl.isLoading.isTrue,
         label: 'Password',
         controller: userCtrl.passwordCtrl,
-        obscureText: true,
+        obscureText: _obscurePassword,
+        autofillHints: <String>[
+          switchSignup
+              ? AutofillHints.newPassword
+              : AutofillHints.password,
+        ],
+        textInputAction: TextInputAction.done,
+        suffixIcon: IconButton(
+          tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+          constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+          onPressed: () =>
+              setState(() => _obscurePassword = !_obscurePassword),
+          icon: Icon(
+            _obscurePassword
+                ? Icons.visibility_outlined
+                : Icons.visibility_off_outlined,
+            color: context.colors.textSecondary,
+          ),
+        ),
         onChanged: (_) {
           if (userCtrl.error != null) {
             userCtrl.error = null;
@@ -89,7 +110,9 @@ class _LoginPageState extends State<LoginPage> {
         loading: userCtrl.isLoading.isTrue,
         label: 'Confirm password',
         controller: userCtrl.confirmPasswordCtrl,
-        obscureText: true,
+        obscureText: _obscurePassword,
+        autofillHints: const <String>[AutofillHints.newPassword],
+        textInputAction: TextInputAction.done,
         onChanged: (_) {
           if (userCtrl.error != null) {
             userCtrl.error = null;
@@ -104,33 +127,35 @@ class _LoginPageState extends State<LoginPage> {
         onTap: userCtrl.signup,
       );
 
-  Widget _errorText() => Text(
-        userCtrl.error?.value ?? '',
-        style: const TextStyle(
+  Widget _errorText() => Semantics(
+        liveRegion: true,
+        child: Text(
+          userCtrl.error?.value ?? '',
+        style: TextStyle(
           fontSize: AppTypography.bodyLarge,
           height: 20 / 14,
-          color: AppColors.red,
+            color: context.colors.dangerText,
+          ),
         ),
       );
 
-  Widget _switchButton() => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: () {
-            switchSignup = !switchSignup;
-            userCtrl.nameCtrl.clear();
-            userCtrl.passwordCtrl.clear();
-            userCtrl.confirmPasswordCtrl.clear();
-            setState(() {});
-          },
-          child: BetterText(
-            switchSignup ? 'Already registered? <u>Sign in<u>' : 'Not registered? <u>Sign up<u>',
-            selectable: false,
-            style: const TextStyle(
-              color: AppColors.blue,
-              decorationColor: AppColors.blue,
-            ),
-          ),
+  Widget _switchButton() => TextButton(
+        onPressed: () {
+          switchSignup = !switchSignup;
+          userCtrl.nameCtrl.clear();
+          userCtrl.passwordCtrl.clear();
+          userCtrl.confirmPasswordCtrl.clear();
+          setState(() {});
+        },
+        style: TextButton.styleFrom(
+          minimumSize: const Size(44, 44),
+          foregroundColor: context.colors.link,
+        ),
+        child: Text(
+          switchSignup
+              ? 'Already registered? Sign in'
+              : 'Not registered? Sign up',
+          style: const TextStyle(decoration: TextDecoration.underline),
         ),
       );
 
@@ -154,25 +179,23 @@ class _LoginPageState extends State<LoginPage> {
         ],
       );
 
-  Widget _codeInfoText1() => const BetterText(
+  Widget _codeInfoText1() => BetterText(
         'Copy and paste the following code into your character comment on Tibia.com to verify your account.',
         style: TextStyle(
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
         ),
       );
 
-  Widget _exampleButton() => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: () => launchUrlString('https://www.tibia.com/community/?subtopic=characters&name=Awaken'),
-          child: const BetterText(
-            '<u>See example<u>',
-            selectable: false,
-            style: TextStyle(
-              color: AppColors.blue,
-              decorationColor: AppColors.blue,
-            ),
-          ),
+  Widget _exampleButton() => TextButton(
+        onPressed: () => launchUrlString(
+            'https://www.tibia.com/community/?subtopic=characters&name=Awaken'),
+        style: TextButton.styleFrom(
+          minimumSize: const Size(44, 44),
+          foregroundColor: context.colors.link,
+        ),
+        child: const Text(
+          'See example',
+          style: TextStyle(decoration: TextDecoration.underline),
         ),
       );
 
@@ -183,7 +206,7 @@ class _LoginPageState extends State<LoginPage> {
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.bgPaper,
+                color: context.colors.bgPaper,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: BetterText(
@@ -197,17 +220,18 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
           const SizedBox(width: 16),
-          MouseRegion(
-            cursor: SystemMouseCursors.click,
-            child: GestureDetector(
-              onTap: () {
-                Clipboard.setData(ClipboardData(text: userCtrl.code?.value ?? ''));
-                userCtrl.info = 'Copied!'.obs;
-                setState(() {});
-              },
-              child: const Icon(
-                Icons.copy,
-              ),
+          IconButton(
+            tooltip: 'Copy code',
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            onPressed: () {
+              Clipboard.setData(
+                  ClipboardData(text: userCtrl.code?.value ?? ''));
+              userCtrl.info = 'Copied!'.obs;
+              setState(() {});
+            },
+            icon: Icon(
+              Icons.copy,
+              color: context.colors.textSecondary,
             ),
           ),
         ],
@@ -215,24 +239,24 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget _infoText() => Text(
         userCtrl.info?.value ?? '',
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppTypography.bodyLarge,
           height: 20 / 14,
-          color: AppColors.green,
+          color: context.colors.success,
         ),
       );
 
-  Widget _codeInfoText2() => const BetterText(
+  Widget _codeInfoText2() => BetterText(
         'It may take a while for the comment to update. You can remove the comment after the verification.',
         style: TextStyle(
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
         ),
       );
 
   Widget _verifyButton() => PrimaryButton(
         text: userCtrl.verified.value ? 'Sign in' : 'Verify',
         isLoading: userCtrl.isLoading.value,
-        color: userCtrl.verified.value ? AppColors.green : null,
+        color: userCtrl.verified.value ? context.colors.success : null,
         onTap: () {
           if (userCtrl.verified.value) {
             userCtrl.nameCtrl.clear();

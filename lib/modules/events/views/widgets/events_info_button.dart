@@ -30,7 +30,7 @@ class EventsInfoButton extends StatelessWidget {
                 child: Icon(
                   MdiIcons.informationOutline,
                   size: size,
-                  color: AppColors.textSecondary,
+                  color: context.colors.textSecondary,
                 ),
               ),
             ),

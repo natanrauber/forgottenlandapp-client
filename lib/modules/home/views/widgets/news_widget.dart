@@ -27,7 +27,7 @@ class _NewsWidgetState extends State<NewsWidget> {
       );
 
   Widget _title() => Container(
-        height: 22,
+        constraints: const BoxConstraints(minHeight: 22),
         padding: const EdgeInsets.only(left: 3),
         child: SelectableText(
           'Latest news',
@@ -43,9 +43,10 @@ class _NewsWidgetState extends State<NewsWidget> {
           isLoading: homeCtrl.news.isEmpty && homeCtrl.isLoading.value,
           child: ClickableContainer(
             enabled: homeCtrl.news.isEmpty,
+            semanticLabel: homeCtrl.news.isEmpty ? 'Reload news' : null,
             onTap: homeCtrl.getNews,
-            color: AppColors.bgDefault,
-            hoverColor: AppColors.bgHover,
+            color: context.colors.bgDefault,
+            hoverColor: context.colors.bgHover,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(5),
             ),
@@ -69,7 +70,7 @@ class _NewsWidgetState extends State<NewsWidget> {
           child: Icon(
             Icons.refresh,
             size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -111,13 +112,13 @@ class _NewsWidgetState extends State<NewsWidget> {
         onTap: () => _openSelectedNews(item),
         padding: const EdgeInsets.all(12),
         alignment: Alignment.centerLeft,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
           border: item.date == DT.tibia.today()
               ? Border.all(
-                  color: AppColors.primary,
+                  color: context.colors.primary,
                   strokeAlign: BorderSide.strokeAlignOutside,
                 )
               : null,
@@ -138,7 +139,7 @@ class _NewsWidgetState extends State<NewsWidget> {
               '${item.date ?? ''} - ${item.category?.capitalizeString() ?? ''}',
               style: TextStyle(
                 fontSize: AppTypography.captionSmall,
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

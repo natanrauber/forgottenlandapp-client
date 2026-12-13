@@ -43,8 +43,10 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
         analyticsLabel: 'creature_card_toggle',
+        semanticLabel: expandedView ? 'Collapse creature' : 'Expand creature',
+        semanticExpanded: expandedView,
         padding: const EdgeInsets.all(12),
-        hoverColor: AppColors.bgHover,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.vertical(
             top: _isFirst ? const Radius.circular(AppRadius.iosCard) : Radius.zero,
@@ -87,10 +89,10 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
     if (expandedView) {
       return Text(
         widget.entry.name ?? '',
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppTypography.body,
           height: 16 / 13,
-          color: AppColors.primary,
+          color: context.colors.primary,
         ),
         textAlign: TextAlign.left,
       );
@@ -98,10 +100,10 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
 
     return Text(
       widget.entry.name ?? '',
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: AppTypography.body,
         height: 32 / 13,
-        color: AppColors.primary,
+        color: context.colors.primary,
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -110,17 +112,17 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.separator),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _text() => Padding(
         padding: const EdgeInsets.all(12),
         child: BetterText(
           _resultText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.bodySmall,
             height: 18 / 12,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.left,
         ),
@@ -134,10 +136,12 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
   Widget _toggleViewButton() => ClickableContainer(
         onTap: _toggleView,
         analyticsLabel: 'creature_card_toggle',
-        height: 32,
-        width: 32,
+        semanticLabel: expandedView ? 'Collapse creature' : 'Expand creature',
+        semanticExpanded: expandedView,
+        height: 44,
+        width: 44,
         alignment: Alignment.center,
-        hoverColor: AppColors.bgHover,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),

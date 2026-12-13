@@ -43,7 +43,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         semanticLabel: _semanticLabel,
         isFirst: widget.index == 0,
         isLast: widget.index == _itemCount - 1,
-        borderColor: widget.item.supporterTitle == null ? null : AppColors.primary,
+        borderColor: widget.item.supporterTitle == null ? null : context.colors.primary,
         child: _body(),
       );
 
@@ -100,17 +100,17 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         padding: const EdgeInsets.all(2),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: AppColors.primary,
+          color: context.colors.primary,
           borderRadius: BorderRadius.circular(100),
           border: Border.all(),
         ),
         child: Text(
           _rankValue ?? '',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.captionSmall,
             height: 14 / 11,
             fontWeight: FontWeight.w600,
-            color: AppColors.bgDefault,
+            color: context.colors.onPrimary,
           ),
         ),
       );
@@ -142,7 +142,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         ),
       );
 
-  Widget _info(String text, {double opacity = 0.75}) => Padding(
+  Widget _info(String text) => Padding(
         padding: const EdgeInsets.only(top: 2),
         child: BetterText(
           text,
@@ -150,7 +150,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
           maxLines: 1,
           style: TextStyle(
             fontSize: AppTypography.bodySmall,
-            color: AppColors.textSecondary.withValues(alpha: opacity),
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -312,7 +312,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
   //                 fontSize: AppTypography.captionSmall,
   //                 height: 13 / 11,
   //                 fontWeight: FontWeight.w600,
-  //                 color: AppColors.bgDefault,
+  //                 color: context.colors.bgDefault,
   //               ),
   //             ),
   //           ),

@@ -26,7 +26,7 @@ class _SponsorCardState extends State<SponsorCard> {
       );
 
   Widget _title() => Container(
-        height: 22,
+        constraints: const BoxConstraints(minHeight: 22),
         padding: const EdgeInsets.only(left: 3),
         child: const SelectableText(
           'Sponsor',
@@ -38,14 +38,15 @@ class _SponsorCardState extends State<SponsorCard> {
       );
 
   Widget _body() => ClickableContainer(
+        semanticLabel: 'Sponsor on Instagram',
         onTap: () => launchUrlString(
           'https://www.instagram.com/merighitintas',
           mode: LaunchMode.externalApplication,
         ),
         height: 143,
         padding: const EdgeInsets.all(1),
-        color: AppColors.bgHover,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgHover,
+        hoverColor: context.colors.bgHover,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),

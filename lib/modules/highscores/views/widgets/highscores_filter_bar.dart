@@ -26,6 +26,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   @override
   Widget build(BuildContext context) => Obx(
         () => FilterBar(
+          useThemedBackground: true,
           // Category is the primary switch: a scrollable segmented
           // control (11 categories, intrinsic widths). Timeframe and
           // the world filters stay dropdowns (long/many options, icons
@@ -178,8 +179,8 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
-    return a == b ? AppColors.primary : AppColors.textPrimary;
+    if (a is World && b is World) return a.name == b.name ? context.colors.primary : context.colors.textPrimary;
+    return a == b ? context.colors.primary : context.colors.textPrimary;
   }
 
   Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
@@ -242,15 +243,15 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgDefault,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgDefault,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
           'Search',
           style: TextStyle(
-            color: highscoresCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
+            color: highscoresCtrl.isLoading.value ? context.colors.textSecondary : context.colors.primary,
           ),
         ),
       );
@@ -261,15 +262,15 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
           'Clear',
           style: TextStyle(
-            color: highscoresCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
+            color: highscoresCtrl.isLoading.value ? context.colors.textSecondary : context.colors.primary,
           ),
         ),
       );
@@ -295,9 +296,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         padding: const EdgeInsets.symmetric(horizontal: 19),
         child: Text(
           _selectedFiltersText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.captionSmall,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -327,9 +328,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         padding: const EdgeInsets.symmetric(horizontal: 19),
         child: Text(
           'Updated: ${highscoresCtrl.rankLastUpdate?.replaceAll('-', '.')}',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.captionSmall,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );

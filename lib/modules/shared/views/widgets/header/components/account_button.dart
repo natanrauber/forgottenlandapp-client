@@ -4,30 +4,25 @@ import 'package:get/get.dart';
 
 import '../../../../../../core/routes.dart';
 
-class AccountButton extends StatefulWidget {
+/// Account action on the solid yellow brand bar: 44pt target,
+/// tooltip/semantics label, onBrand foreground in both modes.
+class AccountButton extends StatelessWidget {
   const AccountButton({super.key});
 
   @override
-  State<AccountButton> createState() => _AccountButtonState();
-}
-
-class _AccountButtonState extends State<AccountButton> {
-  @override
-  Widget build(BuildContext context) => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: _pushLoginScreen,
-          child: const Padding(
-            padding: EdgeInsets.only(left: 5),
-            child: Icon(
-              Icons.person,
-              color: AppColors.bgDefault,
-            ),
-          ),
+  Widget build(BuildContext context) => IconButton(
+        tooltip: 'Account',
+        constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+        focusColor: context.colors.onBrand.withValues(alpha: 0.18),
+        hoverColor: context.colors.onBrand.withValues(alpha: 0.08),
+        onPressed: () {
+          if (ModalRoute.of(context)?.settings.name != Routes.login.name) {
+            Get.toNamed<dynamic>(Routes.login.name);
+          }
+        },
+        icon: Icon(
+          Icons.person,
+          color: context.colors.onBrand,
         ),
       );
-
-  void _pushLoginScreen() {
-    if (ModalRoute.of(context)?.settings.name != Routes.login.name) Get.toNamed<dynamic>(Routes.login.name);
-  }
 }

@@ -66,12 +66,16 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
         ),
       );
 
-  Widget _itemBuilder(BuildContext context, int index) => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: () => launchUrlString(
-            'https://www.tibia.com/community/?subtopic=guilds&page=view&GuildName=${guildsCtrl.list[index].name}',
-          ),
+  Widget _itemBuilder(BuildContext context, int index) => MergeSemantics(
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: () => launchUrlString(
+              'https://www.tibia.com/community/?subtopic=guilds&page=view&GuildName=${guildsCtrl.list[index].name}',
+            ),
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            focusColor: context.colors.focusRing.withValues(alpha: 0.18),
+            mouseCursor: SystemMouseCursors.click,
           child: Card(
             margin: const EdgeInsets.only(bottom: 15),
             child: Container(
@@ -95,6 +99,7 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
                 ],
               ),
             ),
+          ),
           ),
         ),
       );

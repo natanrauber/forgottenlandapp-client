@@ -31,16 +31,16 @@ class _NpcWidgetState extends State<NpcWidget> {
       );
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
+        color: context.colors.bgPaper,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.bgPaper),
+        border: Border.all(color: context.colors.bgPaper),
       );
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
         padding: const EdgeInsets.all(12),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
         ),
@@ -74,10 +74,10 @@ class _NpcWidgetState extends State<NpcWidget> {
     if (expandedView) {
       return Text(
         widget.npc.name ?? '',
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppTypography.body,
           height: 16 / 13,
-          color: AppColors.primary,
+          color: context.colors.primary,
         ),
         textAlign: TextAlign.left,
       );
@@ -85,10 +85,10 @@ class _NpcWidgetState extends State<NpcWidget> {
 
     return Text(
       widget.npc.name ?? '',
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: AppTypography.body,
         height: 32 / 13,
-        color: AppColors.primary,
+        color: context.colors.primary,
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -97,17 +97,17 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.bgDefault),
+        child: Divider(height: 1, color: context.colors.bgDefault),
       );
 
   Widget _text() => Padding(
         padding: const EdgeInsets.all(12),
         child: BetterText(
           _resultText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.bodySmall,
             height: 18 / 12,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.left,
         ),
@@ -126,11 +126,13 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   Widget _toggleViewButton() => ClickableContainer(
         onTap: _toggleView,
-        height: 32,
-        width: 32,
+        semanticLabel: expandedView ? 'Collapse NPC' : 'Expand NPC',
+        semanticExpanded: expandedView,
+        height: 44,
+        width: 44,
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
         ),
@@ -154,11 +156,11 @@ class _NpcWidgetState extends State<NpcWidget> {
     });
   }
 
-  Widget _loading() => const SizedBox(
+  Widget _loading() => SizedBox(
         height: 17,
         width: 17,
         child: Center(
-          child: LoadingIndicator(color: AppColors.primary),
+          child: LoadingIndicator(color: context.colors.primary),
         ),
       );
 }

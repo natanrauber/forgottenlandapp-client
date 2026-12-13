@@ -81,8 +81,10 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
         analyticsLabel: 'book_card_toggle',
+        semanticLabel: expandedView ? 'Collapse book' : 'Expand book',
+        semanticExpanded: expandedView,
         padding: const EdgeInsets.all(12),
-        hoverColor: AppColors.bgHover,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.vertical(
             top: _isFirst ? const Radius.circular(AppRadius.iosCard) : Radius.zero,
@@ -122,10 +124,10 @@ class _BookWidgetState extends State<BookWidget> {
     if (expandedView) {
       return Text(
         widget.book.name ?? '',
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppTypography.body,
           height: 16 / 13,
-          color: AppColors.primary,
+          color: context.colors.primary,
         ),
         textAlign: TextAlign.left,
       );
@@ -133,10 +135,10 @@ class _BookWidgetState extends State<BookWidget> {
 
     return Text(
       widget.book.name ?? '',
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: AppTypography.body,
         height: 32 / 13,
-        color: AppColors.primary,
+        color: context.colors.primary,
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -145,10 +147,10 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _author() => BetterText(
         _authorText ?? '',
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppTypography.bodySmall,
           height: 18 / 12,
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
         ),
         textAlign: TextAlign.left,
       );
@@ -162,10 +164,10 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _description() => BetterText(
         _descriptionText ?? '',
         selectable: false,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppTypography.bodySmall,
           height: 18 / 12,
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
           overflow: TextOverflow.ellipsis,
         ),
         textAlign: TextAlign.left,
@@ -187,15 +189,15 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.separator),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _text() => BetterText(
         _resultText,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: AppTypography.bodySmall,
           height: 18 / 12,
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
         ),
         textAlign: TextAlign.left,
       );
@@ -211,12 +213,12 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _locations() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SelectableText(
+          SelectableText(
             'Locations:',
             style: TextStyle(
               fontSize: AppTypography.bodySmall,
               height: 18 / 12,
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
             ),
           ),
           const SizedBox(height: 5),
@@ -227,21 +229,21 @@ class _BookWidgetState extends State<BookWidget> {
             itemBuilder: (_, int i) => Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text(
+                Text(
                   ' - ',
                   style: TextStyle(
                     fontSize: AppTypography.bodySmall,
                     height: 18 / 12,
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                   ),
                 ),
                 Expanded(
                   child: SelectableText(
                     '${widget.book.locations[i].area ?? ''}: ${widget.book.locations[i].subArea ?? ''}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: AppTypography.bodySmall,
                       height: 18 / 12,
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                     textAlign: TextAlign.left,
                     scrollPhysics: const NeverScrollableScrollPhysics(),
@@ -256,10 +258,12 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _toggleViewButton() => ClickableContainer(
         onTap: _toggleView,
         analyticsLabel: 'book_card_toggle',
-        height: 32,
-        width: 32,
+        semanticLabel: expandedView ? 'Collapse book' : 'Expand book',
+        semanticExpanded: expandedView,
+        height: 44,
+        width: 44,
         alignment: Alignment.center,
-        hoverColor: AppColors.bgHover,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),

@@ -40,13 +40,28 @@ class _AppHeaderState extends State<AppHeader> {
         ],
       );
 
-  Widget _logo() => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: _pushHomeScreen,
-          child: const SvgImage(
-            asset: 'assets/svg/logo.svg',
-            height: 60,
+  Widget _logo() => Semantics(
+        container: true,
+        button: true,
+        label: 'Forgotten Land home',
+        onTap: _pushHomeScreen,
+        child: ExcludeSemantics(
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: _pushHomeScreen,
+              borderRadius: BorderRadius.circular(AppRadius.md),
+              focusColor: context.colors.onBrand.withValues(alpha: 0.18),
+              hoverColor: context.colors.onBrand.withValues(alpha: 0.08),
+              mouseCursor: SystemMouseCursors.click,
+              child: const ConstrainedBox(
+                constraints: BoxConstraints(minWidth: 44, minHeight: 44),
+                child: SvgImage(
+                  asset: 'assets/svg/logo.svg',
+                  height: 60,
+                ),
+              ),
+            ),
           ),
         ),
       );

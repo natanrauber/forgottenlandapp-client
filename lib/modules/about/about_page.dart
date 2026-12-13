@@ -25,9 +25,13 @@ class AboutPage extends StatelessWidget {
                       color: Colors.black,
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Image.asset(
-                      'assets/logo.jpg',
-                      fit: BoxFit.contain,
+                    child: Semantics(
+                      label: 'Forgotten Land logo',
+                      image: true,
+                      child: Image.asset(
+                        'assets/logo.jpg',
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
 
@@ -55,14 +59,16 @@ class AboutPage extends StatelessWidget {
         ),
       );
 
-  Widget _text(String text) => Padding(
+  Widget _text(String text) => Builder(
+        builder: (BuildContext context) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: 3),
         child: SelectableText(
           text,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            color: context.colors.textSecondary,
           ),
-          textAlign: TextAlign.justify,
+            textAlign: TextAlign.justify,
+          ),
         ),
       );
 
@@ -83,8 +89,8 @@ class AboutPage extends StatelessWidget {
   //         'https://www.tibia.com/community/?subtopic=guilds&page=view&GuildName=Forgotten+Land',
   //       ),
   //       padding: const EdgeInsets.all(12),
-  //       color: AppColors.bgPaper,
-  //       hoverColor: AppColors.bgHover,
+  //       color: context.colors.bgPaper,
+  //       hoverColor: context.colors.bgHover,
   //       decoration: BoxDecoration(
   //         borderRadius: BorderRadius.circular(8),
   //       ),
@@ -95,13 +101,13 @@ class AboutPage extends StatelessWidget {
   //             'View on Tibia.com',
   //             style: TextStyle(
   //               fontSize: AppTypography.body,
-  //               color: AppColors.primary,
+  //               color: context.colors.primary,
   //             ),
   //           ),
   //           Icon(
   //             CupertinoIcons.arrow_up_right_square,
   //             size: 18,
-  //             color: AppColors.primary,
+  //             color: context.colors.primary,
   //           ),
   //         ],
   //       ),

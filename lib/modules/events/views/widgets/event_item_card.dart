@@ -29,7 +29,8 @@ class EventItemCard extends StatelessWidget {
   /// The event's color, from the design system (EventStyle), used for the
   /// accent bar, the badge, the type label and the level delta, so the type
   /// is readable at a glance while scrolling.
-  Color get _typeColor => EventStyle.colorFor(item.type);
+  Color _typeColor(BuildContext context) =>
+      EventStyle.colorFor(item.type, context.colors);
 
   bool get _isDeath => item.type == 'death';
 
@@ -42,7 +43,7 @@ class EventItemCard extends StatelessWidget {
         isLast: index == (itemCount ?? eventsCtrl.list.length) - 1,
         // Hairline aligns with the text column: 12 padding + 32 badge + 10 gap.
         separatorIndent: 54,
-        accentColor: _typeColor,
+        accentColor: _typeColor(context),
         child: _body(context),
       );
 
@@ -66,7 +67,7 @@ class EventItemCard extends StatelessWidget {
   Widget _body(BuildContext context) => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          _iconBadge(),
+          _iconBadge(context),
           const SizedBox(width: 10),
           Expanded(child: _infoColumn(context)),
         ],
@@ -74,9 +75,9 @@ class EventItemCard extends StatelessWidget {
 
   // 32px, matching the sprite slot on creature/book cards (the
   // StatusBadge default of 40 made event cards taller than the rest).
-  Widget _iconBadge() => StatusBadge(
+  Widget _iconBadge(BuildContext context) => StatusBadge(
         icon: EventStyle.iconFor(item.type),
-        color: _typeColor,
+        color: _typeColor(context),
         size: 32,
         iconSize: 16,
       );
@@ -91,9 +92,10 @@ class EventItemCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _row(_name(), _levelBadge()),
-          _row(_worldDateLine(context), _amountText(item.levelAmountText)),
-          _row(_eventLine(), _amountText(item.expAmountText)),
-          if (_isDeath && _deathReason.isNotEmpty) _reasonLine(),
+          _row(_worldDateLine(context),
+              _amountText(context, item.levelAmountText)),
+          _row(_eventLine(context), _amountText(context, item.expAmountText)),
+          if (_isDeath && _deathReason.isNotEmpty) _reasonLine(context),
         ],
       );
 
@@ -108,8 +110,8 @@ class EventItemCard extends StatelessWidget {
 
   // Same 20px first row as the name, so 'Lv' and the character
   // name share a baseline.
-  Widget _levelBadge() => SizedBox(
-        height: 20,
+  Widget _levelBadge() => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 20),
         child: Align(
           alignment: Alignment.centerRight,
           child: Text(
@@ -125,7 +127,7 @@ class EventItemCard extends StatelessWidget {
 
   /// Right-aligned amount ("+2 levels", "-70,000 exp"); empty for
   /// deaths, keeping the row height from the left side.
-  Widget _amountText(String text) => Padding(
+  Widget _amountText(BuildContext context, String text) => Padding(
         padding: const EdgeInsets.only(top: 2),
         child: Text(
           text,
@@ -133,14 +135,14 @@ class EventItemCard extends StatelessWidget {
           style: TextStyle(
             fontSize: AppTypography.bodySmall,
             fontWeight: FontWeight.w600,
-            color: EventStyle.textColorFor(item.type),
+            color: EventStyle.textColorFor(item.type, context.colors),
           ),
         ),
       );
 
-  TextStyle get _secondaryStyle => TextStyle(
+  TextStyle _secondaryStyle(BuildContext context) => TextStyle(
         fontSize: AppTypography.bodySmall,
-        color: AppColors.textSecondary.withValues(alpha: 0.5),
+        color: context.colors.textSecondary,
       );
 
   /// World + date below the name/level row, with the provisional
@@ -156,7 +158,7 @@ class EventItemCard extends StatelessWidget {
                 '${item.world ?? ''} · ${item.displayDate}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: _secondaryStyle,
+                style: _secondaryStyle(context),
               ),
             ),
             if (item.isProvisional) ...<Widget>[
@@ -169,19 +171,19 @@ class EventItemCard extends StatelessWidget {
 
   /// Event label, with the level transition for level up/down
   /// ("Level down · 38 → 36"); deaths just show the label.
-  Widget _eventLine() => Padding(
+  Widget _eventLine(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 2),
         child: RichText(
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           text: TextSpan(
-            style: _secondaryStyle,
+            style: _secondaryStyle(context),
             children: <TextSpan>[
               TextSpan(
                 text: item.label,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
-                  color: EventStyle.textColorFor(item.type),
+                  color: EventStyle.textColorFor(item.type, context.colors),
                 ),
               ),
               if (!_isDeath) TextSpan(text: ' · ${item.levelChange}'),
@@ -198,7 +200,7 @@ class EventItemCard extends StatelessWidget {
     return '';
   }
 
-  Widget _reasonLine() => Padding(
+  Widget _reasonLine(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 2),
         child: BetterText(
           _deathReason,
@@ -206,7 +208,7 @@ class EventItemCard extends StatelessWidget {
           maxLines: 2,
           style: TextStyle(
             fontSize: AppTypography.bodySmall,
-            color: AppColors.dangerText,
+            color: context.colors.dangerText,
           ),
         ),
       );
@@ -225,8 +227,8 @@ class EventItemCard extends StatelessWidget {
 
   // 20px name row, same as the highscores card, so the name baseline
   // sits at the same height as on the other list pages.
-  Widget _name() => SizedBox(
-        height: 20,
+  Widget _name() => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 20),
         child: Align(
           alignment: Alignment.centerLeft,
           child: Text(
@@ -252,7 +254,7 @@ class EventItemCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
           decoration: BoxDecoration(
-            color: AppColors.warning.withValues(alpha: 0.15),
+            color: context.colors.warning.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Row(
@@ -261,16 +263,16 @@ class EventItemCard extends StatelessWidget {
               Icon(
                 MdiIcons.clockOutline,
                 size: 11,
-                color: AppColors.warning,
+                color: context.colors.warning,
               ),
               if (!iconOnly) ...<Widget>[
                 const SizedBox(width: 3),
-                const Text(
+                Text(
                   'In progress',
                   style: TextStyle(
                     fontSize: AppTypography.captionSmall,
                     height: 14 / 11,
-                    color: AppColors.warning,
+                    color: context.colors.warning,
                   ),
                 ),
               ],

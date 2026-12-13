@@ -20,6 +20,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   @override
   Widget build(BuildContext context) => Obx(
         () => FilterBar(
+          useThemedBackground: true,
           // World/BattlEye/location/PvP/world-type stay dropdowns:
           // many or long options with popup icons. On narrow screens
           // the secondary filters are also reachable full-width in a
@@ -160,8 +161,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
-    return a == b ? AppColors.primary : AppColors.textPrimary;
+    if (a is World && b is World) return a.name == b.name ? context.colors.primary : context.colors.textPrimary;
+    return a == b ? context.colors.primary : context.colors.textPrimary;
   }
 
   Widget _worldOnlineAmount(World value, dynamic selectedItem) => Text(
@@ -184,8 +185,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Color _worldOnlineAmountTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textSecondary;
-    return a == b ? AppColors.primary : AppColors.textSecondary;
+    if (a is World && b is World) return a.name == b.name ? context.colors.primary : context.colors.textSecondary;
+    return a == b ? context.colors.primary : context.colors.textSecondary;
   }
 
   Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
@@ -248,15 +249,15 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgDefault,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgDefault,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
           'Search',
           style: TextStyle(
-            color: onlineCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
+            color: onlineCtrl.isLoading.value ? context.colors.textSecondary : context.colors.primary,
           ),
         ),
       );
@@ -267,15 +268,15 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(
           'Clear',
           style: TextStyle(
-            color: onlineCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
+            color: onlineCtrl.isLoading.value ? context.colors.textSecondary : context.colors.primary,
           ),
         ),
       );
@@ -301,9 +302,9 @@ class _OnlineFiltersState extends State<OnlineFilters> {
           padding: const EdgeInsets.symmetric(horizontal: 19),
           child: Text(
             _selectedFiltersText,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: AppTypography.captionSmall,
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
             ),
           ),
         ),
@@ -328,9 +329,9 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         padding: const EdgeInsets.symmetric(horizontal: 19),
         child: Text(
           _amountText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.captionSmall,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );

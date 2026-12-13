@@ -20,10 +20,14 @@ class _AuctionWidgetState extends State<AuctionWidget> {
   final CharacterController characterCtrl = Get.find<CharacterController>();
 
   @override
-  Widget build(BuildContext context) => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: _onTap,
+  Widget build(BuildContext context) => MergeSemantics(
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: _onTap,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            focusColor: context.colors.focusRing.withValues(alpha: 0.18),
+            mouseCursor: SystemMouseCursors.click,
           child: Container(
             padding: const EdgeInsets.fromLTRB(25, 20, 25, 20),
             decoration: _decoration(context),
@@ -67,6 +71,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
               ],
             ),
           ),
+          ),
         ),
       );
 
@@ -76,9 +81,9 @@ class _AuctionWidgetState extends State<AuctionWidget> {
   }
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
+        color: context.colors.bgPaper,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.bgPaper),
+        border: Border.all(color: context.colors.bgPaper),
       );
 
   Widget _name() => Text(
@@ -93,9 +98,9 @@ class _AuctionWidgetState extends State<AuctionWidget> {
         margin: const EdgeInsets.only(top: 5),
         child: BetterText(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.bodySmall,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );

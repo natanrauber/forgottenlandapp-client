@@ -26,17 +26,17 @@ class _CardAppInfoState extends State<CardAppInfo> {
   BoxDecoration get _decoration => BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: AppColors.bgPaper,
+          color: context.colors.bgPaper,
         ),
       );
 
   Widget _body() => SelectableText.rich(
         TextSpan(
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.bodySmall,
             height: 1.5,
             fontWeight: FontWeight.w200,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
           children: <InlineSpan>[
             //
@@ -46,7 +46,7 @@ class _CardAppInfoState extends State<CardAppInfo> {
 
             TextSpan(
               text: ' (v$appVersion)',
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: context.colors.textSecondary),
             ),
 
             const TextSpan(
@@ -55,10 +55,10 @@ class _CardAppInfoState extends State<CardAppInfo> {
 
             TextSpan(
               text: 'Tibia',
-              style: const TextStyle(
-                color: AppColors.blue,
+              style: TextStyle(
+                color: context.colors.link,
                 decoration: TextDecoration.underline,
-                decorationColor: AppColors.blue,
+                decorationColor: context.colors.link,
               ),
               recognizer: TapGestureRecognizer()..onTap = () => launchUrlString('https://www.tibia.com/'),
             ),
@@ -69,10 +69,10 @@ class _CardAppInfoState extends State<CardAppInfo> {
 
             TextSpan(
               text: 'CipSoft GmbH',
-              style: const TextStyle(
-                color: AppColors.blue,
+              style: TextStyle(
+                color: context.colors.link,
                 decoration: TextDecoration.underline,
-                decorationColor: AppColors.blue,
+                decorationColor: context.colors.link,
               ),
               recognizer: TapGestureRecognizer()..onTap = () => launchUrlString('https://www.cipsoft.com/'),
             ),
