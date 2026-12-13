@@ -26,6 +26,7 @@ class OverviewWidget extends StatefulWidget {
   final List<HighscoresEntry> list;
   final String Function(HighscoresEntry item)? customValueText;
   final bool showBar;
+
   /// Null = themed link token for both ends of the bar gradient.
   final Color? barColorFirst;
   final Color? barColorLast;
@@ -54,15 +55,18 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _body() => ShimmerLoading(
         isLoading: widget.isLoading,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.sm),
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
           child: ClickableContainer(
             enabled: widget.isEnabled,
-            semanticLabel: widget.title,
+            // Label carries the rows, not just the title, so the data
+            // is not excluded behind the container (audit 2026-12-13).
+            semanticLabel: _semanticLabel,
             height: _bodyHeight,
             onTap: widget.onTap,
-            analyticsLabel: 'overview_${widget.title}',
+            analyticsLabel:
+                'sidebar_${widget.title.toLowerCase().replaceAll(' ', '_')}',
             alignment: Alignment.centerLeft,
-            color: widget.isLoading || widget.list.isEmpty ? context.colors.bgPaper : Colors.transparent,
+            color: context.colors.bgPaper,
             hoverColor: context.colors.bgHover,
             child: Builder(
               builder: (_) {
@@ -75,6 +79,18 @@ class _OverviewWidgetState extends State<OverviewWidget> {
           ),
         ),
       );
+
+  String get _semanticLabel {
+    if (widget.isLoading) return '${widget.title}, loading';
+    if (widget.list.isEmpty) return '${widget.title}, reload';
+    final String rows = widget.list
+        .take(5)
+        .map((HighscoresEntry e) => '${e.rank ?? ''}. ${e.name ?? ''}, '
+            '${widget.customValueText?.call(e) ?? e.stringValue ?? ''}'
+            '${e.isOnline ? ', online' : ''}')
+        .join('; ');
+    return '${widget.title}: $rows';
+  }
 
   Widget _emptyBuilder() => EmptyState(
         leading: Image.asset('assets/creatures/skeleton.gif'),
@@ -113,7 +129,14 @@ class _OverviewWidgetState extends State<OverviewWidget> {
     return Container(
       height: _rowHeight,
       padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-      color: index.isOdd ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
+      decoration: BoxDecoration(
+        color: context.colors.bgPaper,
+        border: index < 4 && index < widget.list.length - 1
+            ? Border(
+                bottom: BorderSide(color: context.colors.separator),
+              )
+            : null,
+      ),
       child: Column(
         children: <Widget>[
           Expanded(
@@ -130,7 +153,8 @@ class _OverviewWidgetState extends State<OverviewWidget> {
                 _itemName(item),
                 const SizedBox(width: 2),
                 if (MediaQuery.of(context).size.width >= 1280) _itemWorld(item),
-                if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
+                if (MediaQuery.of(context).size.width >= 1280)
+                  const SizedBox(width: 10),
                 _itemValue(item),
               ],
             ),
@@ -145,9 +169,10 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _itemRank(HighscoresEntry item) => Text(
         '${item.rank}.',
         style: TextStyle(
-          fontSize: AppTypography.captionSmall,
-          height: 17 / 11,
-          color: item.isOnline ? Colors.transparent : context.colors.textSecondary,
+          fontSize: AppTypography.body,
+          height: 18 / 13,
+          color:
+              item.isOnline ? Colors.transparent : context.colors.textSecondary,
         ),
       );
 
@@ -159,8 +184,8 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _itemWorld(HighscoresEntry item) => Text(
         item.world?.name ?? '',
         style: TextStyle(
-          fontSize: AppTypography.captionSmall,
-          height: 17 / 11,
+          fontSize: AppTypography.body,
+          height: 18 / 13,
           color: context.colors.textSecondary,
         ),
       );
@@ -169,9 +194,11 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         child: Text(
           item.name ?? '',
           maxLines: 1,
-          style: const TextStyle(
-            fontSize: AppTypography.captionSmall,
-            height: 17 / 11,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            color: context.colors.textPrimary,
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -181,8 +208,10 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         widget.customValueText?.call(item) ?? item.stringValue ?? '',
         selectable: false,
         style: TextStyle(
-          fontSize: AppTypography.captionSmall,
-          height: 17 / 11,
+          fontSize: AppTypography.body,
+          height: 18 / 13,
+          fontWeight: FontWeight.w600,
+          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
           color: _valueColor(item),
           overflow: TextOverflow.ellipsis,
         ),

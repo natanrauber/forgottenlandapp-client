@@ -42,8 +42,9 @@ class _OverviewAllState extends State<OverviewAll> {
           // width: 400,
           padding: EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: context.colors.bgDefault,
-            borderRadius: BorderRadius.circular(6),
+            color: context.colors.bgPaper,
+            borderRadius: BorderRadius.circular(AppRadius.iosCard),
+            border: Border.all(color: context.colors.separator),
           ),
           child: Column(
             children: <Widget>[
@@ -73,8 +74,9 @@ class _OverviewAllState extends State<OverviewAll> {
         textAlign: TextAlign.right,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: AppTypography.captionSmall,
+          fontSize: AppTypography.caption,
           height: 22 / 11,
+          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
           color: context.colors.textSecondary,
         ),
       );

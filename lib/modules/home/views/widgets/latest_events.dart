@@ -64,20 +64,18 @@ class _LatestEventsState extends State<LatestEvents> {
           isLoading: homeCtrl.isLoadingLatestEvents.value &&
               homeCtrl.latestEvents.isEmpty,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.sm),
+            borderRadius: BorderRadius.circular(AppRadius.iosCard),
             child: ClickableContainer(
               // Same pattern as the overview widgets: one tap target for
               // the whole body; with no data yet, tapping retries the load.
               onTap: _onBodyTap,
-              semanticLabel: 'Latest events',
-              analyticsLabel: 'latest_events_preview',
+              semanticLabel: _semanticLabel,
+              analyticsLabel: 'sidebar_latest_events',
               height: _bodyHeight,
               alignment: homeCtrl.latestEvents.isEmpty
                   ? Alignment.center
                   : Alignment.topLeft,
-              color: homeCtrl.latestEvents.isEmpty
-                  ? context.colors.bgPaper
-                  : Colors.transparent,
+              color: context.colors.bgPaper,
               hoverColor: context.colors.bgHover,
               child: Builder(
                 builder: (_) {
@@ -108,9 +106,14 @@ class _LatestEventsState extends State<LatestEvents> {
   Widget _row(int index, EventEntry item) => Container(
         height: _rowHeight,
         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-        color: index.isOdd
-            ? context.colors.bgPaper
-            : context.colors.bgPaper.withValues(alpha: 0.5),
+        decoration: BoxDecoration(
+          color: context.colors.bgPaper,
+          border: index < 4 && index < homeCtrl.latestEvents.length - 1
+              ? Border(
+                  bottom: BorderSide(color: context.colors.separator),
+                )
+              : null,
+        ),
         child: Row(
           children: <Widget>[
             // 13px slot, matching the single-digit rank column
@@ -129,9 +132,11 @@ class _LatestEventsState extends State<LatestEvents> {
               child: Text(
                 item.character ?? '',
                 maxLines: 1,
-                style: const TextStyle(
-                  fontSize: AppTypography.captionSmall,
-                  height: 17 / 11,
+                style: TextStyle(
+                  fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.textPrimary,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -141,8 +146,8 @@ class _LatestEventsState extends State<LatestEvents> {
               Text(
                 item.world ?? '',
                 style: TextStyle(
-                  fontSize: AppTypography.captionSmall,
-                  height: 17 / 11,
+                  fontSize: AppTypography.body,
+                  height: 18 / 13,
                   color: context.colors.textSecondary,
                 ),
               ),
@@ -159,17 +164,31 @@ class _LatestEventsState extends State<LatestEvents> {
             Text(
               _valueText(item),
               style: TextStyle(
-                fontSize: AppTypography.captionSmall,
-                height: 17 / 11,
-                // Small text: dangerText variant so death/level-down
-                // red passes AA, matching the events page amounts.
-                color: EventStyle.textColorFor(item.type, context.colors),
+                fontSize: AppTypography.body,
+                height: 18 / 13,
+                fontWeight: FontWeight.w600,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+                color: EventStyle.colorFor(item.type, context.colors),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ],
         ),
       );
+
+  String get _semanticLabel {
+    if (homeCtrl.latestEvents.isEmpty) {
+      return homeCtrl.isLoadingLatestEvents.value
+          ? 'Latest events, loading'
+          : 'Latest events, reload';
+    }
+    final String rows = homeCtrl.latestEvents
+        .take(5)
+        .map((EventEntry e) => '${e.character ?? ''}, ${_valueText(e)}'
+            '${e.isProvisional ? ', in progress' : ''}')
+        .join('; ');
+    return 'Latest events: $rows';
+  }
 
   String _valueText(EventEntry item) {
     // Single 30px row, so the card's three-row layout compresses to

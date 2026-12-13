@@ -37,14 +37,22 @@ class _CreaturesPageState extends State<CreaturesPage> {
         ),
       );
 
-  Widget _title() => SelectableText(
-        'Creatures',
-        style: Theme.of(context).textTheme.titleMedium,
+  // Library scaffold: same section-header hierarchy as home/sidebar.
+  Widget _title() => Semantics(
+        header: true,
+        child: SelectableText(
+          'Creatures',
+          style: TextStyle(
+            fontSize: 15,
+            height: 20 / 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       );
 
   Widget _divider() => Container(
         margin: const EdgeInsets.only(top: 10, bottom: 20),
-        child: const Divider(height: 1),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _searchBar() => CustomTextField(

@@ -10,9 +10,13 @@ import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import '../../controllers/npcs_controller.dart';
 
 class NpcWidget extends StatefulWidget {
-  const NpcWidget(this.npc);
+  const NpcWidget(this.npc, {this.index = 0, this.itemCount = 1});
 
   final NPC npc;
+
+  /// Position in the grouped list, for first/last corner radius.
+  final int index;
+  final int itemCount;
 
   @override
   State<NpcWidget> createState() => _NpcWidgetState();
@@ -24,25 +28,35 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   NpcsController npcsCtrl = Get.find<NpcsController>();
 
-  @override
-  Widget build(BuildContext context) => Container(
-        decoration: _decoration(context),
-        child: expandedView ? _expandedBody() : _header(),
-      );
+  bool get _isFirst => widget.index == 0;
+  bool get _isLast => widget.index == widget.itemCount - 1;
 
-  BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: context.colors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: context.colors.bgPaper),
+  // Grouped inset row (radius 12 + hairline), like books/creatures.
+  @override
+  Widget build(BuildContext context) => GroupedListRow(
+        isFirst: _isFirst,
+        isLast: _isLast,
+        padding: EdgeInsets.zero,
+        child: expandedView ? _expandedBody() : _header(),
       );
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
+        analyticsLabel: 'npc_card_toggle',
+        semanticLabel:
+            '${expandedView ? 'Collapse' : 'Expand'} ${widget.npc.name ?? 'NPC'}',
+        semanticExpanded: expandedView,
         padding: const EdgeInsets.all(12),
-        color: context.colors.bgPaper,
         hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.vertical(
+            top: _isFirst
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+            bottom: !expandedView && _isLast
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+          ),
         ),
         child: Row(
           children: <Widget>[
@@ -83,8 +97,9 @@ class _NpcWidgetState extends State<NpcWidget> {
       return Text(
         widget.npc.name ?? '',
         style: TextStyle(
-          fontSize: AppTypography.body,
-          height: 16 / 13,
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
           color: context.colors.textPrimary,
         ),
         textAlign: TextAlign.left,
@@ -94,8 +109,9 @@ class _NpcWidgetState extends State<NpcWidget> {
     return Text(
       widget.npc.name ?? '',
       style: TextStyle(
-        fontSize: AppTypography.body,
-        height: 32 / 13,
+        fontSize: 15,
+        height: 20 / 15,
+        fontWeight: FontWeight.w600,
         color: context.colors.textPrimary,
       ),
       maxLines: 1,
@@ -105,7 +121,7 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: Divider(height: 1, color: context.colors.bgDefault),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _text() => Padding(
@@ -113,8 +129,8 @@ class _NpcWidgetState extends State<NpcWidget> {
         child: BetterText(
           _resultText,
           style: TextStyle(
-            fontSize: AppTypography.bodySmall,
-            height: 18 / 12,
+            fontSize: AppTypography.body,
+            height: 18 / 13,
             color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.left,
@@ -122,40 +138,42 @@ class _NpcWidgetState extends State<NpcWidget> {
       );
 
   String get _resultText {
-    if (widget.npc.transcripts == null) return 'There are no records of known dialogues from this NPC.';
+    if (widget.npc.transcripts == null)
+      return 'There are no records of known dialogues from this NPC.';
     final StringBuffer buffer = StringBuffer();
     final List<String> aux = (widget.npc.transcripts ?? '').split('\n');
     for (String e in aux) {
-      e = e.contains('Player:') ? '<blue>${e.trim()}<blue>' : '<lBlue>${e.trim()}<lBlue>';
+      e = e.contains('Player:')
+          ? '<blue>${e.trim()}<blue>'
+          : '<lBlue>${e.trim()}<lBlue>';
       buffer.write(buffer.isEmpty ? e : '\n$e');
     }
     return buffer.toString();
   }
 
-  Widget _toggleViewButton() => ClickableContainer(
-        onTap: _toggleView,
-        semanticLabel: expandedView ? 'Collapse NPC' : 'Expand NPC',
-        semanticExpanded: expandedView,
-        height: 44,
-        width: 44,
-        alignment: Alignment.center,
-        color: context.colors.bgPaper,
-        hoverColor: context.colors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+  // Chevron only: header is the single toggle action (audit).
+  Widget _toggleViewButton() => ExcludeSemantics(
+        child: SizedBox(
+          height: 44,
+          width: 44,
+          child: Center(
+            child: isLoading
+                ? _loading()
+                : Icon(
+                    expandedView
+                        ? CupertinoIcons.chevron_up
+                        : CupertinoIcons.chevron_down,
+                    size: 17,
+                    color: context.colors.textSecondary,
+                  ),
+          ),
         ),
-        child: isLoading
-            ? _loading()
-            : Icon(
-                expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-                size: 17,
-                color: context.colors.textSecondary,
-              ),
       );
 
   Future<void> _toggleView() async {
     if (expandedView) return setState(() => expandedView = false);
-    if (!expandedView && widget.npc.transcripts != null) return setState(() => expandedView = true);
+    if (!expandedView && widget.npc.transcripts != null)
+      return setState(() => expandedView = true);
 
     setState(() => isLoading = true);
     await npcsCtrl.getTranscripts(widget.npc);

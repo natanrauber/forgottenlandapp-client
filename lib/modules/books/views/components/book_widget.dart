@@ -68,7 +68,8 @@ class _BookWidgetState extends State<BookWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 if (_authorText != null) _author(),
-                if (_authorText != null) _divider(margin: const EdgeInsets.symmetric(vertical: 12)),
+                if (_authorText != null)
+                  _divider(margin: const EdgeInsets.symmetric(vertical: 12)),
                 _text(),
                 _divider(margin: const EdgeInsets.symmetric(vertical: 12)),
                 _locations(),
@@ -81,13 +82,16 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
         analyticsLabel: 'book_card_toggle',
-        semanticLabel: expandedView ? 'Collapse book' : 'Expand book',
+        semanticLabel:
+            '${expandedView ? 'Collapse' : 'Expand'} ${widget.book.name ?? 'book'}',
         semanticExpanded: expandedView,
         padding: const EdgeInsets.all(12),
         hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.vertical(
-            top: _isFirst ? const Radius.circular(AppRadius.iosCard) : Radius.zero,
+            top: _isFirst
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
             bottom: !expandedView && _descriptionText == null && _isLast
                 ? const Radius.circular(AppRadius.iosCard)
                 : Radius.zero,
@@ -125,8 +129,9 @@ class _BookWidgetState extends State<BookWidget> {
       return Text(
         widget.book.name ?? '',
         style: TextStyle(
-          fontSize: AppTypography.body,
-          height: 16 / 13,
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
           color: context.colors.textPrimary,
         ),
         textAlign: TextAlign.left,
@@ -136,8 +141,9 @@ class _BookWidgetState extends State<BookWidget> {
     return Text(
       widget.book.name ?? '',
       style: TextStyle(
-        fontSize: AppTypography.body,
-        height: 32 / 13,
+        fontSize: 15,
+        height: 20 / 15,
+        fontWeight: FontWeight.w600,
         color: context.colors.textPrimary,
       ),
       maxLines: 1,
@@ -148,8 +154,8 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _author() => BetterText(
         _authorText ?? '',
         style: TextStyle(
-          fontSize: AppTypography.bodySmall,
-          height: 18 / 12,
+          fontSize: AppTypography.body,
+          height: 18 / 13,
           color: context.colors.textSecondary,
         ),
         textAlign: TextAlign.left,
@@ -165,8 +171,8 @@ class _BookWidgetState extends State<BookWidget> {
         _descriptionText ?? '',
         selectable: false,
         style: TextStyle(
-          fontSize: AppTypography.bodySmall,
-          height: 18 / 12,
+          fontSize: AppTypography.body,
+          height: 18 / 13,
           color: context.colors.textSecondary,
           overflow: TextOverflow.ellipsis,
         ),
@@ -195,8 +201,8 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _text() => BetterText(
         _resultText,
         style: TextStyle(
-          fontSize: AppTypography.bodySmall,
-          height: 18 / 12,
+          fontSize: AppTypography.body,
+          height: 18 / 13,
           color: context.colors.textSecondary,
         ),
         textAlign: TextAlign.left,
@@ -216,8 +222,8 @@ class _BookWidgetState extends State<BookWidget> {
           SelectableText(
             'Locations:',
             style: TextStyle(
-              fontSize: AppTypography.bodySmall,
-              height: 18 / 12,
+              fontSize: AppTypography.body,
+              height: 18 / 13,
               color: context.colors.textSecondary,
             ),
           ),
@@ -232,8 +238,8 @@ class _BookWidgetState extends State<BookWidget> {
                 Text(
                   ' - ',
                   style: TextStyle(
-                    fontSize: AppTypography.bodySmall,
-                    height: 18 / 12,
+                    fontSize: AppTypography.body,
+                    height: 18 / 13,
                     color: context.colors.textSecondary,
                   ),
                 ),
@@ -241,8 +247,8 @@ class _BookWidgetState extends State<BookWidget> {
                   child: SelectableText(
                     '${widget.book.locations[i].area ?? ''}: ${widget.book.locations[i].subArea ?? ''}',
                     style: TextStyle(
-                      fontSize: AppTypography.bodySmall,
-                      height: 18 / 12,
+                      fontSize: AppTypography.body,
+                      height: 18 / 13,
                       color: context.colors.textSecondary,
                     ),
                     textAlign: TextAlign.left,
@@ -255,22 +261,19 @@ class _BookWidgetState extends State<BookWidget> {
         ],
       );
 
-  Widget _toggleViewButton() => ClickableContainer(
-        onTap: _toggleView,
-        analyticsLabel: 'book_card_toggle',
-        semanticLabel: expandedView ? 'Collapse book' : 'Expand book',
-        semanticExpanded: expandedView,
-        height: 44,
-        width: 44,
-        alignment: Alignment.center,
-        hoverColor: context.colors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-        ),
-        child: Icon(
-          expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-          size: 17,
-          color: context.colors.textSecondary,
+  // Chevron only: the header is the single toggle action, so this
+  // must not be a second nested button for screen readers (audit).
+  Widget _toggleViewButton() => ExcludeSemantics(
+        child: SizedBox(
+          height: 44,
+          width: 44,
+          child: Icon(
+            expandedView
+                ? CupertinoIcons.chevron_up
+                : CupertinoIcons.chevron_down,
+            size: 17,
+            color: context.colors.textSecondary,
+          ),
         ),
       );
 

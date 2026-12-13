@@ -103,11 +103,14 @@ class _AppPageState extends State<AppPage> {
                   onNotification: widget.onNotification,
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: width >= 600 ? EdgeInsets.fromLTRB(16, 16, 16, 0) : EdgeInsets.zero,
+                    padding: width >= 600
+                        ? EdgeInsets.fromLTRB(16, 16, 16, 0)
+                        : EdgeInsets.zero,
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        if (MediaQuery.of(context).size.width >= 800) ...<Widget>[
+                        if (MediaQuery.of(context).size.width >=
+                            800) ...<Widget>[
                           FeaturesMenu(),
                           const SizedBox(width: 16),
                         ],
@@ -124,13 +127,16 @@ class _AppPageState extends State<AppPage> {
                                 child: Column(
                                   children: <Widget>[
                                     SingleChildScrollView(
-                                      physics: const NeverScrollableScrollPhysics(),
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
                                       padding: widget.padding,
                                       child: Container(
                                         constraints: _bodyConstraints,
                                         child: Obx(() {
                                           settingsCtrl.features.length;
-                                          return _featureDisabled ? _disabledPageBody() : widget.body ?? Container();
+                                          return _featureDisabled
+                                              ? _disabledPageBody()
+                                              : widget.body ?? Container();
                                         }),
                                       ),
                                     ),
@@ -141,7 +147,8 @@ class _AppPageState extends State<AppPage> {
                             ],
                           ),
                         ),
-                        if (MediaQuery.of(context).size.width >= 1000) ...<Widget>[
+                        if (MediaQuery.of(context).size.width >=
+                            1000) ...<Widget>[
                           const SizedBox(width: 16),
                           Expanded(
                             flex: 3,
@@ -163,7 +170,9 @@ class _AppPageState extends State<AppPage> {
   bool get _featureDisabled {
     final String? routeName = Get.rawRoute?.settings.name?.toLowerCase();
     for (final Feature e in settingsCtrl.features) {
-      if (e.name != null && routeName?.contains(e.name!.toLowerCase()) == true && !e.enabled) return true;
+      if (e.name != null &&
+          routeName?.contains(e.name!.toLowerCase()) == true &&
+          !e.enabled) return true;
     }
     return false;
   }
@@ -176,9 +185,8 @@ class _AppPageState extends State<AppPage> {
               'Feature temporarily disabled',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: AppTypography.bodySmall,
-                height: 1.5,
-                fontWeight: FontWeight.w200,
+                fontSize: AppTypography.body,
+                height: 18 / 13,
                 color: context.colors.textSecondary,
               ),
             ),
@@ -213,7 +221,8 @@ class _AppPageState extends State<AppPage> {
 
   BoxDecoration get _bodyDecoration {
     final double width = MediaQuery.of(context).size.width;
-    final double borderRadius = (width >= widget.maxWidth) ? 6 : 0;
+    final double borderRadius =
+        (width >= widget.maxWidth) ? AppRadius.iosCard : 0;
 
     return BoxDecoration(
       borderRadius: BorderRadius.only(
@@ -221,6 +230,15 @@ class _AppPageState extends State<AppPage> {
         topRight: Radius.circular(borderRadius),
       ),
       color: context.colors.bgDefault,
+      // Hairline so the panel stays visible on the light bgDefault
+      // backdrop instead of blending into it (audit 2026-12-13).
+      border: width >= widget.maxWidth
+          ? Border(
+              top: BorderSide(color: context.colors.separator),
+              left: BorderSide(color: context.colors.separator),
+              right: BorderSide(color: context.colors.separator),
+            )
+          : null,
     );
   }
 

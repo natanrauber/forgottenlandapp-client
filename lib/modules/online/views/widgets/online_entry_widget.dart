@@ -42,18 +42,19 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
             (widget.itemCount ?? widget.onlineCtrl.filteredList.length) - 1,
         borderColor:
             widget.item.supporterTitle == null ? null : context.colors.primary,
+        separatorIndent: 12,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            SizedBox(
-              height: 20,
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 20),
               child: Row(
                 children: <Widget>[
                   const BlinkingCircle(size: 12),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: 8),
                   Expanded(child: _name()),
                   const SizedBox(width: 10),
-                  _info('Level <blue>${widget.item.level ?? ''}<blue>'),
+                  _amount('Level <blue>${widget.item.level ?? ''}<blue>'),
                 ],
               ),
             ),
@@ -74,23 +75,48 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
     widget.characterCtrl.searchCharacter();
   }
 
+  // Events hierarchy: name 15/20 semibold, info/amount 13/18.
   Widget _name() => Text(
         widget.item.name ?? '',
-        style: const TextStyle(
-          height: 20 / 14,
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
+          color: context.colors.textPrimary,
           overflow: TextOverflow.ellipsis,
         ),
       );
 
-  Widget _info(String text) => Padding(
-        padding: const EdgeInsets.only(top: 2),
+  Widget _info(String text) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 18),
         child: BetterText(
           text,
           selectable: false,
           maxLines: 1,
           style: TextStyle(
-            fontSize: AppTypography.bodySmall,
+            fontSize: AppTypography.body,
+            height: 18 / 13,
             color: context.colors.textSecondary,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      );
+
+  Widget _amount(String text) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 18),
+        child: BetterText(
+          text,
+          selectable: false,
+          maxLines: 1,
+          textAlign: TextAlign.end,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+            color: context.colors.textSecondary,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       );

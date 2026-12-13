@@ -64,9 +64,10 @@ class _BazaarPageState extends State<BazaarPage> {
   Widget _itemBuilder(BuildContext context, int index) {
     final Auction entry = bazaarCtrl.filteredList[index];
 
-    return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
-      child: AuctionWidget(entry),
+    return AuctionWidget(
+      entry,
+      index: index,
+      itemCount: bazaarCtrl.filteredList.length,
     );
   }
 

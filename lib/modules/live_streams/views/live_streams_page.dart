@@ -37,14 +37,22 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
         ),
       );
 
-  Widget _title() => SelectableText(
-        'Live streams',
-        style: Theme.of(context).textTheme.titleMedium,
+  // Library scaffold: same section-header hierarchy as home/sidebar.
+  Widget _title() => Semantics(
+        header: true,
+        child: SelectableText(
+          'Live streams',
+          style: TextStyle(
+            fontSize: 15,
+            height: 20 / 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       );
 
   Widget _divider() => Container(
         margin: const EdgeInsets.fromLTRB(20, 10, 20, 20),
-        child: const Divider(height: 1),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _description() => Container(
@@ -52,12 +60,14 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
         decoration: BoxDecoration(
           color: context.colors.bgPaper,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
+          border: Border.all(color: context.colors.separator),
         ),
         child: SelectableText(
           'Live streams on Twitch containing the word "Rookgaard" in their title or tags will be shown here.',
           style: TextStyle(
-            fontSize: AppTypography.captionSmall,
+            fontSize: AppTypography.body,
+            height: 18 / 13,
             color: context.colors.textSecondary,
           ),
         ),
@@ -104,9 +114,10 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
   Widget _itemBuilder(BuildContext context, int index) {
     final LiveStream entry = liveStreamsCtrl.streams[index];
 
-    return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
-      child: StreamWidget(entry),
+    return StreamWidget(
+      entry,
+      index: index,
+      itemCount: liveStreamsCtrl.streams.length,
     );
   }
 }

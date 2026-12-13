@@ -50,7 +50,7 @@ class _AppHeaderState extends State<AppHeader> {
             color: Colors.transparent,
             child: InkWell(
               onTap: _pushHomeScreen,
-              borderRadius: BorderRadius.circular(AppRadius.md),
+              borderRadius: BorderRadius.circular(AppRadius.iosCard),
               focusColor: context.colors.onBrand.withValues(alpha: 0.18),
               hoverColor: context.colors.onBrand.withValues(alpha: 0.08),
               mouseCursor: SystemMouseCursors.click,
@@ -67,6 +67,8 @@ class _AppHeaderState extends State<AppHeader> {
       );
 
   void _pushHomeScreen() {
-    if (ModalRoute.of(context)?.settings.name != Routes.home.name) Get.toNamed<dynamic>(Routes.home.name);
+    DsAnalytics.log('tap', component: 'header_button', label: 'header_home');
+    if (ModalRoute.of(context)?.settings.name != Routes.home.name)
+      Get.toNamed<dynamic>(Routes.home.name);
   }
 }
