@@ -27,8 +27,8 @@ class EventItemCard extends StatelessWidget {
   /// is readable at a glance while scrolling.
   Color get _typeColor => EventStyle.colorFor(item.type);
 
-  /// Level change shown on the right: "+1" for advancements, "-1" for
-  /// regressions, and the exp lost ("-70k exp") for deaths.
+  /// Level change shown on the right: "+1" for advancements, and the
+  /// exp lost ("-70k exp") for deaths.
   String get _deltaText {
     final int delta = item.levelDelta;
     if (item.type == 'death') {

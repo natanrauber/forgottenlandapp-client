@@ -42,8 +42,6 @@ class EventEntry {
     switch (type) {
       case 'advancement':
         return 'Level up';
-      case 'regression':
-        return 'Level down';
       case 'death':
         return 'Death';
       default:
@@ -53,8 +51,8 @@ class EventEntry {
 
   String get levelChange => '${previousLevel ?? ''} → ${level ?? ''}';
 
-  /// Signed level change: +1/+2 for advancements, -1 for regressions, 0 for
-  /// deaths (same level, exp lost instead).
+  /// Signed level change: +1/+2 for advancements, 0 for deaths (same
+  /// level, exp lost instead).
   int get levelDelta => (level ?? 0) - (previousLevel ?? 0);
 
   /// Provisional while the Tibia day is still in progress: today's rows are
