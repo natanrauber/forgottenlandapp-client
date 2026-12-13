@@ -31,6 +31,7 @@ class EventItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ClickableContainer(
         onTap: () => _onTap(context),
+        analyticsLabel: 'event_card_${item.type}',
         padding: const EdgeInsets.all(AppSpacing.md),
         color: index.isEven
             ? AppColors.bgPaper
