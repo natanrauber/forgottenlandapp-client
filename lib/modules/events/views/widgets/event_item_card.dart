@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../core/routes.dart';
-import '../../../../utils/utils.dart';
 import '../../../character/controllers/character_controller.dart';
 import '../../controllers/events_controller.dart';
 import '../../models/event_entry.dart';
@@ -32,7 +31,7 @@ class EventItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ClickableContainer(
         onTap: () => _onTap(context),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         color: index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
         hoverColor: AppColors.bgHover,
         decoration: _decoration,
@@ -230,7 +229,7 @@ class EventItemCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
         decoration: BoxDecoration(
           color: AppColors.warning.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

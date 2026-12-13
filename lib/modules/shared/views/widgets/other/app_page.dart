@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:screenshot/screenshot.dart';
 
 import '../../../../../core/routes.dart';
-import '../../../../../utils/utils.dart';
 import '../../../../home/home.dart';
 import '../../../../home/views/widgets/features_menu.dart';
 import '../../../../main/app_controller.dart';

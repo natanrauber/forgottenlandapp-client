@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../controllers/character_controller.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
-import '../../../../utils/src/dismiss_keyboard.dart';
 import '../../../shared/views/widgets/other/app_page.dart';
 
 import '../../../shared/views/widgets/widgets.dart';
@@ -86,9 +85,7 @@ class _CharacterPageState extends State<CharacterPage> {
           width: 100,
           padding: const EdgeInsets.all(37.5),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );
