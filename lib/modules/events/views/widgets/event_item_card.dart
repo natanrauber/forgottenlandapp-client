@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../core/routes.dart';
 import '../../../../utils/utils.dart';
@@ -74,7 +75,7 @@ class EventItemCard extends StatelessWidget {
           _name(),
           const SizedBox(height: 2),
           _infoLine(),
-          _info(item.date ?? '', opacity: 0.5),
+          _dateLine(),
           if (item.type == 'death' && _deathReason.isNotEmpty)
             _reasonLine(),
         ],
@@ -178,16 +179,54 @@ class EventItemCard extends StatelessWidget {
         ),
       );
 
-  Widget _info(String text, {double opacity = 0.75}) => Padding(
+  /// Finalized rows show their raw date; today's provisional rows show
+  /// "Today" plus a chip, since they can still change or disappear until
+  /// server save finalizes the day.
+  Widget _dateLine() => Padding(
         padding: const EdgeInsets.only(top: 2),
-        child: BetterText(
-          text,
-          selectable: false,
-          maxLines: 1,
-          style: TextStyle(
-            fontSize: 12,
-            color: AppColors.textSecondary.withValues(alpha: opacity),
-          ),
+        child: Row(
+          children: <Widget>[
+            BetterText(
+              item.displayDate,
+              selectable: false,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 12,
+                color: AppColors.textSecondary.withValues(alpha: 0.5),
+              ),
+            ),
+            if (item.isProvisional) ...<Widget>[
+              const SizedBox(width: 6),
+              _provisionalChip(),
+            ],
+          ],
+        ),
+      );
+
+  Widget _provisionalChip() => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+        decoration: BoxDecoration(
+          color: AppColors.warning.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Icon(
+              MdiIcons.clockOutline,
+              size: 11,
+              color: AppColors.warning,
+            ),
+            const SizedBox(width: 3),
+            const Text(
+              'In progress',
+              style: TextStyle(
+                fontSize: 10,
+                height: 1,
+                color: AppColors.warning,
+              ),
+            ),
+          ],
         ),
       );
 }

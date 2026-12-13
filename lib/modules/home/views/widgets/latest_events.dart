@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../core/routes.dart';
-import '../../../../utils/utils.dart';
-import '../../../character/controllers/character_controller.dart';
 import '../../../events/models/event_entry.dart';
 import '../../../events/views/widgets/events_info_button.dart';
 import '../../controllers/home_controller.dart';
@@ -12,7 +11,9 @@ import '../../controllers/home_controller.dart';
 /// "Latest events" sidebar widget: the 5 most recent character events
 /// (advancements, deaths, regressions), sized exactly like the other
 /// overview sidebar widgets (22 title + 150 body, 5 rows of 30).
-/// "View all" opens the full feed; tapping a row opens the character page.
+/// Like the exp gain / online time widgets, the whole preview is one
+/// tap target opening the full feed; rows do not open the character.
+/// Today's provisional rows carry a clock icon.
 class LatestEvents extends StatefulWidget {
   @override
   State<LatestEvents> createState() => _LatestEventsState();
@@ -20,7 +21,6 @@ class LatestEvents extends StatefulWidget {
 
 class _LatestEventsState extends State<LatestEvents> {
   final HomeController homeCtrl = Get.find<HomeController>();
-  final CharacterController characterCtrl = Get.find<CharacterController>();
 
   @override
   void initState() {
@@ -47,27 +47,19 @@ class _LatestEventsState extends State<LatestEvents> {
         padding: const EdgeInsets.only(left: 3),
         child: Row(
           children: <Widget>[
-            const Expanded(
-              child: SelectableText(
-                'Latest events',
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 22 / 13,
+            Expanded(
+              child: InkWell(
+                onTap: _openEvents,
+                child: const Text(
+                  'Latest events',
+                  style: TextStyle(
+                    fontSize: 13,
+                    height: 22 / 13,
+                  ),
                 ),
               ),
             ),
             const EventsInfoButton(size: 15),
-            const SizedBox(width: 8),
-            InkWell(
-              onTap: () => Get.toNamed<dynamic>(Routes.events.name),
-              child: const Text(
-                'View all',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ),
           ],
         ),
       );
@@ -77,48 +69,49 @@ class _LatestEventsState extends State<LatestEvents> {
           isLoading: homeCtrl.isLoadingLatestEvents.value && homeCtrl.latestEvents.isEmpty,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5),
-            child: Builder(
-              builder: (_) {
-                if (homeCtrl.latestEvents.isEmpty) return _empty();
-                return Column(
-                  children: <Widget>[
-                    for (int i = 0; i < homeCtrl.latestEvents.length && i < 5; i++) _row(i, homeCtrl.latestEvents[i]),
-                  ],
-                );
-              },
+            child: ClickableContainer(
+              // Same pattern as the overview widgets: one tap target for
+              // the whole body; with no data yet, tapping retries the load.
+              onTap: _onBodyTap,
+              height: 150,
+              alignment: homeCtrl.latestEvents.isEmpty ? Alignment.center : Alignment.topLeft,
+              color: homeCtrl.latestEvents.isEmpty ? AppColors.bgPaper : Colors.transparent,
+              hoverColor: AppColors.bgHover,
+              child: Builder(
+                builder: (_) {
+                  if (homeCtrl.latestEvents.isEmpty) return _empty();
+                  return Column(
+                    children: <Widget>[
+                      for (int i = 0; i < homeCtrl.latestEvents.length && i < 5; i++)
+                        _row(i, homeCtrl.latestEvents[i]),
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),
       );
 
-  Widget _empty() => ClickableContainer(
-        onTap: homeCtrl.getLatestEvents,
-        height: 150,
-        alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Image.asset('assets/creatures/skeleton.gif'),
-            const SizedBox(width: 10),
-            const Text(
-              'Waiting for data...',
-              style: TextStyle(
-                fontSize: 12,
-                color: AppColors.textSecondary,
-              ),
+  Widget _empty() => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Image.asset('assets/creatures/skeleton.gif'),
+          const SizedBox(width: 10),
+          const Text(
+            'Waiting for data...',
+            style: TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
             ),
-          ],
-        ),
+          ),
+        ],
       );
 
-  Widget _row(int index, EventEntry item) => ClickableContainer(
-        onTap: () => _onTap(item),
+  Widget _row(int index, EventEntry item) => Container(
         height: 30,
         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
         color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-        hoverColor: AppColors.bgHover,
         child: Row(
           children: <Widget>[
             SizedBox(
@@ -152,6 +145,14 @@ class _LatestEventsState extends State<LatestEvents> {
                 ),
               ),
             if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
+            if (item.isProvisional) ...<Widget>[
+              Icon(
+                MdiIcons.clockOutline,
+                size: 11,
+                color: AppColors.warning,
+              ),
+              const SizedBox(width: 4),
+            ],
             Text(
               _valueText(item),
               style: TextStyle(
@@ -170,11 +171,21 @@ class _LatestEventsState extends State<LatestEvents> {
     return item.levelChange;
   }
 
-  void _onTap(EventEntry item) {
-    if (item.character == null) return;
-    dismissKeyboard(context);
-    characterCtrl.searchCtrl.text = item.character!;
-    Get.toNamed<dynamic>(Routes.character.name);
-    characterCtrl.searchCharacter();
+  void _onBodyTap() {
+    if (homeCtrl.latestEvents.isEmpty) {
+      homeCtrl.getLatestEvents();
+      return;
+    }
+    _openEvents();
+  }
+
+  void _openEvents() {
+    // The sidebar also shows on the events page itself; there, tapping
+    // the preview just refreshes the widget instead of stacking /events.
+    if (Get.currentRoute == Routes.events.name) {
+      homeCtrl.getLatestEvents();
+      return;
+    }
+    Get.toNamed<dynamic>(Routes.events.name);
   }
 }

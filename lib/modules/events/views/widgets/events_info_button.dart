@@ -33,19 +33,21 @@ class EventsInfoButton extends StatelessWidget {
           title: const Text('About events'),
           content: const SingleChildScrollView(
             child: SelectableText(
-              'Events are computed once a day by comparing daily experience '
-              'snapshots taken after server save — they are not real time. '
-              'New events appear in the morning, after the daily snapshot.\n\n'
-              'They show the net daily movement of level 30+ Rookgaard '
-              'characters: advancements, regressions, and deaths only when '
-              'the day ends with less experience at the same level.\n\n'
+              "Today's events update hourly. They show the net movement so "
+              'far today and are provisional — marked "Today" with a clock '
+              '— so they can still change or disappear until server save '
+              'finalizes the day. Previous days are final.\n\n'
+              'Events are the net movement of level 30+ Rookgaard '
+              'characters, computed by comparing experience snapshots: '
+              'advancements, regressions, and deaths only when the '
+              'experience is lower at the same level.\n\n'
               'For example, dying, losing a level and advancing back on the '
               'same day may show as a death or as nothing at all, depending '
-              'on the final experience. Multiple deaths in a day collapse '
-              'into a single entry.\n\n'
+              'on the current experience. Multiple deaths in a day collapse '
+              'into a single entry for now.\n\n'
               'Death entries show the killer, assists and reason from the '
-              'character page when available; older deaths may not have '
-              'them.',
+              'character page when available; that can lag behind the event '
+              'itself, and older deaths may not have them.',
               style: TextStyle(
                 fontSize: 13,
                 height: 20 / 13,
