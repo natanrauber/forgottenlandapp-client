@@ -64,10 +64,18 @@ class _NpcWidgetState extends State<NpcWidget> {
         ],
       );
 
-  Widget _sprite() => WebImage(
-        '${env[EnvVar.pathTibiaArchive]}/images/npcs/${widget.npc.name?.replaceAll(' ', '_')}.png',
-        backgroundColor: Colors.transparent,
-        borderColor: Colors.transparent,
+  // Same SQM anchoring as creatures: at least 32x32, sprite
+  // bottom-right, larger sprites expand the box.
+  Widget _sprite() => Container(
+        constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+        alignment: Alignment.bottomRight,
+        child: WebImage(
+          '${env[EnvVar.pathTibiaArchive]}/images/npcs/${widget.npc.name?.replaceAll(' ', '_')}.png',
+          fit: BoxFit.none,
+          backgroundColor: Colors.transparent,
+          borderColor: Colors.transparent,
+          semanticLabel: widget.npc.name,
+        ),
       );
 
   Widget _name() {
