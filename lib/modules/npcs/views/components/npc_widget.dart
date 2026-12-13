@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:forgottenlandapp_adapters/adapters.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
@@ -21,6 +22,7 @@ class NpcWidget extends StatefulWidget {
 class _NpcWidgetState extends State<NpcWidget> {
   bool isLoading = false;
   bool expandedView = false;
+  bool transcriptLoadFailed = false;
 
   NpcsController npcsCtrl = Get.find<NpcsController>();
 
@@ -114,6 +116,12 @@ class _NpcWidgetState extends State<NpcWidget> {
       );
 
   String get _resultText {
+    // A failed transcript load is not the same as an NPC with no known
+    // dialogues, and it only affects this row — never the whole list
+    // page (issue #18). Collapsing and re-expanding retries the load.
+    if (transcriptLoadFailed) {
+      return 'Could not load this NPC\'s transcript. Collapse and expand to try again.';
+    }
     if (widget.npc.transcripts == null) return 'There are no records of known dialogues from this NPC.';
     final StringBuffer buffer = StringBuffer();
     final List<String> aux = (widget.npc.transcripts ?? '').split('\n');
@@ -147,10 +155,12 @@ class _NpcWidgetState extends State<NpcWidget> {
     if (!expandedView && widget.npc.transcripts != null) return setState(() => expandedView = true);
 
     setState(() => isLoading = true);
-    await npcsCtrl.getTranscripts(widget.npc);
+    final MyHttpResponse? result = await npcsCtrl.getTranscripts(widget.npc);
+    if (!mounted) return;
     setState(() {
       isLoading = false;
       expandedView = true;
+      transcriptLoadFailed = result?.error ?? true;
     });
   }
 
