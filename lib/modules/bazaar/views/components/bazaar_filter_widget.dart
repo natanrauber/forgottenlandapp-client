@@ -116,7 +116,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
           labelText: labelText,
           selectedItem: selectedItem,
           itemList: itemList,
-          popupItemBuilder: (_, T? value, __) => _popupItemBuilder(value, enabled, selectedItem, labelText),
+          popupItemBuilder: (_, T? value, __) =>
+              _popupItemBuilder(value, enabled, selectedItem, labelText),
           onChanged: (T? value) {
             if (value == selectedItem) return;
             onChanged?.call(value);
@@ -130,7 +131,9 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         scale: bigger ? 1.5 : 1,
       );
 
-  Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem, String labelText) => Padding(
+  Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem,
+          String labelText) =>
+      Padding(
         padding: const EdgeInsets.symmetric(
           vertical: 8,
           horizontal: 25,
@@ -147,10 +150,13 @@ class _BazaarFiltersState extends State<BazaarFilters> {
             if (value is World && value.pvpType != null) _pvpTypeIcon(value),
             if (labelText.toLowerCase().contains('pvp')) _pvpTypeIcon(value),
 
-            if (value is World && value.battleyeType != null) _battleyeTypeIcon(value),
-            if (labelText.toLowerCase().contains('battleye')) _battleyeTypeIcon(value),
+            if (value is World && value.battleyeType != null)
+              _battleyeTypeIcon(value),
+            if (labelText.toLowerCase().contains('battleye'))
+              _battleyeTypeIcon(value),
 
-            if (value is World && value.location != null) _locationIcon(value.location),
+            if (value is World && value.location != null)
+              _locationIcon(value.location),
             if (LIST.location.contains(value)) _locationIcon(value),
           ],
         ),
@@ -167,7 +173,10 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? context.colors.primary : context.colors.textPrimary;
+    if (a is World && b is World)
+      return a.name == b.name
+          ? context.colors.primary
+          : context.colors.textPrimary;
     return a == b ? context.colors.primary : context.colors.textPrimary;
   }
 
@@ -181,7 +190,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
   int _onlineAmount(World world) {
     int? amount = bazaarCtrl.auctionList
-        .where((Auction e) => e.world?.name?.toLowerCase() == world.name?.toLowerCase())
+        .where((Auction e) =>
+            e.world?.name?.toLowerCase() == world.name?.toLowerCase())
         .toList()
         .length;
     if (world.name == 'All') amount = bazaarCtrl.auctionList.length;
@@ -191,11 +201,18 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   Color _worldOnlineAmountTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? context.colors.primary : context.colors.textSecondary;
+    if (a is World && b is World)
+      return a.name == b.name
+          ? context.colors.primary
+          : context.colors.textSecondary;
     return a == b ? context.colors.primary : context.colors.textSecondary;
   }
 
-  Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
+  Widget _infoIcon(
+          {required Widget child,
+          Color? backgroundColor,
+          EdgeInsets? padding}) =>
+      Container(
         height: 20,
         width: 20,
         margin: const EdgeInsets.only(left: 4),
@@ -209,16 +226,32 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
   Widget _pvpTypeIcon(dynamic value) {
     String image = '${value?.toString().toLowerCase().replaceAll(' ', '_')}';
-    if (value is World) image = '${value.pvpType?.toLowerCase().replaceAll(' ', '_')}';
+    if (value is World)
+      image = '${value.pvpType?.toLowerCase().replaceAll(' ', '_')}';
     if (image == 'all') return Container();
-    return _infoIcon(child: Image.asset('assets/icons/pvp_type/$image.png'));
+    return Semantics(
+      label: 'PvP type: ${image.replaceAll('_', ' ')}',
+      image: true,
+      child: ExcludeSemantics(
+        child:
+            _infoIcon(child: Image.asset('assets/icons/pvp_type/$image.png')),
+      ),
+    );
   }
 
   Widget _battleyeTypeIcon(dynamic value) {
     String image = '${value?.toString().toLowerCase().replaceAll(' ', '_')}';
-    if (value is World) image = '${value.battleyeType?.toLowerCase().replaceAll(' ', '_')}';
+    if (value is World)
+      image = '${value.battleyeType?.toLowerCase().replaceAll(' ', '_')}';
     if (image == 'all') return Container();
-    return _infoIcon(child: Image.asset('assets/icons/battleye_type/$image.png'));
+    return Semantics(
+      label: 'BattlEye type: ${image.replaceAll('_', ' ')}',
+      image: true,
+      child: ExcludeSemantics(
+        child: _infoIcon(
+            child: Image.asset('assets/icons/battleye_type/$image.png')),
+      ),
+    );
   }
 
   Widget _locationIcon(dynamic value) {
@@ -229,10 +262,16 @@ class _BazaarFiltersState extends State<BazaarFilters> {
     };
     if (value is! String) return Container();
     if (!map.containsKey(value)) return Container();
-    return _infoIcon(
-      backgroundColor: Colors.black87,
-      padding: const EdgeInsets.all(1.5),
-      child: SvgImage(asset: 'assets/icons/location/${map[value]}.svg'),
+    return Semantics(
+      label: 'Location: $value',
+      image: true,
+      child: ExcludeSemantics(
+        child: _infoIcon(
+          backgroundColor: Colors.black87,
+          padding: const EdgeInsets.all(1.5),
+          child: SvgImage(asset: 'assets/icons/location/${map[value]}.svg'),
+        ),
+      ),
     );
   }
 
@@ -265,7 +304,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
           child: Text(
             _selectedFiltersText,
             style: TextStyle(
-              fontSize: AppTypography.captionSmall,
+              fontSize: AppTypography.caption,
+              height: 14 / 11,
               color: context.colors.textSecondary,
             ),
           ),
@@ -275,11 +315,16 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   String get _selectedFiltersText {
     String? text = 'Filter: Char Bazaar';
 
-    if (bazaarCtrl.world.value.name != 'All') return '$text, ${bazaarCtrl.world.value}.';
-    if (bazaarCtrl.battleyeType.value != 'All') text = '$text, Battleye ${bazaarCtrl.battleyeType.value}';
-    if (bazaarCtrl.location.value != 'All') text = '$text, ${bazaarCtrl.location.value}';
-    if (bazaarCtrl.pvpType.value != 'All') text = '$text, ${bazaarCtrl.pvpType.value}';
-    if (bazaarCtrl.worldType.value != 'All') text = '$text, ${bazaarCtrl.worldType.value} World';
+    if (bazaarCtrl.world.value.name != 'All')
+      return '$text, ${bazaarCtrl.world.value}.';
+    if (bazaarCtrl.battleyeType.value != 'All')
+      text = '$text, Battleye ${bazaarCtrl.battleyeType.value}';
+    if (bazaarCtrl.location.value != 'All')
+      text = '$text, ${bazaarCtrl.location.value}';
+    if (bazaarCtrl.pvpType.value != 'All')
+      text = '$text, ${bazaarCtrl.pvpType.value}';
+    if (bazaarCtrl.worldType.value != 'All')
+      text = '$text, ${bazaarCtrl.worldType.value} World';
 
     return '$text.';
   }
@@ -289,13 +334,16 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         child: Text(
           _amountText,
           style: TextStyle(
-            fontSize: AppTypography.captionSmall,
+            fontSize: AppTypography.caption,
+            height: 14 / 11,
             color: context.colors.textSecondary,
           ),
         ),
       );
 
-  String get _amountText => bazaarCtrl.filteredList.isEmpty ? '' : '[${bazaarCtrl.filteredList.length}]';
+  String get _amountText => bazaarCtrl.filteredList.isEmpty
+      ? ''
+      : '[${bazaarCtrl.filteredList.length}]';
 
   Widget _world() => _dropdown<World>(
         labelText: 'World',
@@ -326,7 +374,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
     if (bazaarCtrl.battleyeType.value != 'All') {
       for (final World world in worldsCtrl.list) {
-        if (bazaarCtrl.battleyeType.value != world.battleyeType) removalList.add(world);
+        if (bazaarCtrl.battleyeType.value != world.battleyeType)
+          removalList.add(world);
       }
     }
 
@@ -340,7 +389,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
     if (bazaarCtrl.pvpType.value != 'All') {
       for (final World item in worldsCtrl.list) {
-        if (item.pvpType?.toLowerCase() != bazaarCtrl.pvpType.value.toLowerCase()) {
+        if (item.pvpType?.toLowerCase() !=
+            bazaarCtrl.pvpType.value.toLowerCase()) {
           removalList.add(item);
         }
       }
@@ -348,7 +398,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
     if (bazaarCtrl.worldType.value != 'All') {
       for (final World item in worldsCtrl.list) {
-        if (item.worldType?.toLowerCase() != bazaarCtrl.worldType.value.toLowerCase()) {
+        if (item.worldType?.toLowerCase() !=
+            bazaarCtrl.worldType.value.toLowerCase()) {
           removalList.add(item);
         }
       }

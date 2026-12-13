@@ -39,15 +39,19 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
   @override
   Widget build(BuildContext context) => GroupedListRow(
         onTap: _onTap,
-        analyticsLabel: 'highscores_card_${widget.highscoresCtrl.category.value}',
+        analyticsLabel:
+            'highscores_card_${widget.highscoresCtrl.category.value}',
         semanticLabel: _semanticLabel,
         isFirst: widget.index == 0,
         isLast: widget.index == _itemCount - 1,
-        borderColor: widget.item.supporterTitle == null ? null : context.colors.primary,
+        borderColor:
+            widget.item.supporterTitle == null ? null : context.colors.primary,
+        separatorIndent: 12,
         child: _body(),
       );
 
-  int get _itemCount => widget.itemCount ?? widget.highscoresCtrl.filteredList.length;
+  int get _itemCount =>
+      widget.itemCount ?? widget.highscoresCtrl.filteredList.length;
 
   String get _semanticLabel {
     final String value = _value.replaceAll(RegExp(r'<[^>]+>'), '');
@@ -61,28 +65,34 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        SizedBox(
-          height: 20,
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 20),
           child: Row(
             children: <Widget>[
               _rank(),
-              const SizedBox(width: 4),
+              const SizedBox(width: 8),
               Expanded(child: _name()),
               if (wide) const SizedBox(width: 10),
-              if (wide) _info(_value),
+              if (wide) _amount(_value),
             ],
           ),
         ),
         _info('${widget.item.level ?? ''} ${widget.item.world?.name ?? ''}'),
-        if (!wide) _info(_value),
-        if (widget.highscoresCtrl.category.value == 'Rook Master' && expand) _skillsPosition(widget.item),
+        if (!wide)
+          Align(
+            alignment: Alignment.centerRight,
+            child: _amount(_value),
+          ),
+        if (widget.highscoresCtrl.category.value == 'Rook Master' && expand)
+          _skillsPosition(widget.item),
       ],
     );
   }
 
   void _onTap() {
     dismissKeyboard(context);
-    if (widget.highscoresCtrl.category.value == 'Rook Master') return setState(() => expand = !expand);
+    if (widget.highscoresCtrl.category.value == 'Rook Master')
+      return setState(() => expand = !expand);
     _loadCharacter(context);
   }
 
@@ -102,14 +112,15 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         decoration: BoxDecoration(
           color: context.colors.primary,
           borderRadius: BorderRadius.circular(100),
-          border: Border.all(),
+          border: Border.all(color: context.colors.separator),
         ),
         child: Text(
           _rankValue ?? '',
           style: TextStyle(
-            fontSize: AppTypography.captionSmall,
+            fontSize: AppTypography.caption,
             height: 14 / 11,
             fontWeight: FontWeight.w600,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
             color: context.colors.onPrimary,
           ),
         ),
@@ -131,36 +142,65 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
     // if (widget.highscoresCtrl.category.value == 'Experience gained') return true;
     // if (widget.highscoresCtrl.category.value == 'Online time') return true;
     if (widget.highscoresCtrl.searchController.text.isNotEmpty) return false;
-    return widget.highscoresCtrl.rawList.length != widget.highscoresCtrl.filteredList.length;
+    return widget.highscoresCtrl.rawList.length !=
+        widget.highscoresCtrl.filteredList.length;
   }
 
+  // Events hierarchy (audit 2026-12-13): name 15/20 semibold,
+  // info 13/18 secondary, amounts 13/18 semibold tabular right.
   Widget _name() => Text(
         widget.item.name ?? '',
-        style: const TextStyle(
-          height: 1,
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
+          color: context.colors.textPrimary,
           overflow: TextOverflow.ellipsis,
         ),
       );
 
-  Widget _info(String text) => Padding(
-        padding: const EdgeInsets.only(top: 2),
+  Widget _info(String text) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 18),
         child: BetterText(
           text,
           selectable: false,
           maxLines: 1,
           style: TextStyle(
-            fontSize: AppTypography.bodySmall,
+            fontSize: AppTypography.body,
+            height: 18 / 13,
             color: context.colors.textSecondary,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      );
+
+  Widget _amount(String text) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 18),
+        child: BetterText(
+          text,
+          selectable: false,
+          maxLines: 1,
+          textAlign: TextAlign.end,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+            color: context.colors.textSecondary,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       );
 
   String get _value {
-    final bool hideData = LIST.premiumCategories.contains(widget.highscoresCtrl.category.value) &&
-        widget.userCtrl.isLoggedIn.value != true;
+    final bool hideData =
+        LIST.premiumCategories.contains(widget.highscoresCtrl.category.value) &&
+            widget.userCtrl.isLoggedIn.value != true;
 
     if (hideData) return '<primary>???<primary>';
-    if (_rankName == 'Experience gained') return '$_rankName <green>+${widget.item.stringValue}<green>';
+    if (_rankName == 'Experience gained')
+      return '$_rankName <green>+${widget.item.stringValue}<green>';
     if (_rankName == 'Online time') return _onlineTimeValue;
     return '$_rankName <blue>${widget.item.stringValue ?? ''}<blue>';
   }
@@ -173,30 +213,40 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
 
   String get _onlineTimeValue {
     final String timeframe = widget.highscoresCtrl.timeframe.value;
-    final int hours = int.tryParse(widget.item.onlineTime?.split('h').first ?? '') ?? 0;
+    final int hours =
+        int.tryParse(widget.item.onlineTime?.split('h').first ?? '') ?? 0;
     int days = 0;
     if (widget.item.onlineTime?.split('d').length != 1) {
       days = int.tryParse(widget.item.onlineTime?.split('d').first ?? '') ?? 0;
     }
 
     if (timeframe.contains('7')) {
-      if (days >= 3) return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
-      if (days >= 2) return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
-      return '$_rankName <yellow>${widget.item.onlineTime ?? ''}<yellow>';
+      if (days >= 3)
+        return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
+      if (days >= 2)
+        return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
+      // Low band: success, not warning brown/orange (audit).
+      return '$_rankName <green>${widget.item.onlineTime ?? ''}<green>';
     }
     if (timeframe.contains('30')) {
-      if (days >= 12) return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
-      if (days >= 8) return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
-      return '$_rankName <yellow>${widget.item.onlineTime ?? ''}<yellow>';
+      if (days >= 12)
+        return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
+      if (days >= 8)
+        return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
+      return '$_rankName <green>${widget.item.onlineTime ?? ''}<green>';
     }
     if (timeframe.contains('365')) {
-      if (days >= 135) return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
-      if (days >= 90) return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
-      return '$_rankName <yellow>${widget.item.onlineTime ?? ''}<yellow>';
+      if (days >= 135)
+        return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
+      if (days >= 90)
+        return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
+      return '$_rankName <green>${widget.item.onlineTime ?? ''}<green>';
     }
-    if (hours >= 9) return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
-    if (hours >= 6) return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
-    return '$_rankName <yellow>${widget.item.onlineTime ?? ''}<yellow>';
+    if (hours >= 9)
+      return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
+    if (hours >= 6)
+      return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
+    return '$_rankName <green>${widget.item.onlineTime ?? ''}<green>';
   }
 
   Widget _skillsPosition(HighscoresEntry entry) => Column(
@@ -240,14 +290,30 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   _info('Rank'),
-                  _info(entry.expanded?.experience.value == null ? '' : ' #${entry.expanded?.experience.position}'),
-                  _info(entry.expanded?.fist.value == null ? '' : ' #${entry.expanded?.fist.position}'),
-                  _info(entry.expanded?.axe.value == null ? '' : ' #${entry.expanded?.axe.position}'),
-                  _info(entry.expanded?.club.value == null ? '' : ' #${entry.expanded?.club.position}'),
-                  _info(entry.expanded?.sword.value == null ? '' : ' #${entry.expanded?.sword.position}'),
-                  _info(entry.expanded?.distance.value == null ? '' : ' #${entry.expanded?.distance.position}'),
-                  _info(entry.expanded?.shielding.value == null ? '' : ' #${entry.expanded?.shielding.position}'),
-                  _info(entry.expanded?.fishing.value == null ? '' : ' #${entry.expanded?.fishing.position}'),
+                  _info(entry.expanded?.experience.value == null
+                      ? ''
+                      : ' #${entry.expanded?.experience.position}'),
+                  _info(entry.expanded?.fist.value == null
+                      ? ''
+                      : ' #${entry.expanded?.fist.position}'),
+                  _info(entry.expanded?.axe.value == null
+                      ? ''
+                      : ' #${entry.expanded?.axe.position}'),
+                  _info(entry.expanded?.club.value == null
+                      ? ''
+                      : ' #${entry.expanded?.club.position}'),
+                  _info(entry.expanded?.sword.value == null
+                      ? ''
+                      : ' #${entry.expanded?.sword.position}'),
+                  _info(entry.expanded?.distance.value == null
+                      ? ''
+                      : ' #${entry.expanded?.distance.position}'),
+                  _info(entry.expanded?.shielding.value == null
+                      ? ''
+                      : ' #${entry.expanded?.shielding.position}'),
+                  _info(entry.expanded?.fishing.value == null
+                      ? ''
+                      : ' #${entry.expanded?.fishing.position}'),
                 ],
               ),
               const SizedBox(width: 10),
@@ -255,14 +321,30 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   _info('Points'),
-                  _info(entry.expanded?.experience.value == null ? '' : ' +${entry.expanded?.experience.points}'),
-                  _info(entry.expanded?.fist.value == null ? '' : ' +${entry.expanded?.fist.points}'),
-                  _info(entry.expanded?.axe.value == null ? '' : ' +${entry.expanded?.axe.points}'),
-                  _info(entry.expanded?.club.value == null ? '' : ' +${entry.expanded?.club.points}'),
-                  _info(entry.expanded?.sword.value == null ? '' : ' +${entry.expanded?.sword.points}'),
-                  _info(entry.expanded?.distance.value == null ? '' : ' +${entry.expanded?.distance.points}'),
-                  _info(entry.expanded?.shielding.value == null ? '' : ' +${entry.expanded?.shielding.points}'),
-                  _info(entry.expanded?.fishing.value == null ? '' : ' +${entry.expanded?.fishing.points}'),
+                  _info(entry.expanded?.experience.value == null
+                      ? ''
+                      : ' +${entry.expanded?.experience.points}'),
+                  _info(entry.expanded?.fist.value == null
+                      ? ''
+                      : ' +${entry.expanded?.fist.points}'),
+                  _info(entry.expanded?.axe.value == null
+                      ? ''
+                      : ' +${entry.expanded?.axe.points}'),
+                  _info(entry.expanded?.club.value == null
+                      ? ''
+                      : ' +${entry.expanded?.club.points}'),
+                  _info(entry.expanded?.sword.value == null
+                      ? ''
+                      : ' +${entry.expanded?.sword.points}'),
+                  _info(entry.expanded?.distance.value == null
+                      ? ''
+                      : ' +${entry.expanded?.distance.points}'),
+                  _info(entry.expanded?.shielding.value == null
+                      ? ''
+                      : ' +${entry.expanded?.shielding.points}'),
+                  _info(entry.expanded?.fishing.value == null
+                      ? ''
+                      : ' +${entry.expanded?.fishing.points}'),
                 ],
               ),
             ],

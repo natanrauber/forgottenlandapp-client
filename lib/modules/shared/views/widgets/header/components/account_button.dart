@@ -16,6 +16,8 @@ class AccountButton extends StatelessWidget {
         focusColor: context.colors.onBrand.withValues(alpha: 0.18),
         hoverColor: context.colors.onBrand.withValues(alpha: 0.08),
         onPressed: () {
+          DsAnalytics.log('tap',
+              component: 'header_button', label: 'header_account');
           if (ModalRoute.of(context)?.settings.name != Routes.login.name) {
             Get.toNamed<dynamic>(Routes.login.name);
           }

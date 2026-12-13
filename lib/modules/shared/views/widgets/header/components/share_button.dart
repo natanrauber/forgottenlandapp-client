@@ -28,6 +28,8 @@ class _ShareButtonState extends State<ShareButton> {
         padding: const EdgeInsets.only(right: 10),
         child: PopupMenuButton<Widget>(
           tooltip: 'Share',
+          onOpened: () => DsAnalytics.log('tap',
+              component: 'share_menu', label: 'share_menu_open'),
           constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           color: context.colors.bgPaper,
           icon: Icon(
@@ -44,11 +46,16 @@ class _ShareButtonState extends State<ShareButton> {
 
   bool get _allowScreenshot {
     if (widget.screenshotCtrl == null) return false;
-    return <TargetPlatform>[TargetPlatform.windows, TargetPlatform.macOS].contains(defaultTargetPlatform);
+    return <TargetPlatform>[TargetPlatform.windows, TargetPlatform.macOS]
+        .contains(defaultTargetPlatform);
   }
 
   PopupMenuItem<Widget> _copyUrlButton() => PopupMenuItem<Widget>(
-        onTap: appCtrl.copyUrl,
+        onTap: () {
+          DsAnalytics.log('tap',
+              component: 'share_menu', label: 'share_copy_link');
+          appCtrl.copyUrl();
+        },
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
@@ -63,6 +70,8 @@ class _ShareButtonState extends State<ShareButton> {
                 'Copy link',
                 style: TextStyle(
                   fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),
@@ -72,7 +81,11 @@ class _ShareButtonState extends State<ShareButton> {
       );
 
   PopupMenuItem<Widget> _downloadScreenshotButton() => PopupMenuItem<Widget>(
-        onTap: () => appCtrl.shareScreenshot(widget.screenshotCtrl!),
+        onTap: () {
+          DsAnalytics.log('tap',
+              component: 'share_menu', label: 'share_screenshot');
+          appCtrl.shareScreenshot(widget.screenshotCtrl!);
+        },
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
@@ -87,6 +100,8 @@ class _ShareButtonState extends State<ShareButton> {
                 'Screenshot',
                 style: TextStyle(
                   fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),
@@ -96,7 +111,10 @@ class _ShareButtonState extends State<ShareButton> {
       );
 
   PopupMenuItem<Widget> _shareAltButton() => PopupMenuItem<Widget>(
-        onTap: () => SharePlus.instance.share(ShareParams(uri: Uri.base)),
+        onTap: () {
+          DsAnalytics.log('tap', component: 'share_menu', label: 'share_via');
+          SharePlus.instance.share(ShareParams(uri: Uri.base));
+        },
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
@@ -111,6 +129,8 @@ class _ShareButtonState extends State<ShareButton> {
                 'Share via...',
                 style: TextStyle(
                   fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  fontWeight: FontWeight.w600,
                   color: context.colors.textPrimary,
                 ),
               ),

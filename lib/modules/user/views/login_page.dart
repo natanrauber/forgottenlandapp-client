@@ -24,7 +24,13 @@ class _LoginPageState extends State<LoginPage> {
         body: Obx(
           () => Container(
             constraints: const BoxConstraints(maxWidth: 400),
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            margin: const EdgeInsets.only(top: 16),
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: context.colors.bgPaper,
+              borderRadius: BorderRadius.circular(AppRadius.iosCard),
+              border: Border.all(color: context.colors.separator),
+            ),
             child: _body(),
           ),
         ),
@@ -55,9 +61,17 @@ class _LoginPageState extends State<LoginPage> {
         ],
       );
 
-  Widget _title(String text) => Padding(
-        padding: const EdgeInsets.only(left: 3),
-        child: Semantics(header: true, child: SelectableText(text)),
+  Widget _title(String text) => Semantics(
+        header: true,
+        child: SelectableText(
+          text,
+          style: TextStyle(
+            fontSize: 15,
+            height: 20 / 15,
+            fontWeight: FontWeight.w600,
+            color: context.colors.textPrimary,
+          ),
+        ),
       );
 
   CustomTextField _nameInput() => CustomTextField(
@@ -81,16 +95,13 @@ class _LoginPageState extends State<LoginPage> {
         controller: userCtrl.passwordCtrl,
         obscureText: _obscurePassword,
         autofillHints: <String>[
-          switchSignup
-              ? AutofillHints.newPassword
-              : AutofillHints.password,
+          switchSignup ? AutofillHints.newPassword : AutofillHints.password,
         ],
         textInputAction: TextInputAction.done,
         suffixIcon: IconButton(
           tooltip: _obscurePassword ? 'Show password' : 'Hide password',
           constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
-          onPressed: () =>
-              setState(() => _obscurePassword = !_obscurePassword),
+          onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
           icon: Icon(
             _obscurePassword
                 ? Icons.visibility_outlined
@@ -123,6 +134,7 @@ class _LoginPageState extends State<LoginPage> {
 
   PrimaryButton _signupButton() => PrimaryButton(
         text: 'Sign up',
+        analyticsLabel: 'auth_sign_up',
         isLoading: userCtrl.isLoading.value,
         onTap: userCtrl.signup,
       );
@@ -131,9 +143,9 @@ class _LoginPageState extends State<LoginPage> {
         liveRegion: true,
         child: Text(
           userCtrl.error?.value ?? '',
-        style: TextStyle(
-          fontSize: AppTypography.bodyLarge,
-          height: 20 / 14,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
             color: context.colors.dangerText,
           ),
         ),
@@ -141,6 +153,10 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget _switchButton() => TextButton(
         onPressed: () {
+          DsAnalytics.log('tap',
+              component: 'auth_button',
+              label:
+                  switchSignup ? 'auth_switch_signin' : 'auth_switch_signup');
           switchSignup = !switchSignup;
           userCtrl.nameCtrl.clear();
           userCtrl.passwordCtrl.clear();
@@ -155,7 +171,12 @@ class _LoginPageState extends State<LoginPage> {
           switchSignup
               ? 'Already registered? Sign in'
               : 'Not registered? Sign up',
-          style: const TextStyle(decoration: TextDecoration.underline),
+          style: const TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            decoration: TextDecoration.underline,
+          ),
         ),
       );
 
@@ -182,13 +203,19 @@ class _LoginPageState extends State<LoginPage> {
   Widget _codeInfoText1() => BetterText(
         'Copy and paste the following code into your character comment on Tibia.com to verify your account.',
         style: TextStyle(
+          fontSize: AppTypography.body,
+          height: 18 / 13,
           color: context.colors.textSecondary,
         ),
       );
 
   Widget _exampleButton() => TextButton(
-        onPressed: () => launchUrlString(
-            'https://www.tibia.com/community/?subtopic=characters&name=Awaken'),
+        onPressed: () {
+          DsAnalytics.log('tap',
+              component: 'auth_button', label: 'auth_verify_example');
+          launchUrlString(
+              'https://www.tibia.com/community/?subtopic=characters&name=Awaken');
+        },
         style: TextButton.styleFrom(
           minimumSize: const Size(44, 44),
           foregroundColor: context.colors.link,
@@ -207,13 +234,20 @@ class _LoginPageState extends State<LoginPage> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: context.colors.bgPaper,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.iosCard),
+                border: Border.all(color: context.colors.separator),
               ),
               child: BetterText(
                 userCtrl.code?.value ?? '',
                 maxLines: 1,
-                style: const TextStyle(
-                  fontSize: AppTypography.bodySmall,
+                style: TextStyle(
+                  fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  fontWeight: FontWeight.w600,
+                  fontFeatures: const <FontFeature>[
+                    FontFeature.tabularFigures()
+                  ],
+                  color: context.colors.textPrimary,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -224,6 +258,8 @@ class _LoginPageState extends State<LoginPage> {
             tooltip: 'Copy code',
             constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
             onPressed: () {
+              DsAnalytics.log('tap',
+                  component: 'auth_button', label: 'auth_copy_code');
               Clipboard.setData(
                   ClipboardData(text: userCtrl.code?.value ?? ''));
               userCtrl.info = 'Copied!'.obs;
@@ -240,8 +276,8 @@ class _LoginPageState extends State<LoginPage> {
   Widget _infoText() => Text(
         userCtrl.info?.value ?? '',
         style: TextStyle(
-          fontSize: AppTypography.bodyLarge,
-          height: 20 / 14,
+          fontSize: AppTypography.body,
+          height: 18 / 13,
           color: context.colors.success,
         ),
       );
@@ -249,12 +285,16 @@ class _LoginPageState extends State<LoginPage> {
   Widget _codeInfoText2() => BetterText(
         'It may take a while for the comment to update. You can remove the comment after the verification.',
         style: TextStyle(
+          fontSize: AppTypography.body,
+          height: 18 / 13,
           color: context.colors.textSecondary,
         ),
       );
 
   Widget _verifyButton() => PrimaryButton(
         text: userCtrl.verified.value ? 'Sign in' : 'Verify',
+        analyticsLabel:
+            userCtrl.verified.value ? 'auth_sign_in' : 'auth_verify',
         isLoading: userCtrl.isLoading.value,
         color: userCtrl.verified.value ? context.colors.success : null,
         onTap: () {
@@ -308,23 +348,40 @@ class _LoginPageState extends State<LoginPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             //
-            Text('User: ${userCtrl.data?.value.name ?? ''}'),
+            Text(
+              'User: ${userCtrl.data?.value.name ?? ''}',
+              style: TextStyle(
+                fontSize: AppTypography.body,
+                height: 18 / 13,
+                fontWeight: FontWeight.w600,
+                color: context.colors.textPrimary,
+              ),
+            ),
 
             const SizedBox(height: 10),
 
-            Text('Status: ${userCtrl.data?.value.subscriber == true ? 'Premmium Account' : 'Free Account'}'),
+            Text(
+              'Status: ${userCtrl.data?.value.subscriber == true ? 'Premmium Account' : 'Free Account'}',
+              style: TextStyle(
+                fontSize: AppTypography.body,
+                height: 18 / 13,
+                color: context.colors.textSecondary,
+              ),
+            ),
           ],
         ),
       );
 
   PrimaryButton _signinButton() => PrimaryButton(
         text: 'Sign in',
+        analyticsLabel: 'auth_sign_in',
         isLoading: userCtrl.isLoading.value,
         onTap: userCtrl.signin,
       );
 
   PrimaryButton _signoutButton() => PrimaryButton(
         text: 'Sign out',
+        analyticsLabel: 'auth_sign_out',
         isLoading: userCtrl.isLoading.value,
         onTap: userCtrl.signout,
       );

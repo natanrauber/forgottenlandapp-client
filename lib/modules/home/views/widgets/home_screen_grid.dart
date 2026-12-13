@@ -28,11 +28,11 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   Widget build(BuildContext context) => Obx(() {
         _featureButtons.settingsCtrl.features.length;
         return Builder(
-        builder: (_) {
-          if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
-          if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
-          return _gridNarrow();
-        },
+          builder: (_) {
+            if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
+            if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
+            return _gridNarrow();
+          },
         );
       });
 
@@ -69,13 +69,15 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         ],
       );
 
-  Widget _grid({String? name, required List<GridButtonModel> list, bool asRow = false}) {
+  Widget _grid(
+      {String? name, required List<GridButtonModel> list, bool asRow = false}) {
     final int crossAxisCount = asRow ? list.length : 4;
     double screenWidth = MediaQuery.of(context).size.width;
     screenWidth = screenWidth > 436 && !asRow ? 436 : screenWidth;
     if (screenWidth > 1280) screenWidth = 1280;
     final double spacing = (crossAxisCount - 1) * crossAxisSpacing;
-    final double buttonWidth = (screenWidth - spacing - 32 - 24) / crossAxisCount;
+    final double buttonWidth =
+        (screenWidth - spacing - 32 - 24) / crossAxisCount;
     final double buttonHeight = buttonWidth + (asRow ? 23 : 36);
 
     return Column(
@@ -87,8 +89,11 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
           constraints: asRow ? null : const BoxConstraints(maxWidth: 404),
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
           decoration: BoxDecoration(
-            color: asRow && MediaQuery.of(context).size.width >= 1280 ? context.colors.bgDefault : context.colors.bgPaper,
-            borderRadius: BorderRadius.circular(8),
+            color: asRow && MediaQuery.of(context).size.width >= 1280
+                ? context.colors.bgDefault
+                : context.colors.bgPaper,
+            borderRadius: BorderRadius.circular(AppRadius.iosCard),
+            border: Border.all(color: context.colors.separator),
           ),
           child: GridView.builder(
             shrinkWrap: true,
@@ -96,22 +101,27 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: crossAxisCount,
               crossAxisSpacing: crossAxisSpacing,
-              childAspectRatio: buttonWidth / (buttonHeight < (asRow ? 109 : 122) ? buttonHeight : (asRow ? 109 : 122)),
+              childAspectRatio: buttonWidth /
+                  (buttonHeight < (asRow ? 109 : 122)
+                      ? buttonHeight
+                      : (asRow ? 109 : 122)),
             ),
             itemCount: list.length,
-            itemBuilder: (_, int index) => _gridItemBuilder(list, index, crossAxisCount, asRow),
+            itemBuilder: (_, int index) =>
+                _gridItemBuilder(list, index, crossAxisCount, asRow),
           ),
         ),
       ],
     );
   }
 
-  Widget _title(String text) => Padding(
-        padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(text),
+  Widget _title(String text) => SectionHeader(
+        title: text,
+        selectable: true,
       );
 
-  Widget _gridItemBuilder(List<GridButtonModel> list, int index, int crossAxisCount, bool asRow) {
+  Widget _gridItemBuilder(
+      List<GridButtonModel> list, int index, int crossAxisCount, bool asRow) {
     final GridButtonModel item = list[index];
 
     return Column(
@@ -128,26 +138,33 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
     screenWidth = screenWidth > 436 && !asRow ? 436 : screenWidth;
     if (screenWidth > 1280) screenWidth = 1280;
     final double spacing = (crossAxisCount - 1) * crossAxisSpacing;
-    final double buttonSize = (screenWidth - spacing - 32 - 24) / crossAxisCount;
+    final double buttonSize =
+        (screenWidth - spacing - 32 - 24) / crossAxisCount;
 
     return ClickableContainer(
       enabled: item.enabled,
       onTap: item.onTap,
       semanticLabel: item.shortName ?? item.name.replaceAll('\n', ' '),
+      analyticsLabel:
+          'home_grid_${(item.shortName ?? item.name).toLowerCase().replaceAll('\n', '_').replaceAll(' ', '_')}',
       height: buttonSize,
       width: buttonSize,
       constraints: const BoxConstraints(maxHeight: 86, maxWidth: 86),
+      // Solid fill, no translucent button background (audit).
       color: asRow && MediaQuery.of(context).size.width >= 1280
           ? context.colors.bgPaper
-          : context.colors.bgDefault.withValues(alpha: 0.75),
+          : context.colors.bgDefault,
       hoverColor: context.colors.bgHover,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.iosCard),
+        border: Border.all(color: context.colors.separator),
       ),
       child: Icon(
         item.icon,
         size: 30 + item.resizeBy,
-        color: item.enabled ? context.colors.textPrimary : context.colors.textSecondary.withValues(alpha: 0.5),
+        color: item.enabled
+            ? context.colors.textPrimary
+            : context.colors.textSecondary,
       ),
     );
   }
@@ -157,9 +174,12 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         textAlign: TextAlign.center,
         maxLines: 2,
         style: TextStyle(
-          fontSize: asRow ? 10 : 11,
-          height: asRow ? 15 / 10 : 15 / 11,
-          color: item.enabled ? context.colors.textPrimary : context.colors.textSecondary.withValues(alpha: 0.5),
+          fontSize: AppTypography.caption,
+          height: 14 / 11,
+          fontWeight: FontWeight.w600,
+          color: item.enabled
+              ? context.colors.textPrimary
+              : context.colors.textSecondary,
           overflow: TextOverflow.ellipsis,
         ),
       );

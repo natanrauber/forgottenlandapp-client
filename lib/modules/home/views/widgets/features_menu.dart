@@ -31,18 +31,19 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
         // library buttons stuck disabled after async load.
         _featureButtons.settingsCtrl.features.length;
         return Container(
-        width: 225,
-        padding: EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: context.colors.bgDefault,
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: ListView.builder(
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemCount: _allButtons.length,
-          itemBuilder: _itemBuilder,
-        ),
+          width: 225,
+          padding: EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: context.colors.bgPaper,
+            borderRadius: BorderRadius.circular(AppRadius.iosCard),
+            border: Border.all(color: context.colors.separator),
+          ),
+          child: ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: _allButtons.length,
+            itemBuilder: _itemBuilder,
+          ),
         );
       });
 
@@ -57,11 +58,13 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           enabled: item.enabled,
           onTap: item.onTap,
           semanticLabel: item.shortName ?? item.name.replaceAll('\n', ' '),
-          analyticsLabel: 'feature_${item.name}',
+          analyticsLabel:
+              'sidebar_feature_${(item.shortName ?? item.name).toLowerCase().replaceAll('\n', '_').replaceAll(' ', '_')}',
           color: context.colors.bgPaper,
           hoverColor: context.colors.bgHover,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(AppRadius.iosCard),
+            border: Border.all(color: context.colors.separator),
           ),
           padding: EdgeInsets.symmetric(horizontal: 12),
           child: Row(
@@ -69,7 +72,9 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
               Icon(
                 item.icon,
                 size: 26 + item.resizeBy,
-                color: item.enabled ? context.colors.textPrimary : context.colors.textSecondary.withValues(alpha: 0.5),
+                color: item.enabled
+                    ? context.colors.textPrimary
+                    : context.colors.textSecondary,
               ),
               SizedBox(width: 12),
               Expanded(
@@ -80,9 +85,12 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      height: 1.2,
+                      height: 18 / 13,
                       fontSize: AppTypography.body,
-                      color: context.colors.textPrimary,
+                      fontWeight: FontWeight.w600,
+                      color: item.enabled
+                          ? context.colors.textPrimary
+                          : context.colors.textSecondary,
                     ),
                   ),
                 ),

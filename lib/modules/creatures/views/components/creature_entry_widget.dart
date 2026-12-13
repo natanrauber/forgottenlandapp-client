@@ -43,13 +43,16 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
         analyticsLabel: 'creature_card_toggle',
-        semanticLabel: expandedView ? 'Collapse creature' : 'Expand creature',
+        semanticLabel:
+            '${expandedView ? 'Collapse' : 'Expand'} ${widget.entry.name ?? 'creature'}',
         semanticExpanded: expandedView,
         padding: const EdgeInsets.all(12),
         hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.vertical(
-            top: _isFirst ? const Radius.circular(AppRadius.iosCard) : Radius.zero,
+            top: _isFirst
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
             bottom: !expandedView && _isLast
                 ? const Radius.circular(AppRadius.iosCard)
                 : Radius.zero,
@@ -100,8 +103,9 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
       return Text(
         widget.entry.name ?? '',
         style: TextStyle(
-          fontSize: AppTypography.body,
-          height: 16 / 13,
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
           color: context.colors.textPrimary,
         ),
         textAlign: TextAlign.left,
@@ -111,8 +115,9 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
     return Text(
       widget.entry.name ?? '',
       style: TextStyle(
-        fontSize: AppTypography.body,
-        height: 32 / 13,
+        fontSize: 15,
+        height: 20 / 15,
+        fontWeight: FontWeight.w600,
         color: context.colors.textPrimary,
       ),
       maxLines: 1,
@@ -130,8 +135,8 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         child: BetterText(
           _resultText,
           style: TextStyle(
-            fontSize: AppTypography.bodySmall,
-            height: 18 / 12,
+            fontSize: AppTypography.body,
+            height: 18 / 13,
             color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.left,
@@ -143,22 +148,19 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
     return highlightSearchMatches(widget.entry.text ?? '', filter);
   }
 
-  Widget _toggleViewButton() => ClickableContainer(
-        onTap: _toggleView,
-        analyticsLabel: 'creature_card_toggle',
-        semanticLabel: expandedView ? 'Collapse creature' : 'Expand creature',
-        semanticExpanded: expandedView,
-        height: 44,
-        width: 44,
-        alignment: Alignment.center,
-        hoverColor: context.colors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-        ),
-        child: Icon(
-          expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-          size: 17,
-          color: context.colors.textSecondary,
+  // Chevron only: the header is the single toggle action, so this
+  // must not be a second nested button for screen readers (audit).
+  Widget _toggleViewButton() => ExcludeSemantics(
+        child: SizedBox(
+          height: 44,
+          width: 44,
+          child: Icon(
+            expandedView
+                ? CupertinoIcons.chevron_up
+                : CupertinoIcons.chevron_down,
+            size: 17,
+            color: context.colors.textSecondary,
+          ),
         ),
       );
 

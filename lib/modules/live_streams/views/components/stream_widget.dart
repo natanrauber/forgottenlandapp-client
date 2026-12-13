@@ -8,9 +8,11 @@ import 'package:url_launcher/url_launcher_string.dart';
 import '../../../character/controllers/character_controller.dart';
 
 class StreamWidget extends StatefulWidget {
-  const StreamWidget(this.item);
+  const StreamWidget(this.item, {this.index = 0, this.itemCount = 1});
 
   final LiveStream item;
+  final int index;
+  final int itemCount;
 
   @override
   State<StreamWidget> createState() => _StreamWidgetState();
@@ -19,23 +21,31 @@ class StreamWidget extends StatefulWidget {
 class _StreamWidgetState extends State<StreamWidget> {
   final CharacterController characterCtrl = Get.find<CharacterController>();
 
+  // Grouped inset row: radius 12, hairline, button semantics with
+  // streamer/title/viewers in the label, analytics (audit).
   @override
-  Widget build(BuildContext context) => MergeSemantics(
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: _onTap,
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            focusColor: context.colors.focusRing.withValues(alpha: 0.18),
-            mouseCursor: SystemMouseCursors.click,
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(25, 20, 25, 20),
-            decoration: _decoration(context),
-            child: MediaQuery.of(context).size.width < 770 ? _verticalLayout() : _horizontalLayout(),
-          ),
-          ),
-        ),
+  Widget build(BuildContext context) => GroupedListRow(
+        onTap: _onTap,
+        analyticsLabel: 'stream_card',
+        semanticLabel: _semanticLabel,
+        isFirst: widget.index == 0,
+        isLast: widget.index == widget.itemCount - 1,
+        separatorIndent: 12,
+        padding: const EdgeInsets.all(12),
+        child: MediaQuery.of(context).size.width < 770
+            ? _verticalLayout()
+            : _horizontalLayout(),
       );
+
+  String get _semanticLabel {
+    final List<String> parts = <String>[
+      widget.item.userName ?? '',
+      widget.item.title ?? '',
+      '${widget.item.viewerCount ?? 0} viewers',
+      if (widget.item.tags.isNotEmpty) 'tags ${widget.item.tags.join(', ')}',
+    ];
+    return parts.where((String p) => p.trim().isNotEmpty).join(', ');
+  }
 
   Widget _horizontalLayout() => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,7 +69,8 @@ class _StreamWidgetState extends State<StreamWidget> {
                 _title(),
                 _tags(widget.item.tags, 10),
                 if (_tagCount(widget.item.tags) < widget.item.tags.length)
-                  _tags(widget.item.tags.sublist(_tagCount(widget.item.tags)), 5),
+                  _tags(
+                      widget.item.tags.sublist(_tagCount(widget.item.tags)), 5),
               ],
             ),
           ),
@@ -89,7 +100,7 @@ class _StreamWidgetState extends State<StreamWidget> {
   Widget _thumbnail({double? height}) => WebImage(
         widget.item.thumbUrl,
         height: height,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(AppRadius.iosCard),
         borderThickness: 1,
         borderColor: context.colors.primary,
       );
@@ -98,7 +109,11 @@ class _StreamWidgetState extends State<StreamWidget> {
         height: 20,
         child: Row(
           children: <Widget>[
-            const Icon(CupertinoIcons.person_fill, size: 18),
+            Semantics(
+                label: 'Streamer',
+                image: true,
+                child: ExcludeSemantics(
+                    child: Icon(CupertinoIcons.person_fill, size: 18))),
             const SizedBox(width: 4),
             _name(),
           ],
@@ -109,7 +124,11 @@ class _StreamWidgetState extends State<StreamWidget> {
         height: 20,
         child: Row(
           children: <Widget>[
-            const Icon(CupertinoIcons.eye_fill, size: 16),
+            Semantics(
+                label: 'Viewers',
+                image: true,
+                child: ExcludeSemantics(
+                    child: Icon(CupertinoIcons.eye_fill, size: 16))),
             const SizedBox(width: 4),
             _viewerCount(),
           ],
@@ -121,24 +140,27 @@ class _StreamWidgetState extends State<StreamWidget> {
     _openLivestreamExternal();
   }
 
-  BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: context.colors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: context.colors.bgPaper),
-      );
-
   Widget _name() => Text(
         widget.item.userName ?? '',
-        style: const TextStyle(
-          height: 1,
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
+          color: context.colors.textPrimary,
           overflow: TextOverflow.ellipsis,
         ),
       );
 
   Widget _viewerCount() => Text(
         widget.item.viewerCount?.toString() ?? '',
-        style: const TextStyle(
-          height: 1,
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: AppTypography.body,
+          height: 18 / 13,
+          fontWeight: FontWeight.w600,
+          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+          color: context.colors.textPrimary,
           overflow: TextOverflow.ellipsis,
         ),
       );
@@ -148,7 +170,8 @@ class _StreamWidgetState extends State<StreamWidget> {
         child: BetterText(
           widget.item.title ?? '',
           style: TextStyle(
-            fontSize: AppTypography.bodySmall,
+            fontSize: AppTypography.body,
+            height: 18 / 13,
             color: context.colors.textSecondary,
           ),
         ),
@@ -172,7 +195,8 @@ class _StreamWidgetState extends State<StreamWidget> {
       if (tag.length > 10) tag = tag.substring(0, 10);
       // ignore: use_string_buffers
       result = '$result$tag ';
-      if (result.length > (MediaQuery.of(context).size.width > 770 ? 35 : 30)) return count;
+      if (result.length > (MediaQuery.of(context).size.width > 770 ? 35 : 30))
+        return count;
       count++;
     }
     return count;
@@ -194,9 +218,11 @@ class _StreamWidgetState extends State<StreamWidget> {
           Text(
             _tagText(tag),
             style: TextStyle(
-              fontSize: AppTypography.captionSmall,
-              height: 20 / 10,
-              color: tag == 'Verified' ? context.colors.success : context.colors.textSecondary,
+              fontSize: AppTypography.caption,
+              height: 20 / 11,
+              color: tag == 'Verified'
+                  ? context.colors.success
+                  : context.colors.textSecondary,
             ),
           ),
           if (tag.length > 10) const SizedBox(width: 1),
@@ -204,8 +230,8 @@ class _StreamWidgetState extends State<StreamWidget> {
             Text(
               '...',
               style: TextStyle(
-                fontSize: AppTypography.captionSmall,
-                height: 20 / 10,
+                fontSize: AppTypography.caption,
+                height: 20 / 11,
                 letterSpacing: -4,
                 color: context.colors.textSecondary,
               ),
@@ -222,6 +248,7 @@ class _StreamWidgetState extends State<StreamWidget> {
   }
 
   Future<void> _openLivestreamExternal() async {
-    launchUrlString('https://twitch.tv/${widget.item.userName?.toLowerCase() ?? ''}');
+    launchUrlString(
+        'https://twitch.tv/${widget.item.userName?.toLowerCase() ?? ''}');
   }
 }
