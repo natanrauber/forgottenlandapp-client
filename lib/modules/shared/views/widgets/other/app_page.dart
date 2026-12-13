@@ -58,7 +58,10 @@ class _AppPageState extends State<AppPage> {
       appCtrl.ensureSplashIsVisited();
       if (appCtrl.visitedSplash) {
         _logScreenEvent();
-        if (!_featureDisabled) widget.postFrameCallback?.call();
+        // Always load data; reactive body gates display. A one-time
+        // disabled check here permanently skipped getAll when flags
+        // had not loaded yet (library pages stuck not loading).
+        widget.postFrameCallback?.call();
       }
     });
   }
@@ -125,7 +128,10 @@ class _AppPageState extends State<AppPage> {
                                       padding: widget.padding,
                                       child: Container(
                                         constraints: _bodyConstraints,
-                                        child: _featureDisabled ? _disabledPageBody() : widget.body ?? Container(),
+                                        child: Obx(() {
+                                          settingsCtrl.features.length;
+                                          return _featureDisabled ? _disabledPageBody() : widget.body ?? Container();
+                                        }),
                                       ),
                                     ),
                                     AppFooter(),

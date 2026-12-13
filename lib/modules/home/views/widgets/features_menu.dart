@@ -26,7 +26,11 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
       ];
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => Obx(() {
+        // Rebuild when feature flags load/refresh; plain list left
+        // library buttons stuck disabled after async load.
+        _featureButtons.settingsCtrl.features.length;
+        return Container(
         width: 225,
         padding: EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -39,7 +43,8 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           itemCount: _allButtons.length,
           itemBuilder: _itemBuilder,
         ),
-      );
+        );
+      });
 
   Widget _itemBuilder(_, int index) {
     GridButtonModel item = _allButtons[index];
@@ -64,7 +69,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
               Icon(
                 item.icon,
                 size: 26 + item.resizeBy,
-                color: item.enabled ? context.colors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
+                color: item.enabled ? context.colors.textPrimary : context.colors.textSecondary.withValues(alpha: 0.5),
               ),
               SizedBox(width: 12),
               Expanded(
