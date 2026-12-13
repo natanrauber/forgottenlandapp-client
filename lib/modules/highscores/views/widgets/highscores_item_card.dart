@@ -16,9 +16,14 @@ class HighscoresItemCard extends StatefulWidget {
     required this.characterCtrl,
     required this.highscoresCtrl,
     required this.userCtrl,
+    this.itemCount,
   });
 
   final int index;
+
+  /// Visible row count for grouped-list first/last radius; defaults to
+  /// the full filtered list (the page passes fewer when data is hidden).
+  final int? itemCount;
   final HighscoresEntry item;
   final CharacterController characterCtrl;
   final HighscoresController highscoresCtrl;
@@ -32,14 +37,23 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
   bool expand = false;
 
   @override
-  Widget build(BuildContext context) => ClickableContainer(
+  Widget build(BuildContext context) => GroupedListRow(
         onTap: _onTap,
-        padding: const EdgeInsets.all(12),
-        color: widget.index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-        hoverColor: AppColors.bgHover,
-        decoration: _decoration,
+        analyticsLabel: 'highscores_card_${widget.highscoresCtrl.category.value}',
+        semanticLabel: _semanticLabel,
+        isFirst: widget.index == 0,
+        isLast: widget.index == _itemCount - 1,
+        borderColor: widget.item.supporterTitle == null ? null : AppColors.primary,
         child: _body(),
       );
+
+  int get _itemCount => widget.itemCount ?? widget.highscoresCtrl.filteredList.length;
+
+  String get _semanticLabel {
+    final String value = _value.replaceAll(RegExp(r'<[^>]+>'), '');
+    return 'Rank ${_rankValue ?? ''}, ${widget.item.name ?? ''}, '
+        'level ${widget.item.level ?? ''} ${widget.item.world?.name ?? ''}, $value';
+  }
 
   Widget _body() {
     final bool wide = MediaQuery.of(context).size.width >= 600;
@@ -78,16 +92,6 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
     Get.toNamed<dynamic>(Routes.character.name);
     widget.characterCtrl.searchCharacter();
   }
-
-  BoxDecoration get _decoration => BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(widget.index == 0 ? 8 : 0),
-          topRight: Radius.circular(widget.index == 0 ? 8 : 0),
-          bottomLeft: Radius.circular(widget.index == widget.highscoresCtrl.filteredList.length - 1 ? 8 : 0),
-          bottomRight: Radius.circular(widget.index == widget.highscoresCtrl.filteredList.length - 1 ? 8 : 0),
-        ),
-        border: widget.item.supporterTitle == null ? null : Border.all(color: AppColors.primary),
-      );
 
   Widget _rank() => Container(
         height: 18,

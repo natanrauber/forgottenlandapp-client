@@ -14,9 +14,14 @@ class EventItemCard extends StatelessWidget {
     required this.item,
     required this.characterCtrl,
     required this.eventsCtrl,
+    this.itemCount,
   });
 
   final int index;
+
+  /// Visible row count for grouped-list first/last radius; defaults to
+  /// the full events list.
+  final int? itemCount;
   final EventEntry item;
   final CharacterController characterCtrl;
   final EventsController eventsCtrl;
@@ -29,17 +34,34 @@ class EventItemCard extends StatelessWidget {
   bool get _isDeath => item.type == 'death';
 
   @override
-  Widget build(BuildContext context) => ClickableContainer(
+  Widget build(BuildContext context) => GroupedListRow(
         onTap: () => _onTap(context),
         analyticsLabel: 'event_card_${item.type}',
-        padding: const EdgeInsets.all(AppSpacing.md),
-        color: index.isEven
-            ? AppColors.bgPaper
-            : AppColors.bgPaper.withValues(alpha: 0.5),
-        hoverColor: AppColors.bgHover,
-        decoration: _decoration,
+        semanticLabel: _semanticLabel,
+        isFirst: index == 0,
+        isLast: index == (itemCount ?? eventsCtrl.list.length) - 1,
+        // Hairline aligns with the text column: 12 padding + 32 badge + 10 gap.
+        separatorIndent: 54,
+        accentColor: _typeColor,
         child: _body(context),
       );
+
+  /// One merged screen-reader node per row: name, level, event, amounts,
+  /// world and date (plus death reason) instead of fragmented texts.
+  String get _semanticLabel {
+    final List<String> parts = <String>[
+      item.character ?? '',
+      'level ${item.level ?? ''}',
+      item.label,
+      if (!_isDeath) item.levelChange,
+      if (item.levelAmountText.isNotEmpty) item.levelAmountText,
+      if (item.expAmountText.isNotEmpty) item.expAmountText,
+      '${item.world ?? ''}, ${item.displayDate}',
+      if (item.isProvisional) 'in progress',
+      if (_isDeath && _deathReason.isNotEmpty) _deathReason,
+    ];
+    return parts.where((String p) => p.trim().isNotEmpty).join(', ');
+  }
 
   Widget _body(BuildContext context) => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +133,7 @@ class EventItemCard extends StatelessWidget {
           style: TextStyle(
             fontSize: AppTypography.bodySmall,
             fontWeight: FontWeight.w600,
-            color: _typeColor,
+            color: EventStyle.textColorFor(item.type),
           ),
         ),
       );
@@ -159,7 +181,7 @@ class EventItemCard extends StatelessWidget {
                 text: item.label,
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
-                  color: _typeColor,
+                  color: EventStyle.textColorFor(item.type),
                 ),
               ),
               if (!_isDeath) TextSpan(text: ' · ${item.levelChange}'),
@@ -184,7 +206,7 @@ class EventItemCard extends StatelessWidget {
           maxLines: 2,
           style: TextStyle(
             fontSize: AppTypography.bodySmall,
-            color: AppColors.red.withValues(alpha: 0.8),
+            color: AppColors.dangerText,
           ),
         ),
       );
@@ -200,18 +222,6 @@ class EventItemCard extends StatelessWidget {
     Get.toNamed<dynamic>(Routes.character.name);
     characterCtrl.searchCharacter();
   }
-
-  BoxDecoration get _decoration => BoxDecoration(
-        border: Border(left: BorderSide(color: _typeColor, width: 3)),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(index == 0 ? 8 : 0),
-          topRight: Radius.circular(index == 0 ? 8 : 0),
-          bottomLeft:
-              Radius.circular(index == eventsCtrl.list.length - 1 ? 8 : 0),
-          bottomRight:
-              Radius.circular(index == eventsCtrl.list.length - 1 ? 8 : 0),
-        ),
-      );
 
   // 20px name row, same as the highscores card, so the name baseline
   // sits at the same height as on the other list pages.

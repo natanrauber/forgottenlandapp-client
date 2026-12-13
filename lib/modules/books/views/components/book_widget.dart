@@ -13,9 +13,13 @@ import '../../../../utils/utils.dart';
 import '../../controllers/books_controller.dart';
 
 class BookWidget extends StatefulWidget {
-  const BookWidget(this.book);
+  const BookWidget(this.book, {this.index = 0, this.itemCount = 1});
 
   final Book book;
+
+  /// Position in the grouped list, for first/last corner radius.
+  final int index;
+  final int itemCount;
 
   @override
   State<BookWidget> createState() => _BookWidgetState();
@@ -27,8 +31,15 @@ class _BookWidgetState extends State<BookWidget> {
   BooksController booksCtrl = Get.find<BooksController>();
 
   @override
-  Widget build(BuildContext context) => Container(
-        decoration: _decoration(context),
+  bool get _isFirst => widget.index == 0;
+  bool get _isLast => widget.index == widget.itemCount - 1;
+
+  // Grouped row shell owns bgPaper/radius/separator; the header keeps
+  // its own tap target so expanded text stays selectable.
+  Widget build(BuildContext context) => GroupedListRow(
+        isFirst: _isFirst,
+        isLast: _isLast,
+        padding: EdgeInsets.zero,
         child: expandedView ? _expandedBody() : _collapsedBody(),
       );
 
@@ -67,19 +78,18 @@ class _BookWidgetState extends State<BookWidget> {
         ],
       );
 
-  BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.bgPaper),
-      );
-
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
+        analyticsLabel: 'book_card_toggle',
         padding: const EdgeInsets.all(12),
-        color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.vertical(
+            top: _isFirst ? const Radius.circular(AppRadius.iosCard) : Radius.zero,
+            bottom: !expandedView && _descriptionText == null && _isLast
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+          ),
         ),
         child: Row(
           children: <Widget>[
@@ -177,7 +187,7 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.bgDefault),
+        child: const Divider(height: 1, color: AppColors.separator),
       );
 
   Widget _text() => BetterText(
@@ -245,13 +255,13 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _toggleViewButton() => ClickableContainer(
         onTap: _toggleView,
+        analyticsLabel: 'book_card_toggle',
         height: 32,
         width: 32,
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Icon(
           expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,

@@ -126,9 +126,10 @@ class _CreaturesPageState extends State<CreaturesPage>
   Widget _itemBuilder(BuildContext context, int index) {
     final CreatureEntry entry = creatureCtrl.entries[index];
 
-    return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
-      child: CreatureEntryWidget(entry),
+    return CreatureEntryWidget(
+      entry,
+      index: index,
+      itemCount: creatureCtrl.entries.length,
     );
   }
 }

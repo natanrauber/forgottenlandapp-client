@@ -14,9 +14,14 @@ class OnlineEntryWidget extends StatefulWidget {
     required this.item,
     required this.characterCtrl,
     required this.onlineCtrl,
+    this.itemCount,
   });
 
   final int index;
+
+  /// Visible row count for grouped-list first/last radius; defaults to
+  /// the full filtered list.
+  final int? itemCount;
   final HighscoresEntry item;
   final CharacterController characterCtrl;
   final OnlineController onlineCtrl;
@@ -27,12 +32,16 @@ class OnlineEntryWidget extends StatefulWidget {
 
 class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
   @override
-  Widget build(BuildContext context) => ClickableContainer(
+  Widget build(BuildContext context) => GroupedListRow(
         onTap: _onTap,
-        padding: const EdgeInsets.all(12),
-        color: widget.index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-        hoverColor: AppColors.bgHover,
-        decoration: _decoration,
+        analyticsLabel: 'online_card',
+        semanticLabel: '${widget.item.name ?? ''}, online, '
+            'level ${widget.item.level ?? ''}, ${widget.item.world?.name ?? ''}',
+        isFirst: widget.index == 0,
+        isLast: widget.index ==
+            (widget.itemCount ?? widget.onlineCtrl.filteredList.length) - 1,
+        borderColor:
+            widget.item.supporterTitle == null ? null : AppColors.primary,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -64,16 +73,6 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
     Get.toNamed<dynamic>(Routes.character.name);
     widget.characterCtrl.searchCharacter();
   }
-
-  BoxDecoration get _decoration => BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(widget.index == 0 ? 8 : 0),
-          topRight: Radius.circular(widget.index == 0 ? 8 : 0),
-          bottomLeft: Radius.circular(widget.index == widget.onlineCtrl.filteredList.length - 1 ? 8 : 0),
-          bottomRight: Radius.circular(widget.index == widget.onlineCtrl.filteredList.length - 1 ? 8 : 0),
-        ),
-        border: widget.item.supporterTitle == null ? null : Border.all(color: AppColors.primary),
-      );
 
   Widget _name() => Text(
         widget.item.name ?? '',
