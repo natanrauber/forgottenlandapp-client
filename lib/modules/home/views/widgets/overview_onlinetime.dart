@@ -28,8 +28,11 @@ class _OverviewOnlinetimeState extends State<OverviewOnlinetime> {
           list: homeCtrl.overviewOnlinetime,
           customValueText: _itemValueText,
           showBar: true,
-          barColorFirst: context.colors.link,
-          barColorLast: context.colors.link,
+          // Yellow-to-red heat gradient (heatLow at low values,
+          // heatHigh at the top); OverviewWidget lerps last->first
+          // by value fraction, so first is the red end.
+          barColorFirst: context.colors.heatHigh,
+          barColorLast: context.colors.heatLow,
           topValue: _sinceServerSave,
         ),
       );
