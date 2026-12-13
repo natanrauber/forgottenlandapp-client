@@ -114,11 +114,14 @@ class _LatestEventsState extends State<LatestEvents> {
         color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
         child: Row(
           children: <Widget>[
+            // 13px slot, matching the single-digit rank column
+            // ('1.') of the other overview widgets, so character
+            // names start at the same x as exp gain / online time.
             SizedBox(
-              width: 20,
+              width: 13,
               child: Icon(
                 EventStyle.iconFor(item.type),
-                size: 15,
+                size: 13,
                 color: EventStyle.colorFor(item.type),
               ),
             ),

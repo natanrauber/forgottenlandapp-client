@@ -57,25 +57,27 @@ class EventItemCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _iconBadge(),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(child: _infoColumn()),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           _levelBadge(),
         ],
       );
 
+  // 32px, matching the sprite slot on creature/book cards (the
+  // StatusBadge default of 40 made event cards taller than the rest).
   Widget _iconBadge() => StatusBadge(
         icon: EventStyle.iconFor(item.type),
         color: _typeColor,
+        size: 32,
+        iconSize: 16,
       );
 
   Widget _infoColumn() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _name(),
-          const SizedBox(height: 2),
           _infoLine(),
-          _dateLine(),
           if (item.type == 'death' && _deathReason.isNotEmpty)
             _reasonLine(),
         ],
@@ -84,22 +86,30 @@ class EventItemCard extends StatelessWidget {
   Widget _levelBadge() => Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: <Widget>[
-          Text(
-            'Lv ${item.level ?? ''}',
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              height: 1,
+          // Same 20px first row as the name, so 'Lv' and the character
+          // name share a baseline.
+          SizedBox(
+            height: 20,
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: Text(
+                'Lv ${item.level ?? ''}',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  height: 1,
+                ),
+              ),
             ),
           ),
           if (_deltaText.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.only(top: 4),
+              padding: const EdgeInsets.only(top: 2),
               child: Text(
                 _deltaText,
                 style: TextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: _typeColor,
                 ),
               ),
@@ -107,23 +117,41 @@ class EventItemCard extends StatelessWidget {
         ],
       );
 
-  Widget _infoLine() => RichText(
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        text: TextSpan(
-          style: TextStyle(
-            fontSize: 12,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
-          ),
-          children: <TextSpan>[
-            TextSpan(
-              text: item.label,
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                color: _typeColor,
+  /// One secondary line like the highscores card's info line (12px,
+  /// top padding 2): type, level change, world and date, with the
+  /// provisional chip beside it for today's rows.
+  Widget _infoLine() => Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: RichText(
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                text: TextSpan(
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary.withValues(alpha: 0.5),
+                  ),
+                  children: <TextSpan>[
+                    TextSpan(
+                      text: item.label,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: _typeColor,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' · ${item.levelChange} · ${item.world ?? ''} · ${item.displayDate}',
+                    ),
+                  ],
+                ),
               ),
             ),
-            TextSpan(text: ' · ${item.levelChange} · ${item.world ?? ''}'),
+            if (item.isProvisional) ...<Widget>[
+              const SizedBox(width: 6),
+              _provisionalChip(),
+            ],
           ],
         ),
       );
@@ -171,35 +199,20 @@ class EventItemCard extends StatelessWidget {
         ),
       );
 
-  Widget _name() => Text(
-        item.character ?? '',
-        style: const TextStyle(
-          height: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      );
-
-  /// Finalized rows show their raw date; today's provisional rows show
-  /// "Today" plus a chip, since they can still change or disappear until
-  /// server save finalizes the day.
-  Widget _dateLine() => Padding(
-        padding: const EdgeInsets.only(top: 2),
-        child: Row(
-          children: <Widget>[
-            BetterText(
-              item.displayDate,
-              selectable: false,
-              maxLines: 1,
-              style: TextStyle(
-                fontSize: 12,
-                color: AppColors.textSecondary.withValues(alpha: 0.5),
-              ),
+  // 20px name row, same as the highscores card, so the name baseline
+  // sits at the same height as on the other list pages.
+  Widget _name() => SizedBox(
+        height: 20,
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            item.character ?? '',
+            maxLines: 1,
+            style: const TextStyle(
+              height: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-            if (item.isProvisional) ...<Widget>[
-              const SizedBox(width: 6),
-              _provisionalChip(),
-            ],
-          ],
+          ),
         ),
       );
 
@@ -221,8 +234,8 @@ class EventItemCard extends StatelessWidget {
             const Text(
               'In progress',
               style: TextStyle(
-                fontSize: 10,
-                height: 1,
+                fontSize: 11,
+                height: 14 / 11,
                 color: AppColors.warning,
               ),
             ),
