@@ -32,7 +32,9 @@ class EventItemCard extends StatelessWidget {
   Widget build(BuildContext context) => ClickableContainer(
         onTap: () => _onTap(context),
         padding: const EdgeInsets.all(AppSpacing.md),
-        color: index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+        color: index.isEven
+            ? AppColors.bgPaper
+            : AppColors.bgPaper.withValues(alpha: 0.5),
         hoverColor: AppColors.bgHover,
         decoration: _decoration,
         child: _body(context),
@@ -43,7 +45,7 @@ class EventItemCard extends StatelessWidget {
         children: <Widget>[
           _iconBadge(),
           const SizedBox(width: 10),
-          Expanded(child: _infoColumn()),
+          Expanded(child: _infoColumn(context)),
         ],
       );
 
@@ -62,11 +64,11 @@ class EventItemCard extends StatelessWidget {
   ///   event         | exp gain/loss     (level up/down only)
   ///   reason/killer                      (death only, when present)
   /// Deaths show the level badge but no level/exp amounts.
-  Widget _infoColumn() => Column(
+  Widget _infoColumn(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _row(_name(), _levelBadge()),
-          _row(_worldDateLine(), _amountText(item.levelAmountText)),
+          _row(_worldDateLine(context), _amountText(item.levelAmountText)),
           _row(_eventLine(), _amountText(item.expAmountText)),
           if (_isDeath && _deathReason.isNotEmpty) _reasonLine(),
         ],
@@ -120,7 +122,9 @@ class EventItemCard extends StatelessWidget {
 
   /// World + date below the name/level row, with the provisional
   /// chip beside it for today's rows ("world · Today [In progress]").
-  Widget _worldDateLine() => Padding(
+  /// On narrow screens (< 600, the app's mobile breakpoint) the chip
+  /// is icon-only so it never crowds out the date.
+  Widget _worldDateLine(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 2),
         child: Row(
           children: <Widget>[
@@ -134,7 +138,7 @@ class EventItemCard extends StatelessWidget {
             ),
             if (item.isProvisional) ...<Widget>[
               const SizedBox(width: 6),
-              _provisionalChip(),
+              _provisionalChip(context),
             ],
           ],
         ),
@@ -225,30 +229,44 @@ class EventItemCard extends StatelessWidget {
         ),
       );
 
-  Widget _provisionalChip() => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-        decoration: BoxDecoration(
-          color: AppColors.warning.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(AppRadius.md),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Icon(
-              MdiIcons.clockOutline,
-              size: 11,
-              color: AppColors.warning,
-            ),
-            const SizedBox(width: 3),
-            const Text(
-              'In progress',
-              style: TextStyle(
-                fontSize: 11,
-                height: 14 / 11,
+  /// Provisional chip: icon + "In progress" on wider screens,
+  /// icon-only below the 600px mobile breakpoint so the world/date
+  /// line keeps its full width. Tooltip/semantics keep the label.
+  Widget _provisionalChip(BuildContext context) {
+    final bool iconOnly = MediaQuery.of(context).size.width < 600;
+    return Tooltip(
+      message: 'In progress',
+      child: Semantics(
+        label: 'In progress',
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+          decoration: BoxDecoration(
+            color: AppColors.warning.withValues(alpha: 0.15),
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Icon(
+                MdiIcons.clockOutline,
+                size: 11,
                 color: AppColors.warning,
               ),
-            ),
-          ],
+              if (!iconOnly) ...<Widget>[
+                const SizedBox(width: 3),
+                const Text(
+                  'In progress',
+                  style: TextStyle(
+                    fontSize: 11,
+                    height: 14 / 11,
+                    color: AppColors.warning,
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
-      );
+      ),
+    );
+  }
 }
