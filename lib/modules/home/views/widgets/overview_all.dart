@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
+import 'package:get/get.dart';
 
+import '../../../settings/controllers/settings_controller.dart';
 import 'widgets.dart';
 
 class OverviewAll extends StatefulWidget {
@@ -14,7 +16,11 @@ class OverviewAll extends StatefulWidget {
 }
 
 class _OverviewAllState extends State<OverviewAll> {
+  final SettingsController settingsCtrl = Get.find<SettingsController>();
   Timer? _sinceSaveTimer;
+
+  bool get _eventsEnabled =>
+      settingsCtrl.isFeatureEnabled('Events', enabledWhenMissing: true);
 
   @override
   void initState() {
@@ -46,8 +52,10 @@ class _OverviewAllState extends State<OverviewAll> {
               OverviewExpgain(),
               const SizedBox(height: 20),
               OverviewOnlinetime(),
-              const SizedBox(height: 20),
-              LatestEvents(),
+              if (_eventsEnabled) ...<Widget>[
+                const SizedBox(height: 20),
+                LatestEvents(),
+              ],
               const SizedBox(height: 20),
               OverviewRookmaster(),
               const SizedBox(height: 20),
