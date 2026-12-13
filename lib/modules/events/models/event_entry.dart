@@ -1,4 +1,5 @@
 import 'package:forgottenlandapp_utils/utils.dart';
+import 'package:intl/intl.dart';
 
 class EventEntry {
   EventEntry({
@@ -42,6 +43,8 @@ class EventEntry {
     switch (type) {
       case 'advancement':
         return 'Level up';
+      case 'regression':
+        return 'Level down';
       case 'death':
         return 'Death';
       default:
@@ -51,9 +54,49 @@ class EventEntry {
 
   String get levelChange => '${previousLevel ?? ''} → ${level ?? ''}';
 
-  /// Signed level change: +1/+2 for advancements, 0 for deaths (same
-  /// level, exp lost instead).
+  /// Signed level change: +1/+2 for advancements, -1/-2 for level
+  /// downs, 0 for deaths.
   int get levelDelta => (level ?? 0) - (previousLevel ?? 0);
+
+  /// Signed exp change that day, or null when either snapshot is missing.
+  int? get expDelta =>
+      expBefore == null || expAfter == null ? null : expAfter! - expBefore!;
+
+  bool get _showsAmounts => type == 'advancement' || type == 'regression';
+
+  /// "+2 levels" / "-1 level" for level up/down; deaths show no amounts.
+  String get levelAmountText {
+    if (!_showsAmounts || levelDelta == 0) return '';
+    final String sign = levelDelta > 0 ? '+' : '-';
+    final int n = levelDelta.abs();
+    return '$sign$n ${n == 1 ? 'level' : 'levels'}';
+  }
+
+  /// "+1,234,567 exp" / "-70,000 exp" (thousand separators, like the
+  /// bazaar's NumberFormat.decimalPattern); deaths show no amounts.
+  String get expAmountText {
+    final int? delta = expDelta;
+    if (!_showsAmounts || delta == null || delta == 0) return '';
+    final String sign = delta > 0 ? '+' : '-';
+    return '$sign${NumberFormat.decimalPattern().format(delta.abs())} exp';
+  }
+
+  /// Compact amounts for the 30px widget rows: "+2 · +1.2M exp" /
+  /// "-1 · -70k exp"; deaths show no amounts.
+  String get compactAmountText {
+    if (!_showsAmounts || levelDelta == 0) return '';
+    final String level = '${levelDelta > 0 ? '+' : ''}$levelDelta';
+    final int? delta = expDelta;
+    if (delta == null || delta == 0) return level;
+    final int abs = delta.abs();
+    final String sign = delta > 0 ? '+' : '-';
+    final String exp = abs >= 1000000
+        ? '$sign${(abs / 1000000).toStringAsFixed(1)}M exp'
+        : abs >= 1000
+            ? '$sign${(abs / 1000).toStringAsFixed(0)}k exp'
+            : '$sign$abs exp';
+    return '$level · $exp';
+  }
 
   /// Provisional while the Tibia day is still in progress: today's rows are
   /// recomputed hourly from the net movement so far and only become final
