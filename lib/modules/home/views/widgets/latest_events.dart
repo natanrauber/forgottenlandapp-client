@@ -161,7 +161,9 @@ class _LatestEventsState extends State<LatestEvents> {
               style: TextStyle(
                 fontSize: AppTypography.captionSmall,
                 height: 17 / 11,
-                color: EventStyle.colorFor(item.type, context.colors),
+                // Small text: dangerText variant so death/level-down
+                // red passes AA, matching the events page amounts.
+                color: EventStyle.textColorFor(item.type, context.colors),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
