@@ -39,7 +39,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
 
   Widget _title() => SelectableText(
         'Live streams',
-        style: appTheme().textTheme.titleMedium,
+        style: Theme.of(context).textTheme.titleMedium,
       );
 
   Widget _divider() => Container(
