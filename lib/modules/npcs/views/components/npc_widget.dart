@@ -85,7 +85,7 @@ class _NpcWidgetState extends State<NpcWidget> {
         style: TextStyle(
           fontSize: AppTypography.body,
           height: 16 / 13,
-          color: context.colors.primary,
+          color: context.colors.textPrimary,
         ),
         textAlign: TextAlign.left,
       );
@@ -96,7 +96,7 @@ class _NpcWidgetState extends State<NpcWidget> {
       style: TextStyle(
         fontSize: AppTypography.body,
         height: 32 / 13,
-        color: context.colors.primary,
+        color: context.colors.textPrimary,
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -149,6 +149,7 @@ class _NpcWidgetState extends State<NpcWidget> {
             : Icon(
                 expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
                 size: 17,
+                color: context.colors.textSecondary,
               ),
       );
 
