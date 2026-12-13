@@ -212,7 +212,7 @@ class EventItemCard extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const Icon(
+            Icon(
               MdiIcons.clockOutline,
               size: 11,
               color: AppColors.warning,

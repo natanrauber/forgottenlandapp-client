@@ -146,7 +146,7 @@ class _LatestEventsState extends State<LatestEvents> {
               ),
             if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
             if (item.isProvisional) ...<Widget>[
-              const Icon(
+              Icon(
                 MdiIcons.clockOutline,
                 size: 11,
                 color: AppColors.warning,
