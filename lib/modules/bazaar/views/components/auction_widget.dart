@@ -94,7 +94,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
         child: BetterText(
           text,
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.textSecondary,
           ),
         ),

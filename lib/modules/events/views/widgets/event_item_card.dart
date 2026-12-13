@@ -90,7 +90,7 @@ class EventItemCard extends StatelessWidget {
           child: Text(
             'Lv ${item.level ?? ''}',
             style: const TextStyle(
-              fontSize: 14,
+              fontSize: AppTypography.bodyLarge,
               fontWeight: FontWeight.w600,
               height: 1,
             ),
@@ -106,7 +106,7 @@ class EventItemCard extends StatelessWidget {
           text,
           textAlign: TextAlign.end,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             fontWeight: FontWeight.w600,
             color: _typeColor,
           ),
@@ -114,7 +114,7 @@ class EventItemCard extends StatelessWidget {
       );
 
   TextStyle get _secondaryStyle => TextStyle(
-        fontSize: 12,
+        fontSize: AppTypography.bodySmall,
         color: AppColors.textSecondary.withValues(alpha: 0.5),
       );
 
@@ -178,7 +178,7 @@ class EventItemCard extends StatelessWidget {
           selectable: false,
           maxLines: 2,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.red.withValues(alpha: 0.8),
           ),
         ),
@@ -243,7 +243,7 @@ class EventItemCard extends StatelessWidget {
             const Text(
               'In progress',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: AppTypography.captionSmall,
                 height: 14 / 11,
                 color: AppColors.warning,
               ),

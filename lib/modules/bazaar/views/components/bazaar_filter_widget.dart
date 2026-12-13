@@ -139,7 +139,7 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   Widget _popupItemText(dynamic value, dynamic selectedItem) => Text(
         value.toString(),
         style: TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.bodyLarge,
           color: _popupItemTextColor(value, selectedItem),
         ),
       );
@@ -154,7 +154,7 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   Widget _worldOnlineAmount(World value, dynamic selectedItem) => Text(
         ' [${_onlineAmount(value)}]',
         style: TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.bodyLarge,
           color: _worldOnlineAmountTextColor(value, selectedItem),
         ),
       );
@@ -245,7 +245,7 @@ class _BazaarFiltersState extends State<BazaarFilters> {
           child: Text(
             _selectedFiltersText,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: AppTypography.captionSmall,
               color: AppColors.textSecondary,
             ),
           ),
@@ -269,7 +269,7 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         child: Text(
           _amountText,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             color: AppColors.textSecondary,
           ),
         ),

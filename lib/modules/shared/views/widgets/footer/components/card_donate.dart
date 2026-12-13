@@ -37,7 +37,7 @@ class _CardDonateState extends State<CardDonate> {
   Widget _body() => SelectableText.rich(
         TextSpan(
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             height: 1.5,
             fontWeight: FontWeight.w200,
             color: AppColors.textSecondary,

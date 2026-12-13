@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import '../controllers/guilds_controller.dart';
 import '../../shared/controllers/worlds_controller.dart';
 import '../../shared/views/widgets/header/app_header.dart';
@@ -82,7 +83,7 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
                     children: <Widget>[
                       SelectableText(
                         guildsCtrl.list[index].name ?? '',
-                        style: const TextStyle(fontSize: 18),
+                        style: const TextStyle(fontSize: AppTypography.titleLarge),
                       ),
                     ],
                   ),

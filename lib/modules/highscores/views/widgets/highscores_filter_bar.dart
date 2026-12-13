@@ -144,7 +144,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   Widget _popupItemText(dynamic value, dynamic selectedItem) => Text(
         value.toString(),
         style: TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.bodyLarge,
           color: _popupItemTextColor(value, selectedItem),
         ),
       );
@@ -270,7 +270,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         child: Text(
           _selectedFiltersText,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             color: AppColors.textSecondary,
           ),
         ),
@@ -302,7 +302,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         child: Text(
           'Updated: ${highscoresCtrl.rankLastUpdate?.replaceAll('-', '.')}',
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             color: AppColors.textSecondary,
           ),
         ),

@@ -142,7 +142,7 @@ class _StreamWidgetState extends State<StreamWidget> {
         child: BetterText(
           widget.item.title ?? '',
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.textSecondary,
           ),
         ),
@@ -188,7 +188,7 @@ class _StreamWidgetState extends State<StreamWidget> {
           Text(
             _tagText(tag),
             style: TextStyle(
-              fontSize: 10,
+              fontSize: AppTypography.captionSmall,
               height: 20 / 10,
               color: tag == 'Verified' ? AppColors.green : AppColors.textSecondary,
             ),
@@ -198,7 +198,7 @@ class _StreamWidgetState extends State<StreamWidget> {
             const Text(
               '...',
               style: TextStyle(
-                fontSize: 10,
+                fontSize: AppTypography.captionSmall,
                 height: 20 / 10,
                 letterSpacing: -4,
                 color: AppColors.textSecondary,

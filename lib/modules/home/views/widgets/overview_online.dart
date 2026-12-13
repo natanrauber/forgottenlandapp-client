@@ -33,7 +33,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         child: SelectableText(
           'Online now',
           style: TextStyle(
-            fontSize: 13,
+            fontSize: AppTypography.body,
             height: 22 / 13,
           ),
         ),
@@ -124,7 +124,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           item.name ?? '',
           maxLines: 1,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             height: 19 / 11,
             overflow: TextOverflow.ellipsis,
           ),
@@ -135,7 +135,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         '${item.world?.name ?? ''} <blue>${item.level?.toString() ?? ''}<blue>',
         selectable: false,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.captionSmall,
           height: 19 / 11,
           color: AppColors.textSecondary.withValues(alpha: 0.5),
           overflow: TextOverflow.ellipsis,
@@ -155,7 +155,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         child: const Text(
           'See all',
           style: TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.primary,
           ),
         ),

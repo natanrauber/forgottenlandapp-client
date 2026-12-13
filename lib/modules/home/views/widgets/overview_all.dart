@@ -73,7 +73,7 @@ class _OverviewAllState extends State<OverviewAll> {
         textAlign: TextAlign.right,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.captionSmall,
           height: 22 / 11,
           color: AppColors.textSecondary.withValues(alpha: 0.8),
         ),

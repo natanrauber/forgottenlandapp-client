@@ -167,7 +167,7 @@ class _AppPageState extends State<AppPage> {
             SelectableText.rich(
               TextSpan(
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTypography.bodySmall,
                   height: 1.5,
                   fontWeight: FontWeight.w200,
                   color: AppColors.textSecondary,

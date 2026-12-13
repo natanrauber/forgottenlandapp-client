@@ -111,7 +111,7 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
         child: Text(
           value.toString(),
           style: TextStyle(
-            fontSize: 14,
+            fontSize: AppTypography.bodyLarge,
             color: _popupItemTextColor(value, selectedItem),
           ),
         ),
