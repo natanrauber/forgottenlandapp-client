@@ -27,21 +27,12 @@ class EventItemCard extends StatelessWidget {
   /// is readable at a glance while scrolling.
   Color get _typeColor => EventStyle.colorFor(item.type);
 
-  /// Level change shown on the right: "+1" for advancements, and the
-  /// exp lost ("-70k exp") for deaths.
-  String get _deltaText {
-    final int delta = item.levelDelta;
-    if (item.type == 'death') {
-      final int lost = (item.expBefore ?? 0) - (item.expAfter ?? 0);
-      if (lost <= 0) return '';
-      if (lost >= 1000000) return '-${(lost / 1000000).toStringAsFixed(1)}M exp';
-      if (lost >= 1000) return '-${(lost / 1000).toStringAsFixed(0)}k exp';
-      return '-$lost exp';
-    }
-    if (delta > 0) return '+$delta';
-    if (delta < 0) return '$delta';
-    return '';
-  }
+  /// Amounts shown on the right for level up/down ("+2 levels",
+  /// "+1,234,567 exp"). Deaths show no level/exp amounts and no
+  /// level badge — only character, world, date and the reason.
+  String get _deltaText => <String>[item.levelAmountText, item.expAmountText]
+      .where((String s) => s.isNotEmpty)
+      .join('\n');
 
   @override
   Widget build(BuildContext context) => ClickableContainer(
@@ -59,8 +50,10 @@ class EventItemCard extends StatelessWidget {
           _iconBadge(),
           const SizedBox(width: 10),
           Expanded(child: _infoColumn()),
-          const SizedBox(width: 10),
-          _levelBadge(),
+          if (item.type != 'death') ...<Widget>[
+            const SizedBox(width: 10),
+            _levelBadge(),
+          ],
         ],
       );
 
@@ -107,6 +100,7 @@ class EventItemCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 2),
               child: Text(
                 _deltaText,
+                textAlign: TextAlign.end,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -142,7 +136,9 @@ class EventItemCard extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                      text: ' · ${item.levelChange} · ${item.world ?? ''} · ${item.displayDate}',
+                      text: item.type == 'death'
+                          ? ' · ${item.world ?? ''} · ${item.displayDate}'
+                          : ' · ${item.levelChange} · ${item.world ?? ''} · ${item.displayDate}',
                     ),
                   ],
                 ),
