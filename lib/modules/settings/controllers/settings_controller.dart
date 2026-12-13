@@ -12,6 +12,21 @@ class SettingsController extends Controller {
 
   List<Feature> features = <Feature>[];
 
+  /// Whether [name] is enabled in the features table.
+  ///
+  /// Before the features are loaded (empty list) everything counts as
+  /// disabled, matching the feature buttons. Once loaded, a missing row
+  /// counts as disabled unless [enabledWhenMissing] is set — used by
+  /// Events so it stays visible until its row is inserted, and only an
+  /// explicit `enabled = false` row turns it off.
+  bool isFeatureEnabled(String name, {bool enabledWhenMissing = false}) {
+    if (features.isEmpty) return false;
+    for (final Feature e in features) {
+      if (e.name == name) return e.enabled;
+    }
+    return enabledWhenMissing;
+  }
+
   Future<MyHttpResponse?> getFeatures({bool force = false}) async {
     if (isLoading.value) return null;
     if (!force && features.isNotEmpty) return null;
@@ -19,7 +34,8 @@ class SettingsController extends Controller {
     isLoading.value = true;
     if (force) features.clear();
 
-    final MyHttpResponse response = await httpClient.get('${env[EnvVar.pathForgottenLandApi]}/settings/features');
+    final MyHttpResponse response = await httpClient
+        .get('${env[EnvVar.pathForgottenLandApi]}/settings/features');
 
     if (response.success && response.dataAsMap['data'] is List) {
       for (final dynamic e in response.dataAsMap['data'] as List<dynamic>) {

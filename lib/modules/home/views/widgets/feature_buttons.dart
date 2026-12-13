@@ -19,7 +19,10 @@ class FeatureButtons {
   final SettingsController settingsCtrl;
 
   bool _isEnabled(String name) =>
-      settingsCtrl.features.firstWhereOrNull((Feature e) => e.name == name)?.enabled ?? false;
+      settingsCtrl.features
+          .firstWhereOrNull((Feature e) => e.name == name)
+          ?.enabled ??
+      false;
 
   GridButtonModel get home => GridButtonModel(
         enabled: true,
@@ -74,8 +77,10 @@ class FeatureButtons {
         icon: FontAwesomeIcons.chartLine,
         resizeBy: -4,
         onTap: () {
-          final String timeframe = highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
-          return Get.toNamed<dynamic>('${Routes.highscores.name}/experiencegained/$timeframe');
+          final String timeframe =
+              highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
+          return Get.toNamed<dynamic>(
+              '${Routes.highscores.name}/experiencegained/$timeframe');
         },
       );
 
@@ -85,7 +90,8 @@ class FeatureButtons {
         shortName: 'Rook Master',
         icon: FontAwesomeIcons.trophy,
         resizeBy: -4,
-        onTap: () => Get.toNamed<dynamic>('${Routes.highscores.name}/rookmaster'),
+        onTap: () =>
+            Get.toNamed<dynamic>('${Routes.highscores.name}/rookmaster'),
       );
 
   GridButtonModel _onlineTime() => GridButtonModel(
@@ -95,13 +101,17 @@ class FeatureButtons {
         icon: FontAwesomeIcons.solidClock,
         resizeBy: -4,
         onTap: () {
-          final String timeframe = highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
-          return Get.toNamed<dynamic>('${Routes.highscores.name}/onlinetime/$timeframe');
+          final String timeframe =
+              highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
+          return Get.toNamed<dynamic>(
+              '${Routes.highscores.name}/onlinetime/$timeframe');
         },
       );
 
   GridButtonModel _events() => GridButtonModel(
-        enabled: _isEnabled('Highscores'),
+        // Events has its own flag; missing row = enabled until inserted.
+        enabled:
+            settingsCtrl.isFeatureEnabled('Events', enabledWhenMissing: true),
         name: 'Events',
         icon: MdiIcons.bell,
         resizeBy: -2,

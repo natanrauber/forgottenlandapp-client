@@ -6,6 +6,7 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 import '../../../../core/routes.dart';
 import '../../../events/models/event_entry.dart';
 import '../../../events/views/widgets/events_info_button.dart';
+import '../../../settings/controllers/settings_controller.dart';
 import '../../controllers/home_controller.dart';
 
 /// "Latest events" sidebar widget: the 5 most recent character events
@@ -21,6 +22,12 @@ class LatestEvents extends StatefulWidget {
 
 class _LatestEventsState extends State<LatestEvents> {
   final HomeController homeCtrl = Get.find<HomeController>();
+  final SettingsController settingsCtrl = Get.find<SettingsController>();
+
+  /// Hidden entirely when the Events feature flag is off. A missing
+  /// Events row counts as enabled until it is inserted.
+  bool get _eventsEnabled =>
+      settingsCtrl.isFeatureEnabled('Events', enabledWhenMissing: true);
 
   @override
   void initState() {
@@ -28,19 +35,23 @@ class _LatestEventsState extends State<LatestEvents> {
     // The sidebar also shows on pages other than home, where nothing else
     // triggers the load.
     if (homeCtrl.latestEvents.isEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => homeCtrl.getLatestEvents());
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => homeCtrl.getLatestEvents());
     }
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          _header(),
-          const SizedBox(height: 3),
-          _body(),
-        ],
-      );
+  Widget build(BuildContext context) {
+    if (!_eventsEnabled) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        _header(),
+        const SizedBox(height: 3),
+        _body(),
+      ],
+    );
+  }
 
   Widget _header() => Container(
         height: 22,
@@ -66,7 +77,8 @@ class _LatestEventsState extends State<LatestEvents> {
 
   Widget _body() => Obx(
         () => ShimmerLoading(
-          isLoading: homeCtrl.isLoadingLatestEvents.value && homeCtrl.latestEvents.isEmpty,
+          isLoading: homeCtrl.isLoadingLatestEvents.value &&
+              homeCtrl.latestEvents.isEmpty,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(5),
             child: ClickableContainer(
@@ -74,15 +86,21 @@ class _LatestEventsState extends State<LatestEvents> {
               // the whole body; with no data yet, tapping retries the load.
               onTap: _onBodyTap,
               height: 150,
-              alignment: homeCtrl.latestEvents.isEmpty ? Alignment.center : Alignment.topLeft,
-              color: homeCtrl.latestEvents.isEmpty ? AppColors.bgPaper : Colors.transparent,
+              alignment: homeCtrl.latestEvents.isEmpty
+                  ? Alignment.center
+                  : Alignment.topLeft,
+              color: homeCtrl.latestEvents.isEmpty
+                  ? AppColors.bgPaper
+                  : Colors.transparent,
               hoverColor: AppColors.bgHover,
               child: Builder(
                 builder: (_) {
                   if (homeCtrl.latestEvents.isEmpty) return _empty();
                   return Column(
                     children: <Widget>[
-                      for (int i = 0; i < homeCtrl.latestEvents.length && i < 5; i++)
+                      for (int i = 0;
+                          i < homeCtrl.latestEvents.length && i < 5;
+                          i++)
                         _row(i, homeCtrl.latestEvents[i]),
                     ],
                   );
@@ -111,7 +129,9 @@ class _LatestEventsState extends State<LatestEvents> {
   Widget _row(int index, EventEntry item) => Container(
         height: 30,
         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-        color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+        color: index.isOdd
+            ? AppColors.bgPaper
+            : AppColors.bgPaper.withValues(alpha: 0.5),
         child: Row(
           children: <Widget>[
             // 13px slot, matching the single-digit rank column
@@ -147,7 +167,8 @@ class _LatestEventsState extends State<LatestEvents> {
                   color: AppColors.textSecondary.withValues(alpha: 0.5),
                 ),
               ),
-            if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
+            if (MediaQuery.of(context).size.width >= 1280)
+              const SizedBox(width: 10),
             if (item.isProvisional) ...<Widget>[
               Icon(
                 MdiIcons.clockOutline,
