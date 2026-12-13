@@ -57,7 +57,13 @@ class EventsController extends Controller {
       } else if (response.success) {
         final List<dynamic> rows = response.dataAsMap['data'] as List<dynamic>? ?? <dynamic>[];
         for (final dynamic row in rows) {
-          if (row is Map<String, dynamic>) list.add(EventEntry.fromJson(row));
+          if (row is Map<String, dynamic>) {
+            final EventEntry entry = EventEntry.fromJson(row);
+            // Level down only happens on death, and the death entry has
+            // more detail, so regression rows are hidden. The ETL no
+            // longer emits them; this filters rows already stored.
+            if (entry.type != 'regression') list.add(entry);
+          }
         }
         if (rows.length < 50) loadedAll.value = true;
       } else {

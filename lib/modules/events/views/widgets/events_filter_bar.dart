@@ -19,7 +19,6 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
   static const Map<String, String> _typeLabels = <String, String>{
     'all': 'All',
     'advancement': 'Level up',
-    'regression': 'Level down',
     'death': 'Death',
   };
 

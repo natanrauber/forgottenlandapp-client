@@ -9,7 +9,7 @@ import '../../../events/views/widgets/events_info_button.dart';
 import '../../controllers/home_controller.dart';
 
 /// "Latest events" sidebar widget: the 5 most recent character events
-/// (advancements, deaths, regressions), sized exactly like the other
+/// (advancements and deaths), sized exactly like the other
 /// overview sidebar widgets (22 title + 150 body, 5 rows of 30).
 /// Like the exp gain / online time widgets, the whole preview is one
 /// tap target opening the full feed; rows do not open the character.

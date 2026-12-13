@@ -84,7 +84,15 @@ class HomeController extends Controller {
       );
       if (response.success && response.dataAsMap['data'] is List<dynamic>) {
         final List<dynamic> rows = response.dataAsMap['data'] as List<dynamic>;
-        latestEvents.value = rows.whereType<Map<String, dynamic>>().map(EventEntry.fromJson).take(5).toList();
+        // Regression (level down) rows are hidden: they only happen on
+        // death, which is shown with more detail. Filter before take(5)
+        // so stored regression rows don't shrink the widget.
+        latestEvents.value = rows
+            .whereType<Map<String, dynamic>>()
+            .map(EventEntry.fromJson)
+            .where((EventEntry e) => e.type != 'regression')
+            .take(5)
+            .toList();
       }
     } catch (e) {
       customPrint(e, color: PrintColor.red);
