@@ -1,4 +1,5 @@
 export './home_screen_grid.dart';
+export './latest_events.dart';
 export './news_widget.dart';
 export './overview_all.dart';
 export './overview_experience.dart';

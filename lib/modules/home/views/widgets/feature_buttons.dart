@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
@@ -102,7 +103,7 @@ class FeatureButtons {
   GridButtonModel _events() => GridButtonModel(
         enabled: _isEnabled('Highscores'),
         name: 'Events',
-        icon: CupertinoIcons.bell,
+        icon: MdiIcons.bell,
         resizeBy: -2,
         onTap: () => Get.toNamed<dynamic>(Routes.events.name),
       );

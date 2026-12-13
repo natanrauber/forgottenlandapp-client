@@ -17,11 +17,13 @@ class _HomePageState extends State<HomePage> {
   final OnlineController onlineCtrl = Get.find<OnlineController>();
 
   Future<void> _loadHomeData() async {
+    homeCtrl.getLatestEvents();
     await homeCtrl.getNews();
     homeCtrl.runTimer();
   }
 
   Future<void> _refreshHomeData() async {
+    homeCtrl.getLatestEvents();
     await homeCtrl.getNews();
   }
 
@@ -43,6 +45,8 @@ class _HomePageState extends State<HomePage> {
         ),
       );
 
+  // Wide layout: the Latest events widget lives in the AppPage sidebar
+  // (OverviewAll), between Online time and Rook Master.
   Widget _bodyWide() => NewsWidget();
 
   Widget _bodyMedium() => Row(
@@ -56,6 +60,8 @@ class _HomePageState extends State<HomePage> {
                 OverviewExpgain(),
                 const SizedBox(height: 16, width: 16),
                 OverviewOnlinetime(),
+                const SizedBox(height: 16, width: 16),
+                LatestEvents(),
                 const SizedBox(height: 16, width: 16),
                 OverviewRookmaster(),
                 const SizedBox(height: 16, width: 16),
@@ -72,6 +78,8 @@ class _HomePageState extends State<HomePage> {
           OverviewExpgain(),
           const SizedBox(height: 16, width: 16),
           OverviewOnlinetime(),
+          const SizedBox(height: 16, width: 16),
+          LatestEvents(),
           const SizedBox(height: 16, width: 16),
           NewsWidget(),
           const SizedBox(height: 16, width: 16),

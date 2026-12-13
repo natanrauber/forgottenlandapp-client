@@ -47,6 +47,8 @@ class _OverviewAllState extends State<OverviewAll> {
               const SizedBox(height: 20),
               OverviewOnlinetime(),
               const SizedBox(height: 20),
+              LatestEvents(),
+              const SizedBox(height: 20),
               OverviewRookmaster(),
               const SizedBox(height: 20),
               OverviewExperience(),
