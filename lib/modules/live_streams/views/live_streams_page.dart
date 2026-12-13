@@ -57,7 +57,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
         child: const SelectableText(
           'Live streams on Twitch containing the word "Rookgaard" in their title or tags will be shown here.',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             color: AppColors.textSecondary,
           ),
         ),

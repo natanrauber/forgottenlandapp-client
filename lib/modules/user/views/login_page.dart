@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget _errorText() => Text(
         userCtrl.error?.value ?? '',
         style: const TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.bodyLarge,
           height: 20 / 14,
           color: AppColors.red,
         ),
@@ -190,7 +190,7 @@ class _LoginPageState extends State<LoginPage> {
                 userCtrl.code?.value ?? '',
                 maxLines: 1,
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTypography.bodySmall,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -216,7 +216,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget _infoText() => Text(
         userCtrl.info?.value ?? '',
         style: const TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.bodyLarge,
           height: 20 / 14,
           color: AppColors.green,
         ),

@@ -176,7 +176,7 @@ class _CharacterPageState extends State<CharacterPage> {
         child: SelectableText(
           title,
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: AppTypography.bodyLarge,
             height: 22 / 14,
           ),
         ),
@@ -188,7 +188,7 @@ class _CharacterPageState extends State<CharacterPage> {
         child: BetterText(
           text,
           style: const TextStyle(
-            fontSize: 13,
+            fontSize: AppTypography.body,
             height: 16 / 13,
             color: AppColors.textSecondary,
           ),
@@ -361,7 +361,7 @@ class _CharacterPageState extends State<CharacterPage> {
             Text(
               'View on Tibia.com',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppTypography.body,
                 color: AppColors.primary,
               ),
             ),

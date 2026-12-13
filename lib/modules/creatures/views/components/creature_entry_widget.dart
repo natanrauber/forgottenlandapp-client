@@ -78,7 +78,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
       return Text(
         widget.entry.name ?? '',
         style: const TextStyle(
-          fontSize: 13,
+          fontSize: AppTypography.body,
           height: 16 / 13,
           color: AppColors.primary,
         ),
@@ -89,7 +89,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
     return Text(
       widget.entry.name ?? '',
       style: const TextStyle(
-        fontSize: 13,
+        fontSize: AppTypography.body,
         height: 32 / 13,
         color: AppColors.primary,
       ),
@@ -108,7 +108,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         child: BetterText(
           _resultText,
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             height: 18 / 12,
             color: AppColors.textSecondary,
           ),

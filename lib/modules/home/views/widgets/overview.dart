@@ -137,7 +137,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _itemRank(HighscoresEntry item) => Text(
         '${item.rank}.',
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.captionSmall,
           height: 17 / 11,
           color: item.isOnline ? Colors.transparent : AppColors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -151,7 +151,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _itemWorld(HighscoresEntry item) => Text(
         item.world?.name ?? '',
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.captionSmall,
           height: 17 / 11,
           color: AppColors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -162,7 +162,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
           item.name ?? '',
           maxLines: 1,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             height: 17 / 11,
             overflow: TextOverflow.ellipsis,
           ),
@@ -173,7 +173,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         widget.customValueText?.call(item) ?? item.stringValue ?? '',
         selectable: false,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.captionSmall,
           height: 17 / 11,
           color: _valueColor(item),
           overflow: TextOverflow.ellipsis,

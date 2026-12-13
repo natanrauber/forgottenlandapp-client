@@ -32,7 +32,7 @@ class _NewsWidgetState extends State<NewsWidget> {
         child: SelectableText(
           'Latest news',
           style: TextStyle(
-            fontSize: 13,
+            fontSize: AppTypography.body,
             height: 22 / 13,
           ),
         ),
@@ -137,7 +137,7 @@ class _NewsWidgetState extends State<NewsWidget> {
             Text(
               '${item.date ?? ''} - ${item.category?.capitalizeString() ?? ''}',
               style: TextStyle(
-                fontSize: 10,
+                fontSize: AppTypography.captionSmall,
                 color: AppColors.textSecondary,
                 overflow: TextOverflow.ellipsis,
               ),

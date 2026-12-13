@@ -73,7 +73,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
                   item.shortName ?? item.name,
                   style: TextStyle(
                     height: 1,
-                    fontSize: 13,
+                    fontSize: AppTypography.body,
                   ),
                 ),
               ),

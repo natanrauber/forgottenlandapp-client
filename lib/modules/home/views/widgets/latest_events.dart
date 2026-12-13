@@ -125,7 +125,7 @@ class _LatestEventsState extends State<LatestEvents> {
                 item.character ?? '',
                 maxLines: 1,
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: AppTypography.captionSmall,
                   height: 17 / 11,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -136,7 +136,7 @@ class _LatestEventsState extends State<LatestEvents> {
               Text(
                 item.world ?? '',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: AppTypography.captionSmall,
                   height: 17 / 11,
                   color: AppColors.textSecondary.withValues(alpha: 0.5),
                 ),
@@ -154,7 +154,7 @@ class _LatestEventsState extends State<LatestEvents> {
             Text(
               _valueText(item),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: AppTypography.captionSmall,
                 height: 17 / 11,
                 color: EventStyle.colorFor(item.type),
                 overflow: TextOverflow.ellipsis,

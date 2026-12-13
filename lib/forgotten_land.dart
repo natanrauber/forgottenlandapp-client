@@ -11,7 +11,7 @@ class ForgottenLand extends StatelessWidget {
   Widget build(BuildContext context) => GetMaterialApp(
         title: 'Forgotten Land',
         debugShowCheckedModeBanner: false,
-        theme: appTheme(),
+        theme: _typographyExperimentTheme(),
         initialRoute: Routes.splash.name,
         initialBinding: AppBinding(),
         getPages: Routes.getPages(),
@@ -24,4 +24,31 @@ class ForgottenLand extends StatelessWidget {
           },
         ),
       );
+}
+
+/// Typography experiment (feat/design-system-typography, visual,
+/// approval-gated): iOS-style system font stack for UI text — SF Pro on
+/// Apple devices via -apple-system, native sans elsewhere — instead of
+/// MartianMono everywhere. Data values keep tabular figures so exp/level
+/// columns do not jitter. Revert = theme: appTheme().
+ThemeData _typographyExperimentTheme() {
+  final ThemeData base = appTheme();
+  const List<String> systemStack = <String>[
+    '-apple-system',
+    'BlinkMacSystemFont',
+    'SF Pro Text',
+    'Segoe UI',
+    'Roboto',
+    'sans-serif',
+  ];
+  return base.copyWith(
+    textTheme: base.textTheme.apply(
+      fontFamily: systemStack.first,
+      fontFamilyFallback: systemStack,
+    ),
+    primaryTextTheme: base.primaryTextTheme.apply(
+      fontFamily: systemStack.first,
+      fontFamilyFallback: systemStack,
+    ),
+  );
 }

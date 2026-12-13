@@ -90,7 +90,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
           selectable: false,
           maxLines: 1,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.textSecondary.withValues(alpha: 0.5),
           ),
         ),
