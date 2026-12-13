@@ -52,6 +52,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           height: 45,
           enabled: item.enabled,
           onTap: item.onTap,
+          analyticsLabel: 'feature_${item.name}',
           color: AppColors.bgPaper,
           hoverColor: AppColors.bgHover,
           decoration: BoxDecoration(
