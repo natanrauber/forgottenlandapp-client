@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../../../utils/utils.dart';
 import '../../../character/controllers/character_controller.dart';
 
 class AuctionWidget extends StatefulWidget {
@@ -95,7 +94,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
         child: BetterText(
           text,
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.textSecondary,
           ),
         ),

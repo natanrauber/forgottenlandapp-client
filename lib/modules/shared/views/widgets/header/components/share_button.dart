@@ -61,7 +61,7 @@ class _ShareButtonState extends State<ShareButton> {
               Text(
                 'Copy link',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTypography.body,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -85,7 +85,7 @@ class _ShareButtonState extends State<ShareButton> {
               Text(
                 'Screenshot',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTypography.body,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -109,7 +109,7 @@ class _ShareButtonState extends State<ShareButton> {
               Text(
                 'Share via...',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTypography.body,
                   color: AppColors.textPrimary,
                 ),
               ),

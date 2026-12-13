@@ -5,7 +5,6 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../shared/controllers/worlds_controller.dart';
-import '../../../../utils/utils.dart';
 import '../../controllers/online_controller.dart';
 
 class OnlineFilters extends StatefulWidget {
@@ -143,7 +142,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Widget _popupItemText(dynamic value, dynamic selectedItem) => Text(
         value.toString(),
         style: TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.bodyLarge,
           color: _popupItemTextColor(value, selectedItem),
         ),
       );
@@ -158,7 +157,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Widget _worldOnlineAmount(World value, dynamic selectedItem) => Text(
         ' [${_onlineAmount(value)}]',
         style: TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.bodyLarge,
           color: _worldOnlineAmountTextColor(value, selectedItem),
         ),
       );
@@ -293,7 +292,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
           child: Text(
             _selectedFiltersText,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: AppTypography.captionSmall,
               color: AppColors.textSecondary,
             ),
           ),
@@ -320,7 +319,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         child: Text(
           _amountText,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             color: AppColors.textSecondary,
           ),
         ),

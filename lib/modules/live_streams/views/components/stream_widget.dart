@@ -4,7 +4,6 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../../../utils/utils.dart';
 import '../../../character/controllers/character_controller.dart';
 
 class StreamWidget extends StatefulWidget {
@@ -143,7 +142,7 @@ class _StreamWidgetState extends State<StreamWidget> {
         child: BetterText(
           widget.item.title ?? '',
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.textSecondary,
           ),
         ),
@@ -189,7 +188,7 @@ class _StreamWidgetState extends State<StreamWidget> {
           Text(
             _tagText(tag),
             style: TextStyle(
-              fontSize: 10,
+              fontSize: AppTypography.captionSmall,
               height: 20 / 10,
               color: tag == 'Verified' ? AppColors.green : AppColors.textSecondary,
             ),
@@ -199,7 +198,7 @@ class _StreamWidgetState extends State<StreamWidget> {
             const Text(
               '...',
               style: TextStyle(
-                fontSize: 10,
+                fontSize: AppTypography.captionSmall,
                 height: 20 / 10,
                 letterSpacing: -4,
                 color: AppColors.textSecondary,

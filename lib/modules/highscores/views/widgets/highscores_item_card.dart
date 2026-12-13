@@ -5,7 +5,6 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
-import '../../../../utils/utils.dart';
 import '../../../character/controllers/character_controller.dart';
 import '../../../user/controllers/user_controller.dart';
 import '../../controllers/highscores_controller.dart';
@@ -104,7 +103,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         child: Text(
           _rankValue ?? '',
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             height: 14 / 11,
             fontWeight: FontWeight.w600,
             color: AppColors.bgDefault,
@@ -146,7 +145,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
           selectable: false,
           maxLines: 1,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.textSecondary.withValues(alpha: opacity),
           ),
         ),
@@ -306,7 +305,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
   //             child: Text(
   //               _globalRankValue ?? '',
   //               style: const TextStyle(
-  //                 fontSize: 11,
+  //                 fontSize: AppTypography.captionSmall,
   //                 height: 13 / 11,
   //                 fontWeight: FontWeight.w600,
   //                 color: AppColors.bgDefault,

@@ -4,7 +4,6 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
-import '../../../../utils/utils.dart';
 import '../../../shared/views/widgets/other/blinking_circle.dart';
 import '../../../character/controllers/character_controller.dart';
 import '../../controllers/online_controller.dart';
@@ -91,7 +90,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
           selectable: false,
           maxLines: 1,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.textSecondary.withValues(alpha: 0.5),
           ),
         ),

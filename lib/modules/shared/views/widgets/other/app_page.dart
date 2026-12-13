@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:screenshot/screenshot.dart';
 
 import '../../../../../core/routes.dart';
-import '../../../../../utils/utils.dart';
 import '../../../../home/home.dart';
 import '../../../../home/views/widgets/features_menu.dart';
 import '../../../../main/app_controller.dart';
@@ -65,7 +64,10 @@ class _AppPageState extends State<AppPage> {
     });
   }
 
-  void _logScreenEvent() => FirebaseAnalytics.instance.logEvent(name: 'page_${widget.screenName}');
+  void _logScreenEvent() {
+    DsAnalytics.page = widget.screenName;
+    FirebaseAnalytics.instance.logEvent(name: 'page_${widget.screenName}');
+  }
 
   Future<void> _onRefresh() async {
     await Future.wait(<Future<dynamic>>[
@@ -168,7 +170,7 @@ class _AppPageState extends State<AppPage> {
             SelectableText.rich(
               TextSpan(
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTypography.bodySmall,
                   height: 1.5,
                   fontWeight: FontWeight.w200,
                   color: AppColors.textSecondary,

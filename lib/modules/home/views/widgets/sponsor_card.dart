@@ -31,7 +31,7 @@ class _SponsorCardState extends State<SponsorCard> {
         child: const SelectableText(
           'Sponsor',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: AppTypography.bodyLarge,
             height: 22 / 14,
           ),
         ),
