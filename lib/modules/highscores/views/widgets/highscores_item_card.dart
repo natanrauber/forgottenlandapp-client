@@ -69,12 +69,12 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
               const SizedBox(width: 4),
               Expanded(child: _name()),
               if (wide) const SizedBox(width: 10),
-              if (wide) _info(_value, opacity: 0.5),
+              if (wide) _info(_value),
             ],
           ),
         ),
-        _info('${widget.item.level ?? ''} ${widget.item.world?.name ?? ''}', opacity: 0.5),
-        if (!wide) _info(_value, opacity: 0.5),
+        _info('${widget.item.level ?? ''} ${widget.item.world?.name ?? ''}'),
+        if (!wide) _info(_value),
         if (widget.highscoresCtrl.category.value == 'Rook Master' && expand) _skillsPosition(widget.item),
       ],
     );
@@ -209,7 +209,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _info('Parameter', opacity: 0.25),
+                  _info('Parameter'),
                   _info(' Level:'),
                   _info(' Fist:'),
                   _info(' Axe:'),
@@ -224,7 +224,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _info('Level', opacity: 0.25),
+                  _info('Level'),
                   _info(' ${entry.level ?? 'n/a'}'),
                   _info(' ${entry.expanded?.fist.value ?? 'n/a'}'),
                   _info(' ${entry.expanded?.axe.value ?? 'n/a'}'),
@@ -239,7 +239,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _info('Rank', opacity: 0.25),
+                  _info('Rank'),
                   _info(entry.expanded?.experience.value == null ? '' : ' #${entry.expanded?.experience.position}'),
                   _info(entry.expanded?.fist.value == null ? '' : ' #${entry.expanded?.fist.position}'),
                   _info(entry.expanded?.axe.value == null ? '' : ' #${entry.expanded?.axe.position}'),
@@ -254,7 +254,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  _info('Points', opacity: 0.25),
+                  _info('Points'),
                   _info(entry.expanded?.experience.value == null ? '' : ' +${entry.expanded?.experience.points}'),
                   _info(entry.expanded?.fist.value == null ? '' : ' +${entry.expanded?.fist.points}'),
                   _info(entry.expanded?.axe.value == null ? '' : ' +${entry.expanded?.axe.points}'),
