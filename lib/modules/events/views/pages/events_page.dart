@@ -21,7 +21,9 @@ class _EventsPageState extends State<EventsPage> {
   final EventsController eventsCtrl = Get.find<EventsController>();
 
   Future<void> _postFrameCallback() async {
-    if (eventsCtrl.list.isNotEmpty) return;
+    // Always refetch on entry: today's events are provisional and update
+    // hourly, so a list kept from an earlier visit would go stale.
+    // loadEvents guards against overlapping loads.
     _loadEvents();
   }
 

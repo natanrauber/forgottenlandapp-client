@@ -97,6 +97,9 @@ class HomeController extends Controller {
       timerOverview = Timer.periodic(
         const Duration(minutes: 5),
         (_) {
+          // Today's events are provisional and update hourly; refreshing
+          // them with the overview keeps the widget from going stale.
+          getLatestEvents();
           if (isLoadingOverview.value) return;
           getOverview();
         },

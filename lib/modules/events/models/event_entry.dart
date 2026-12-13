@@ -1,3 +1,5 @@
+import 'package:forgottenlandapp_utils/utils.dart';
+
 class EventEntry {
   EventEntry({
     this.character,
@@ -54,4 +56,14 @@ class EventEntry {
   /// Signed level change: +1/+2 for advancements, -1 for regressions, 0 for
   /// deaths (same level, exp lost instead).
   int get levelDelta => (level ?? 0) - (previousLevel ?? 0);
+
+  /// Provisional while the Tibia day is still in progress: today's rows are
+  /// recomputed hourly from the net movement so far and only become final
+  /// at server save. There is no provisional flag in the API, so it is
+  /// inferred from the date — the current Tibia day (Germany time minus
+  /// 10h, the same DT.tibia the ETL dates rows with).
+  bool get isProvisional => date == DT.tibia.today();
+
+  /// "Today" for provisional rows, the raw date for finalized ones.
+  String get displayDate => isProvisional ? 'Today' : date ?? '';
 }
