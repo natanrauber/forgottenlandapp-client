@@ -152,7 +152,7 @@ class _LatestEventsState extends State<LatestEvents> {
               Icon(
                 MdiIcons.clockOutline,
                 size: 11,
-                color: context.colors.warning,
+                color: context.colors.link,
               ),
               const SizedBox(width: 4),
             ],

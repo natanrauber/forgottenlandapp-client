@@ -269,7 +269,7 @@ class EventItemCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 6),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: context.colors.warning.withValues(alpha: 0.15),
+            color: context.colors.link.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Row(
@@ -278,7 +278,7 @@ class EventItemCard extends StatelessWidget {
               Icon(
                 MdiIcons.clockOutline,
                 size: 11,
-                color: context.colors.warning,
+                color: context.colors.link,
               ),
               if (!iconOnly) ...<Widget>[
                 const SizedBox(width: 3),
@@ -287,7 +287,7 @@ class EventItemCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: AppTypography.caption,
                     height: 14 / AppTypography.caption,
-                    color: context.colors.warning,
+                    color: context.colors.link,
                   ),
                 ),
               ],

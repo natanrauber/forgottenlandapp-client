@@ -28,7 +28,7 @@ class _OverviewExpgainState extends State<OverviewExpgain> {
           customValueText: _itemValueText,
           showBar: true,
           barColorFirst: context.colors.success,
-          barColorLast: context.colors.warning,
+          barColorLast: context.colors.success,
         ),
       );
 
