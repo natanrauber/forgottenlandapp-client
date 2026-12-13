@@ -75,13 +75,23 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         ],
       );
 
+  // Tibia sprites are anchored to the bottom-right of their SQM
+  // (32x32). Keep at least one SQM so smaller creatures (rabbits,
+  // rats) sit where they would in game; larger sprites expand the box.
   Widget _sprite() {
     final String? image = widget.entry.image;
-    if (image == null) return Container(width: 32);
-    return WebImage(
-      '${env[EnvVar.pathTibiaArchive]}/images/creatures/$image',
-      backgroundColor: Colors.transparent,
-      borderColor: Colors.transparent,
+    return Container(
+      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+      alignment: Alignment.bottomRight,
+      child: image == null
+          ? const SizedBox(width: 32, height: 32)
+          : WebImage(
+              '${env[EnvVar.pathTibiaArchive]}/images/creatures/$image',
+              fit: BoxFit.none,
+              backgroundColor: Colors.transparent,
+              borderColor: Colors.transparent,
+              semanticLabel: widget.entry.name,
+            ),
     );
   }
 
