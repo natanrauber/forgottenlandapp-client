@@ -15,8 +15,7 @@ dependencies:
   forgottenlandapp_designsystem:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-designsystem"
-      # TODO: back to master once designsystem fix/events-mdi-icons merges
-      ref: fix/events-mdi-icons
+      ref: master
   forgottenlandapp_models:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-models"
