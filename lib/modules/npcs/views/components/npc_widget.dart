@@ -158,9 +158,7 @@ class _NpcWidgetState extends State<NpcWidget> {
         height: 17,
         width: 17,
         child: Center(
-          child: CircularProgressIndicator(
-            color: AppColors.primary,
-          ),
+          child: LoadingIndicator(color: AppColors.primary),
         ),
       );
 }

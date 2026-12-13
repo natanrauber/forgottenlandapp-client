@@ -45,22 +45,15 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ],
       );
 
-  Widget _title() => Container(
-        height: 22,
-        padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(
-          widget.title,
-          style: TextStyle(
-            fontSize: 13,
-            height: 22 / 13,
-          ),
-        ),
+  Widget _title() => SectionHeader(
+        title: widget.title,
+        selectable: true,
       );
 
   Widget _body() => ShimmerLoading(
         isLoading: widget.isLoading,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(5),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           child: ClickableContainer(
             enabled: widget.isEnabled,
             height: 150,
@@ -81,19 +74,8 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ),
       );
 
-  Widget _emptyBuilder() => Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Image.asset('assets/creatures/skeleton.gif'),
-          const SizedBox(width: 10),
-          const Text(
-            'Waiting for data...',
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
+  Widget _emptyBuilder() => EmptyState(
+        leading: Image.asset('assets/creatures/skeleton.gif'),
       );
 
   Widget _loading() => Center(
@@ -102,9 +84,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
           width: 150,
           padding: const EdgeInsets.all(50),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );
