@@ -4,7 +4,9 @@ import 'package:material_design_icons_flutter/material_design_icons_flutter.dart
 
 /// Info (i) button explaining how the events feed works. Used in the
 /// "Latest events" sidebar widget title row and in the events page
-/// filter bar. Opens a dialog (themed by the designsystem dialogTheme).
+/// filter bar. Phase D: opens the DS app sheet — a solid bottom sheet
+/// on narrow screens, a centered dialog on wide ones — and the hit
+/// area is 44pt even though the glyph stays small.
 class EventsInfoButton extends StatelessWidget {
   const EventsInfoButton({super.key, this.size = 16});
 
@@ -13,26 +15,35 @@ class EventsInfoButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Tooltip(
         message: 'About events',
-        child: InkWell(
+        child: Semantics(
+          container: true,
+          button: true,
+          label: 'About events',
           onTap: () => _showInfo(context),
-          borderRadius: BorderRadius.circular(20),
-          child: Padding(
-            padding: const EdgeInsets.all(2),
-            child: Icon(
-              MdiIcons.informationOutline,
-              size: size,
-              color: AppColors.textSecondary,
+          child: ExcludeSemantics(
+            child: InkWell(
+              onTap: () => _showInfo(context),
+              borderRadius: BorderRadius.circular(20),
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: Icon(
+                  MdiIcons.informationOutline,
+                  size: size,
+                  color: AppColors.textSecondary,
+                ),
+              ),
             ),
           ),
         ),
       );
 
-  Future<void> _showInfo(BuildContext context) => showDialog<void>(
-        context: context,
-        builder: (BuildContext dialogContext) => AlertDialog(
-          title: const Text('About events'),
-          content: const SingleChildScrollView(
-            child: SelectableText(
+  Future<void> _showInfo(BuildContext context) => showAppSheet(
+        context,
+        title: 'About events',
+        analyticsLabel: 'events_info',
+        child: SelectableText(
+          
               "Today's events update hourly. They show the net movement so "
               'far today and are provisional — marked "Today" with a clock '
               '— so they can still change or disappear until server save '
@@ -53,21 +64,10 @@ class EventsInfoButton extends StatelessWidget {
               'Death entries show the killer, assists and reason from the '
               'character page when available; that can lag behind the event '
               'itself, and older deaths may not have them.',
-              style: TextStyle(
-                fontSize: AppTypography.body,
-                height: 20 / 13,
-              ),
-            ),
+          style: const TextStyle(
+            fontSize: AppTypography.body,
+            height: 20 / 13,
           ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: const Text(
-                'Close',
-                style: TextStyle(color: AppColors.primary),
-              ),
-            ),
-          ],
         ),
       );
 }

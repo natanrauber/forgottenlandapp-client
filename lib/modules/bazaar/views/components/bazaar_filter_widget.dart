@@ -7,6 +7,7 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../shared/controllers/worlds_controller.dart';
+import '../../../shared/views/widgets/other/filter_sheet_button.dart';
 import '../../controllers/bazaar_controller.dart';
 
 class BazaarFilters extends StatefulWidget {
@@ -22,48 +23,44 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
   @override
   Widget build(BuildContext context) => Obx(
-        () => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            //
-            SizedBox(
-              height: 53,
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 5, 20, 0),
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                physics: const BouncingScrollPhysics(),
-                children: <Widget>[
-                  //
-                  _world(),
-
-                  const SizedBox(width: 10),
-
-                  _battleyeType(),
-
-                  const SizedBox(width: 10),
-
-                  _location(),
-
-                  const SizedBox(width: 10),
-
-                  _pvpType(),
-
-                  const SizedBox(width: 10),
-
-                  _worldType(),
-                ],
-              ),
-            ),
-
+        () => FilterBar(
+          // Bazaar variant of the scaffold: no surface (sits on the
+          // page), 20px padding. Filters stay dropdowns (many/long
+          // options, popup icons); narrow screens also get the
+          // secondary filters full-width in a solid bottom sheet.
+          backgroundColor: null,
+          horizontalPadding: 20,
+          topSpacing: 0,
+          bottomSpacing: 0,
+          fields: <Widget>[
+            _world(),
+            const SizedBox(width: 10),
+            _battleyeType(),
+            const SizedBox(width: 10),
+            _location(),
+            const SizedBox(width: 10),
+            _pvpType(),
+            const SizedBox(width: 10),
+            _worldType(),
+          ],
+          trailing: MediaQuery.of(context).size.width < AppBreakpoints.compact
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: FilterSheetButton(
+                    title: 'Bazaar filters',
+                    analyticsLabel: 'bazaar_filters',
+                    hasActiveFilters: _hasActiveSecondaryFilters,
+                    sheetBuilder: _filterSheet,
+                  ),
+                )
+              : null,
+          below: <Widget>[
             const SizedBox(height: 5),
-
             Container(
               height: 53,
               padding: const EdgeInsets.only(top: 5),
               child: _searchBar(),
             ),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,6 +74,31 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         ),
       );
 
+  bool get _hasActiveSecondaryFilters =>
+      bazaarCtrl.battleyeType.value != 'All' ||
+      bazaarCtrl.location.value != 'All' ||
+      bazaarCtrl.pvpType.value != 'All' ||
+      bazaarCtrl.worldType.value != 'All';
+
+  Widget _filterSheet(BuildContext context) {
+    final double width = MediaQuery.of(context).size.width - 32;
+    Widget field(Widget child) => Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: child,
+        );
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          field(_battleyeType(width: width)),
+          field(_location(width: width)),
+          field(_pvpType(width: width)),
+          _worldType(width: width),
+        ],
+      ),
+    );
+  }
+
   Widget _dropdown<T>({
     bool enabled = true,
     required String labelText,
@@ -84,9 +106,10 @@ class _BazaarFiltersState extends State<BazaarFilters> {
     required List<T>? itemList,
     void Function(T?)? onChanged,
     bool bigger = false,
+    double? width,
   }) =>
       SizedBox(
-        width: _dropdownWidth(bigger),
+        width: width ?? _dropdownWidth(bigger),
         child: CustomDropdown<T>(
           loading: bazaarCtrl.isLoading.value,
           enabled: enabled,
@@ -101,14 +124,11 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         ),
       );
 
-  double _dropdownWidth(bool bigger) {
-    final double width = MediaQuery.of(context).size.width;
-
-    if (width < 460) return (bigger ? 1.5 : 1) * (width - 50) / 2;
-    if (width < 630) return (bigger ? 1.5 : 1) * (width - 60) / 3;
-    if (width < 800) return (bigger ? 1.5 : 1) * (width - 70) / 4;
-    return (bigger ? 1.5 : 1) * (800 - 70) / 4;
-  }
+  double _dropdownWidth(bool bigger) => FilterBarMetrics.fieldWidth(
+        MediaQuery.of(context).size.width,
+        horizontalPadding: 20,
+        scale: bigger ? 1.5 : 1,
+      );
 
   Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem, String labelText) => Padding(
         padding: const EdgeInsets.symmetric(
@@ -347,7 +367,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
     return result;
   }
 
-  Widget _battleyeType() => _dropdown<String>(
+  Widget _battleyeType({double? width}) => _dropdown<String>(
+        width: width,
         enabled: bazaarCtrl.enableBattleyeType.value,
         labelText: 'Battleye Type',
         selectedItem: bazaarCtrl.battleyeType.value,
@@ -360,7 +381,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         },
       );
 
-  Widget _location() => _dropdown<String>(
+  Widget _location({double? width}) => _dropdown<String>(
+        width: width,
         enabled: bazaarCtrl.enableLocation.value,
         labelText: 'Location',
         selectedItem: bazaarCtrl.location.value,
@@ -373,7 +395,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         },
       );
 
-  Widget _pvpType() => _dropdown<String>(
+  Widget _pvpType({double? width}) => _dropdown<String>(
+        width: width,
         enabled: bazaarCtrl.enablePvpType.value,
         labelText: 'Pvp Type',
         selectedItem: bazaarCtrl.pvpType.value,
@@ -386,7 +409,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         },
       );
 
-  Widget _worldType() => _dropdown<String>(
+  Widget _worldType({double? width}) => _dropdown<String>(
+        width: width,
         enabled: bazaarCtrl.enableWorldType.value,
         labelText: 'World Type',
         selectedItem: bazaarCtrl.worldType.value,
