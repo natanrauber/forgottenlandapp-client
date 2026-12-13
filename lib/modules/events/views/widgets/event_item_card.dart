@@ -27,12 +27,7 @@ class EventItemCard extends StatelessWidget {
   /// is readable at a glance while scrolling.
   Color get _typeColor => EventStyle.colorFor(item.type);
 
-  /// Amounts shown on the right for level up/down ("+2 levels",
-  /// "+1,234,567 exp"). Deaths show no level/exp amounts and no
-  /// level badge — only character, world, date and the reason.
-  String get _deltaText => <String>[item.levelAmountText, item.expAmountText]
-      .where((String s) => s.isNotEmpty)
-      .join('\n');
+  bool get _isDeath => item.type == 'death';
 
   @override
   Widget build(BuildContext context) => ClickableContainer(
@@ -50,10 +45,6 @@ class EventItemCard extends StatelessWidget {
           _iconBadge(),
           const SizedBox(width: 10),
           Expanded(child: _infoColumn()),
-          if (item.type != 'death') ...<Widget>[
-            const SizedBox(width: 10),
-            _levelBadge(),
-          ],
         ],
       );
 
@@ -66,82 +57,80 @@ class EventItemCard extends StatelessWidget {
         iconSize: 16,
       );
 
+  /// Aligned rows (Natan's layout):
+  ///   name          | Lv N
+  ///   world + date  | level gain/loss   (level up/down only)
+  ///   event         | exp gain/loss     (level up/down only)
+  ///   reason/killer                      (death only, when present)
+  /// Deaths show the level badge but no level/exp amounts.
   Widget _infoColumn() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          _name(),
-          _infoLine(),
-          if (item.type == 'death' && _deathReason.isNotEmpty)
-            _reasonLine(),
+          _row(_name(), _levelBadge()),
+          _row(_worldDateLine(), _amountText(item.levelAmountText)),
+          _row(_eventLine(), _amountText(item.expAmountText)),
+          if (_isDeath && _deathReason.isNotEmpty) _reasonLine(),
         ],
       );
 
-  Widget _levelBadge() => Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
+  Widget _row(Widget left, Widget right) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          // Same 20px first row as the name, so 'Lv' and the character
-          // name share a baseline.
-          SizedBox(
-            height: 20,
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: Text(
-                'Lv ${item.level ?? ''}',
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  height: 1,
-                ),
-              ),
+          Expanded(child: left),
+          const SizedBox(width: 10),
+          right,
+        ],
+      );
+
+  // Same 20px first row as the name, so 'Lv' and the character
+  // name share a baseline.
+  Widget _levelBadge() => SizedBox(
+        height: 20,
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: Text(
+            'Lv ${item.level ?? ''}',
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              height: 1,
             ),
           ),
-          if (_deltaText.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                _deltaText,
-                textAlign: TextAlign.end,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: _typeColor,
-                ),
-              ),
-            ),
-        ],
+        ),
       );
 
-  /// One secondary line like the highscores card's info line (12px,
-  /// top padding 2): type, level change, world and date, with the
-  /// provisional chip beside it for today's rows.
-  Widget _infoLine() => Padding(
+  /// Right-aligned amount ("+2 levels", "-70,000 exp"); empty for
+  /// deaths, keeping the row height from the left side.
+  Widget _amountText(String text) => Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: Text(
+          text,
+          textAlign: TextAlign.end,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: _typeColor,
+          ),
+        ),
+      );
+
+  TextStyle get _secondaryStyle => TextStyle(
+        fontSize: 12,
+        color: AppColors.textSecondary.withValues(alpha: 0.5),
+      );
+
+  /// World + date below the name/level row, with the provisional
+  /// chip beside it for today's rows ("world · Today [In progress]").
+  Widget _worldDateLine() => Padding(
         padding: const EdgeInsets.only(top: 2),
         child: Row(
           children: <Widget>[
-            Expanded(
-              child: RichText(
+            Flexible(
+              child: Text(
+                '${item.world ?? ''} · ${item.displayDate}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                text: TextSpan(
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textSecondary.withValues(alpha: 0.5),
-                  ),
-                  children: <TextSpan>[
-                    TextSpan(
-                      text: item.label,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: _typeColor,
-                      ),
-                    ),
-                    TextSpan(
-                      text: item.type == 'death'
-                          ? ' · ${item.world ?? ''} · ${item.displayDate}'
-                          : ' · ${item.levelChange} · ${item.world ?? ''} · ${item.displayDate}',
-                    ),
-                  ],
-                ),
+                style: _secondaryStyle,
               ),
             ),
             if (item.isProvisional) ...<Widget>[
@@ -149,6 +138,29 @@ class EventItemCard extends StatelessWidget {
               _provisionalChip(),
             ],
           ],
+        ),
+      );
+
+  /// Event label, with the level transition for level up/down
+  /// ("Level down · 38 → 36"); deaths just show the label.
+  Widget _eventLine() => Padding(
+        padding: const EdgeInsets.only(top: 2),
+        child: RichText(
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          text: TextSpan(
+            style: _secondaryStyle,
+            children: <TextSpan>[
+              TextSpan(
+                text: item.label,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: _typeColor,
+                ),
+              ),
+              if (!_isDeath) TextSpan(text: ' · ${item.levelChange}'),
+            ],
+          ),
         ),
       );
 
@@ -190,8 +202,10 @@ class EventItemCard extends StatelessWidget {
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(index == 0 ? 8 : 0),
           topRight: Radius.circular(index == 0 ? 8 : 0),
-          bottomLeft: Radius.circular(index == eventsCtrl.list.length - 1 ? 8 : 0),
-          bottomRight: Radius.circular(index == eventsCtrl.list.length - 1 ? 8 : 0),
+          bottomLeft:
+              Radius.circular(index == eventsCtrl.list.length - 1 ? 8 : 0),
+          bottomRight:
+              Radius.circular(index == eventsCtrl.list.length - 1 ? 8 : 0),
         ),
       );
 

@@ -191,9 +191,10 @@ class _LatestEventsState extends State<LatestEvents> {
       );
 
   String _valueText(EventEntry item) {
-    // Compact level/exp amounts for level up/down; deaths show no
-    // amounts (and no level), just the label.
-    if (item.type == 'death') return 'Death';
+    // Single 30px row, so the card's three-row layout compresses to
+    // name | value: compact level/exp amounts for level up/down;
+    // deaths show the level and label, no exp amount.
+    if (item.type == 'death') return 'Lv ${item.level ?? ''} · Death';
     return item.compactAmountText;
   }
 
