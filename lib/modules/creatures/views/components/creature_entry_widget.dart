@@ -10,9 +10,13 @@ import '../../controllers/creature_controller.dart';
 import '../../models/creature_entry.dart';
 
 class CreatureEntryWidget extends StatefulWidget {
-  const CreatureEntryWidget(this.entry);
+  const CreatureEntryWidget(this.entry, {this.index = 0, this.itemCount = 1});
 
   final CreatureEntry entry;
+
+  /// Position in the grouped list, for first/last corner radius.
+  final int index;
+  final int itemCount;
 
   @override
   State<CreatureEntryWidget> createState() => _CreatureEntryWidgetState();
@@ -24,24 +28,30 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
   CreatureController creatureCtrl = Get.find<CreatureController>();
 
   @override
-  Widget build(BuildContext context) => Container(
-        decoration: _decoration(context),
-        child: expandedView ? _expandedBody() : _header(),
-      );
+  bool get _isFirst => widget.index == 0;
+  bool get _isLast => widget.index == widget.itemCount - 1;
 
-  BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.bgPaper),
+  // Grouped row shell owns bgPaper/radius/separator; the header keeps
+  // its own tap target so expanded text stays selectable.
+  Widget build(BuildContext context) => GroupedListRow(
+        isFirst: _isFirst,
+        isLast: _isLast,
+        padding: EdgeInsets.zero,
+        child: expandedView ? _expandedBody() : _header(),
       );
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
+        analyticsLabel: 'creature_card_toggle',
         padding: const EdgeInsets.all(12),
-        color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.vertical(
+            top: _isFirst ? const Radius.circular(AppRadius.iosCard) : Radius.zero,
+            bottom: !expandedView && _isLast
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+          ),
         ),
         child: Row(
           children: <Widget>[
@@ -100,7 +110,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.bgDefault),
+        child: const Divider(height: 1, color: AppColors.separator),
       );
 
   Widget _text() => Padding(
@@ -123,13 +133,13 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
 
   Widget _toggleViewButton() => ClickableContainer(
         onTap: _toggleView,
+        analyticsLabel: 'creature_card_toggle',
         height: 32,
         width: 32,
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Icon(
           expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,

@@ -105,6 +105,7 @@ class _EventsPageState extends State<EventsPage> {
     return EventItemCard(
       item: item,
       index: index,
+      itemCount: itemCount,
       characterCtrl: characterCtrl,
       eventsCtrl: eventsCtrl,
     );

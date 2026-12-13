@@ -142,6 +142,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
     return HighscoresItemCard(
       item: item,
       index: index,
+      itemCount: itemCount,
       characterCtrl: characterCtrl,
       highscoresCtrl: highscoresCtrl,
       userCtrl: userCtrl,

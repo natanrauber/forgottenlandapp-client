@@ -86,6 +86,7 @@ class _OnlineCharactersPageState extends State<OnlineCharactersPage> {
 
     return OnlineEntryWidget(
       index: index,
+      itemCount: onlineCtrl.filteredList.length,
       item: item,
       characterCtrl: characterCtrl,
       onlineCtrl: onlineCtrl,

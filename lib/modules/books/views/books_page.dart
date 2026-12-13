@@ -94,9 +94,10 @@ class _BooksPageState extends State<BooksPage> {
   Widget _itemBuilder(BuildContext context, int index) {
     final Book book = booksCtrl.books[index];
 
-    return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
-      child: BookWidget(book),
+    return BookWidget(
+      book,
+      index: index,
+      itemCount: booksCtrl.books.length,
     );
   }
 }
