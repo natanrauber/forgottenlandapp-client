@@ -8,6 +8,7 @@ import '../../../../main/app_controller.dart';
 import '../../../../user/controllers/user_controller.dart';
 import 'components/account_button.dart';
 import 'components/share_button.dart';
+import 'components/theme_button.dart';
 
 class AppHeader extends AppBar {
   AppHeader({
@@ -34,6 +35,7 @@ class _AppHeaderState extends State<AppHeader> {
         automaticallyImplyLeading: false,
         leading: const AccountButton(),
         actions: <Widget>[
+          const ThemeButton(),
           ShareButton(
             screenshotCtrl: widget.screenshotCtrl,
           ),
