@@ -65,7 +65,10 @@ class _AppPageState extends State<AppPage> {
     });
   }
 
-  void _logScreenEvent() => FirebaseAnalytics.instance.logEvent(name: 'page_${widget.screenName}');
+  void _logScreenEvent() {
+    DsAnalytics.page = widget.screenName;
+    FirebaseAnalytics.instance.logEvent(name: 'page_${widget.screenName}');
+  }
 
   Future<void> _onRefresh() async {
     await Future.wait(<Future<dynamic>>[

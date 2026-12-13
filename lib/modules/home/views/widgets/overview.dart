@@ -65,6 +65,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
             enabled: widget.isEnabled,
             height: 150,
             onTap: widget.onTap,
+            analyticsLabel: 'overview_${widget.title}',
             alignment: Alignment.centerLeft,
             color: widget.isLoading || widget.list.isEmpty ? AppColors.bgPaper : Colors.transparent,
             hoverColor: AppColors.bgHover,

@@ -85,6 +85,7 @@ class _LatestEventsState extends State<LatestEvents> {
               // Same pattern as the overview widgets: one tap target for
               // the whole body; with no data yet, tapping retries the load.
               onTap: _onBodyTap,
+              analyticsLabel: 'latest_events_preview',
               height: 150,
               alignment: homeCtrl.latestEvents.isEmpty
                   ? Alignment.center
