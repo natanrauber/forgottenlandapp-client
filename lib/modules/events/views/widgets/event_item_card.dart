@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../../../../core/routes.dart';
-import '../../../../utils/utils.dart';
 import '../../../character/controllers/character_controller.dart';
 import '../../controllers/events_controller.dart';
 import '../../models/event_entry.dart';
@@ -32,7 +31,8 @@ class EventItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ClickableContainer(
         onTap: () => _onTap(context),
-        padding: const EdgeInsets.all(12),
+        analyticsLabel: 'event_card_${item.type}',
+        padding: const EdgeInsets.all(AppSpacing.md),
         color: index.isEven
             ? AppColors.bgPaper
             : AppColors.bgPaper.withValues(alpha: 0.5),
@@ -93,7 +93,7 @@ class EventItemCard extends StatelessWidget {
           child: Text(
             'Lv ${item.level ?? ''}',
             style: const TextStyle(
-              fontSize: 14,
+              fontSize: AppTypography.bodyLarge,
               fontWeight: FontWeight.w600,
               height: 1,
             ),
@@ -109,7 +109,7 @@ class EventItemCard extends StatelessWidget {
           text,
           textAlign: TextAlign.end,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             fontWeight: FontWeight.w600,
             color: _typeColor,
           ),
@@ -117,7 +117,7 @@ class EventItemCard extends StatelessWidget {
       );
 
   TextStyle get _secondaryStyle => TextStyle(
-        fontSize: 12,
+        fontSize: AppTypography.bodySmall,
         color: AppColors.textSecondary.withValues(alpha: 0.5),
       );
 
@@ -183,7 +183,7 @@ class EventItemCard extends StatelessWidget {
           selectable: false,
           maxLines: 2,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             color: AppColors.red.withValues(alpha: 0.8),
           ),
         ),
@@ -243,7 +243,7 @@ class EventItemCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
           decoration: BoxDecoration(
             color: AppColors.warning.withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -258,7 +258,7 @@ class EventItemCard extends StatelessWidget {
                 const Text(
                   'In progress',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: AppTypography.captionSmall,
                     height: 14 / 11,
                     color: AppColors.warning,
                   ),

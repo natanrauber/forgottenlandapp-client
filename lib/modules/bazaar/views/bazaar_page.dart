@@ -49,9 +49,7 @@ class _BazaarPageState extends State<BazaarPage> {
           width: 100,
           padding: const EdgeInsets.all(37.5),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );

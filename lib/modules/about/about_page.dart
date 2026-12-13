@@ -94,7 +94,7 @@ class AboutPage extends StatelessWidget {
   //           Text(
   //             'View on Tibia.com',
   //             style: TextStyle(
-  //               fontSize: 13,
+  //               fontSize: AppTypography.body,
   //               color: AppColors.primary,
   //             ),
   //           ),

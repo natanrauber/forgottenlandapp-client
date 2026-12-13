@@ -77,7 +77,7 @@ class _NpcWidgetState extends State<NpcWidget> {
       return Text(
         widget.npc.name ?? '',
         style: const TextStyle(
-          fontSize: 13,
+          fontSize: AppTypography.body,
           height: 16 / 13,
           color: AppColors.primary,
         ),
@@ -88,7 +88,7 @@ class _NpcWidgetState extends State<NpcWidget> {
     return Text(
       widget.npc.name ?? '',
       style: const TextStyle(
-        fontSize: 13,
+        fontSize: AppTypography.body,
         height: 32 / 13,
         color: AppColors.primary,
       ),
@@ -107,7 +107,7 @@ class _NpcWidgetState extends State<NpcWidget> {
         child: BetterText(
           _resultText,
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodySmall,
             height: 18 / 12,
             color: AppColors.textSecondary,
           ),
@@ -168,9 +168,7 @@ class _NpcWidgetState extends State<NpcWidget> {
         height: 17,
         width: 17,
         child: Center(
-          child: CircularProgressIndicator(
-            color: AppColors.primary,
-          ),
+          child: LoadingIndicator(color: AppColors.primary),
         ),
       );
 }

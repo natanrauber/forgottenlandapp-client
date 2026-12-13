@@ -53,26 +53,10 @@ class _LatestEventsState extends State<LatestEvents> {
     );
   }
 
-  Widget _header() => Container(
-        height: 22,
-        padding: const EdgeInsets.only(left: 3),
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              child: InkWell(
-                onTap: _openEvents,
-                child: const Text(
-                  'Latest events',
-                  style: TextStyle(
-                    fontSize: 13,
-                    height: 22 / 13,
-                  ),
-                ),
-              ),
-            ),
-            const EventsInfoButton(size: 15),
-          ],
-        ),
+  Widget _header() => SectionHeader(
+        title: 'Latest events',
+        onTap: _openEvents,
+        trailing: const EventsInfoButton(size: 15),
       );
 
   Widget _body() => Obx(
@@ -80,11 +64,12 @@ class _LatestEventsState extends State<LatestEvents> {
           isLoading: homeCtrl.isLoadingLatestEvents.value &&
               homeCtrl.latestEvents.isEmpty,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(AppRadius.sm),
             child: ClickableContainer(
               // Same pattern as the overview widgets: one tap target for
               // the whole body; with no data yet, tapping retries the load.
               onTap: _onBodyTap,
+              analyticsLabel: 'latest_events_preview',
               height: 150,
               alignment: homeCtrl.latestEvents.isEmpty
                   ? Alignment.center
@@ -111,19 +96,8 @@ class _LatestEventsState extends State<LatestEvents> {
         ),
       );
 
-  Widget _empty() => Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Image.asset('assets/creatures/skeleton.gif'),
-          const SizedBox(width: 10),
-          const Text(
-            'Waiting for data...',
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
+  Widget _empty() => EmptyState(
+        leading: Image.asset('assets/creatures/skeleton.gif'),
       );
 
   Widget _row(int index, EventEntry item) => Container(
@@ -151,7 +125,7 @@ class _LatestEventsState extends State<LatestEvents> {
                 item.character ?? '',
                 maxLines: 1,
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: AppTypography.captionSmall,
                   height: 17 / 11,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -162,7 +136,7 @@ class _LatestEventsState extends State<LatestEvents> {
               Text(
                 item.world ?? '',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: AppTypography.captionSmall,
                   height: 17 / 11,
                   color: AppColors.textSecondary.withValues(alpha: 0.5),
                 ),
@@ -180,7 +154,7 @@ class _LatestEventsState extends State<LatestEvents> {
             Text(
               _valueText(item),
               style: TextStyle(
-                fontSize: 11,
+                fontSize: AppTypography.captionSmall,
                 height: 17 / 11,
                 color: EventStyle.colorFor(item.type),
                 overflow: TextOverflow.ellipsis,

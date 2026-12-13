@@ -45,26 +45,20 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ],
       );
 
-  Widget _title() => Container(
-        height: 22,
-        padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(
-          widget.title,
-          style: TextStyle(
-            fontSize: 13,
-            height: 22 / 13,
-          ),
-        ),
+  Widget _title() => SectionHeader(
+        title: widget.title,
+        selectable: true,
       );
 
   Widget _body() => ShimmerLoading(
         isLoading: widget.isLoading,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(5),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
           child: ClickableContainer(
             enabled: widget.isEnabled,
             height: 150,
             onTap: widget.onTap,
+            analyticsLabel: 'overview_${widget.title}',
             alignment: Alignment.centerLeft,
             color: widget.isLoading || widget.list.isEmpty ? AppColors.bgPaper : Colors.transparent,
             hoverColor: AppColors.bgHover,
@@ -80,19 +74,8 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ),
       );
 
-  Widget _emptyBuilder() => Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Image.asset('assets/creatures/skeleton.gif'),
-          const SizedBox(width: 10),
-          const Text(
-            'Waiting for data...',
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
+  Widget _emptyBuilder() => EmptyState(
+        leading: Image.asset('assets/creatures/skeleton.gif'),
       );
 
   Widget _loading() => Center(
@@ -101,9 +84,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
           width: 150,
           padding: const EdgeInsets.all(50),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );
@@ -156,7 +137,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _itemRank(HighscoresEntry item) => Text(
         '${item.rank}.',
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.captionSmall,
           height: 17 / 11,
           color: item.isOnline ? Colors.transparent : AppColors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -170,7 +151,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _itemWorld(HighscoresEntry item) => Text(
         item.world?.name ?? '',
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.captionSmall,
           height: 17 / 11,
           color: AppColors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -181,7 +162,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
           item.name ?? '',
           maxLines: 1,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.captionSmall,
             height: 17 / 11,
             overflow: TextOverflow.ellipsis,
           ),
@@ -192,7 +173,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         widget.customValueText?.call(item) ?? item.stringValue ?? '',
         selectable: false,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.captionSmall,
           height: 17 / 11,
           color: _valueColor(item),
           overflow: TextOverflow.ellipsis,

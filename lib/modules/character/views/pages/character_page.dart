@@ -6,7 +6,6 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../controllers/character_controller.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
-import '../../../../utils/src/dismiss_keyboard.dart';
 import '../../../shared/views/widgets/other/app_page.dart';
 
 import '../../../shared/views/widgets/widgets.dart';
@@ -86,9 +85,7 @@ class _CharacterPageState extends State<CharacterPage> {
           width: 100,
           padding: const EdgeInsets.all(37.5),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );
@@ -179,7 +176,7 @@ class _CharacterPageState extends State<CharacterPage> {
         child: SelectableText(
           title,
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: AppTypography.bodyLarge,
             height: 22 / 14,
           ),
         ),
@@ -191,7 +188,7 @@ class _CharacterPageState extends State<CharacterPage> {
         child: BetterText(
           text,
           style: const TextStyle(
-            fontSize: 13,
+            fontSize: AppTypography.body,
             height: 16 / 13,
             color: AppColors.textSecondary,
           ),
@@ -364,7 +361,7 @@ class _CharacterPageState extends State<CharacterPage> {
             Text(
               'View on Tibia.com',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppTypography.body,
                 color: AppColors.primary,
               ),
             ),

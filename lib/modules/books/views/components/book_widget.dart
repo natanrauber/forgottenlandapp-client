@@ -113,7 +113,7 @@ class _BookWidgetState extends State<BookWidget> {
       return Text(
         widget.book.name ?? '',
         style: const TextStyle(
-          fontSize: 13,
+          fontSize: AppTypography.body,
           height: 16 / 13,
           color: AppColors.primary,
         ),
@@ -124,7 +124,7 @@ class _BookWidgetState extends State<BookWidget> {
     return Text(
       widget.book.name ?? '',
       style: const TextStyle(
-        fontSize: 13,
+        fontSize: AppTypography.body,
         height: 32 / 13,
         color: AppColors.primary,
       ),
@@ -136,7 +136,7 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _author() => BetterText(
         _authorText ?? '',
         style: const TextStyle(
-          fontSize: 12,
+          fontSize: AppTypography.bodySmall,
           height: 18 / 12,
           color: AppColors.textSecondary,
         ),
@@ -153,7 +153,7 @@ class _BookWidgetState extends State<BookWidget> {
         _descriptionText ?? '',
         selectable: false,
         style: const TextStyle(
-          fontSize: 12,
+          fontSize: AppTypography.bodySmall,
           height: 18 / 12,
           color: AppColors.textSecondary,
           overflow: TextOverflow.ellipsis,
@@ -183,7 +183,7 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _text() => BetterText(
         _resultText,
         style: const TextStyle(
-          fontSize: 12,
+          fontSize: AppTypography.bodySmall,
           height: 18 / 12,
           color: AppColors.textSecondary,
         ),
@@ -204,7 +204,7 @@ class _BookWidgetState extends State<BookWidget> {
           const SelectableText(
             'Locations:',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: AppTypography.bodySmall,
               height: 18 / 12,
               color: AppColors.textSecondary,
             ),
@@ -220,7 +220,7 @@ class _BookWidgetState extends State<BookWidget> {
                 const Text(
                   ' - ',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: AppTypography.bodySmall,
                     height: 18 / 12,
                     color: AppColors.textSecondary,
                   ),
@@ -229,7 +229,7 @@ class _BookWidgetState extends State<BookWidget> {
                   child: SelectableText(
                     '${widget.book.locations[i].area ?? ''}: ${widget.book.locations[i].subArea ?? ''}',
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: AppTypography.bodySmall,
                       height: 18 / 12,
                       color: AppColors.textSecondary,
                     ),
