@@ -14,27 +14,10 @@ class CreaturesPage extends StatefulWidget {
   State<CreaturesPage> createState() => _CreaturesPageState();
 }
 
-class _CreaturesPageState extends State<CreaturesPage>
-    with SingleTickerProviderStateMixin {
+class _CreaturesPageState extends State<CreaturesPage> {
   CreatureController creatureCtrl = Get.find<CreatureController>();
 
   Timer searchTimer = Timer(Duration.zero, () {});
-  late TabController tabController;
-
-  @override
-  void initState() {
-    super.initState();
-    tabController = TabController(
-      length: CreatureController.categories.length,
-      vsync: this,
-    );
-  }
-
-  @override
-  void dispose() {
-    tabController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) => AppPage(
@@ -78,17 +61,26 @@ class _CreaturesPageState extends State<CreaturesPage>
         },
       );
 
-  Widget _categoryTabs() => TabBar(
-        controller: tabController,
-        isScrollable: true,
-        labelColor: AppColors.primary,
-        unselectedLabelColor: AppColors.textSecondary,
-        indicatorColor: AppColors.primary,
-        onTap: (int index) => creatureCtrl
-            .selectCategory(CreatureController.categories[index]),
-        tabs: CreatureController.categories
-            .map((String category) => Tab(text: category))
-            .toList(),
+  // Phase D: category switch is a scrollable segmented control
+  // (5 categories; "Inaccessible" is too long for equal widths on
+  // narrow screens). Selection state lives in the controller, as
+  // it did with the TabBar.
+  Widget _categoryTabs() => Obx(
+        () => AppSegmentedControl<String>(
+          semanticLabel: 'Creature category',
+          analyticsLabel: 'creatures_category',
+          isScrollable: true,
+          selected: creatureCtrl.selectedCategory.value,
+          onChanged: creatureCtrl.selectCategory,
+          segments: CreatureController.categories
+              .map(
+                (String category) => AppSegment<String>(
+                  value: category,
+                  label: category,
+                ),
+              )
+              .toList(),
+        ),
       );
 
   Widget _body() => Obx(

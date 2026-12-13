@@ -5,6 +5,7 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../shared/controllers/worlds_controller.dart';
+import '../../../shared/views/widgets/other/filter_sheet_button.dart';
 import '../../controllers/online_controller.dart';
 
 class OnlineFilters extends StatefulWidget {
@@ -18,66 +19,79 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
   @override
   Widget build(BuildContext context) => Obx(
-        () => Container(
-          decoration: BoxDecoration(
-            color: AppColors.bgDefault,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              //
-              const SizedBox(height: 11),
-
-              SizedBox(
-                height: 53,
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
-                  scrollDirection: Axis.horizontal,
-                  shrinkWrap: true,
-                  physics: const BouncingScrollPhysics(),
-                  children: <Widget>[
-                    _world(),
-                    _battleyeType(),
-                    _location(),
-                    _pvpType(),
-                    _worldType(),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 5),
-
-              Container(
-                height: 53,
-                padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
-                child: Row(
-                  children: <Widget>[
-                    Expanded(child: _searchBar()),
-                    const SizedBox(width: 10),
-                    _searchButton(),
-                    if (anyFilterSelected) const SizedBox(width: 10),
-                    if (anyFilterSelected) _clearButton(),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
+        () => FilterBar(
+          // World/BattlEye/location/PvP/world-type stay dropdowns:
+          // many or long options with popup icons. On narrow screens
+          // the secondary filters are also reachable full-width in a
+          // solid bottom sheet. Shell/widths: DS FilterBar.
+          fields: <Widget>[
+            _world(),
+            _battleyeType(),
+            _location(),
+            _pvpType(),
+            _worldType(),
+          ],
+          trailing: MediaQuery.of(context).size.width < AppBreakpoints.compact
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: FilterSheetButton(
+                    title: 'Online filters',
+                    analyticsLabel: 'online_filters',
+                    hasActiveFilters: _hasActiveSecondaryFilters,
+                    sheetBuilder: _filterSheet,
+                  ),
+                )
+              : null,
+          below: <Widget>[
+            const SizedBox(height: 5),
+            Container(
+              height: 53,
+              padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+              child: Row(
                 children: <Widget>[
-                  _selectedFilters(),
-                  const SizedBox(width: 20),
-                  _amount(),
+                  Expanded(child: _searchBar()),
+                  const SizedBox(width: 10),
+                  _searchButton(),
+                  if (anyFilterSelected) const SizedBox(width: 10),
+                  if (anyFilterSelected) _clearButton(),
                 ],
               ),
-
-              const SizedBox(height: 12),
-            ],
-          ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                _selectedFilters(),
+                const SizedBox(width: 20),
+                _amount(),
+              ],
+            ),
+          ],
         ),
       );
+
+  bool get _hasActiveSecondaryFilters =>
+      onlineCtrl.battleyeType.value != 'All' ||
+      onlineCtrl.location.value != 'All' ||
+      onlineCtrl.pvpType.value != 'All' ||
+      onlineCtrl.worldType.value != 'All';
+
+  Widget _filterSheet(BuildContext context) {
+    final double width = MediaQuery.of(context).size.width - 32;
+    const EdgeInsets margin = EdgeInsets.only(bottom: 12);
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          _battleyeType(width: width, margin: margin),
+          _location(width: width, margin: margin),
+          _pvpType(width: width, margin: margin),
+          _worldType(width: width, margin: EdgeInsets.zero),
+        ],
+      ),
+    );
+  }
 
   Widget _dropdown<T>({
     bool enabled = true,
@@ -87,9 +101,10 @@ class _OnlineFiltersState extends State<OnlineFilters> {
     void Function(T?)? onChanged,
     bool bigger = false,
     EdgeInsets margin = const EdgeInsets.only(right: 10),
+    double? width,
   }) =>
       Container(
-        width: _dropdownWidth,
+        width: width ?? _dropdownWidth,
         margin: margin,
         child: CustomDropdown<T>(
           loading: onlineCtrl.isLoading.value,
@@ -105,13 +120,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         ),
       );
 
-  double get _dropdownWidth {
-    final double width = MediaQuery.of(context).size.width;
-    if (width < 460) return (width - 42) / 2;
-    if (width < 630) return (width - 52) / 3;
-    if (width < 800) return (width - 62) / 4;
-    return (800 - 62) / 4;
-  }
+  double get _dropdownWidth =>
+      FilterBarMetrics.fieldWidth(MediaQuery.of(context).size.width);
 
   Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem, String labelText) => Padding(
         padding: const EdgeInsets.symmetric(
@@ -397,7 +407,9 @@ class _OnlineFiltersState extends State<OnlineFilters> {
     return result;
   }
 
-  Widget _battleyeType() => _dropdown<String>(
+  Widget _battleyeType({double? width, EdgeInsets? margin}) => _dropdown<String>(
+        width: width,
+        margin: margin ?? const EdgeInsets.only(right: 10),
         enabled: onlineCtrl.enableBattleyeType.value,
         labelText: 'Battleye Type',
         selectedItem: onlineCtrl.battleyeType.value,
@@ -410,7 +422,9 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         },
       );
 
-  Widget _location() => _dropdown<String>(
+  Widget _location({double? width, EdgeInsets? margin}) => _dropdown<String>(
+        width: width,
+        margin: margin ?? const EdgeInsets.only(right: 10),
         enabled: onlineCtrl.enableLocation.value,
         labelText: 'Location',
         selectedItem: onlineCtrl.location.value,
@@ -423,7 +437,9 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         },
       );
 
-  Widget _pvpType() => _dropdown<String>(
+  Widget _pvpType({double? width, EdgeInsets? margin}) => _dropdown<String>(
+        width: width,
+        margin: margin ?? const EdgeInsets.only(right: 10),
         enabled: onlineCtrl.enablePvpType.value,
         labelText: 'Pvp Type',
         selectedItem: onlineCtrl.pvpType.value,
@@ -436,7 +452,9 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         },
       );
 
-  Widget _worldType() => _dropdown<String>(
+  Widget _worldType({double? width, EdgeInsets? margin}) => _dropdown<String>(
+        width: width,
+        margin: margin ?? const EdgeInsets.only(right: 10),
         enabled: onlineCtrl.enableWorldType.value,
         labelText: 'World Type',
         selectedItem: onlineCtrl.worldType.value,
