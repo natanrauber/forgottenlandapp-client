@@ -45,14 +45,9 @@ class _HomePageState extends State<HomePage> {
         ),
       );
 
-  Widget _bodyWide() => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          NewsWidget(),
-          const SizedBox(height: 16, width: 16),
-          LatestEvents(),
-        ],
-      );
+  // Wide layout: the Latest events widget lives in the AppPage sidebar
+  // (OverviewAll), between Online time and Rook Master.
+  Widget _bodyWide() => NewsWidget();
 
   Widget _bodyMedium() => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,11 +61,11 @@ class _HomePageState extends State<HomePage> {
                 const SizedBox(height: 16, width: 16),
                 OverviewOnlinetime(),
                 const SizedBox(height: 16, width: 16),
+                LatestEvents(),
+                const SizedBox(height: 16, width: 16),
                 OverviewRookmaster(),
                 const SizedBox(height: 16, width: 16),
                 OverviewExperience(),
-                const SizedBox(height: 16, width: 16),
-                LatestEvents(),
               ],
             ),
           ),

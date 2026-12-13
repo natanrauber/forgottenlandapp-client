@@ -8,10 +8,10 @@ import '../../../character/controllers/character_controller.dart';
 import '../../../events/models/event_entry.dart';
 import '../../controllers/home_controller.dart';
 
-/// "Latest events" card on the home page: the 5 most recent character
-/// events (advancements, deaths, regressions), reusing the design system's
-/// EventStyle/StatusBadge so it matches the Events page cards. "View all"
-/// opens the full feed; tapping a row opens the character page.
+/// "Latest events" sidebar widget: the 5 most recent character events
+/// (advancements, deaths, regressions), sized exactly like the other
+/// overview sidebar widgets (22 title + 150 body, 5 rows of 30).
+/// "View all" opens the full feed; tapping a row opens the character page.
 class LatestEvents extends StatefulWidget {
   @override
   State<LatestEvents> createState() => _LatestEventsState();
@@ -20,6 +20,16 @@ class LatestEvents extends StatefulWidget {
 class _LatestEventsState extends State<LatestEvents> {
   final HomeController homeCtrl = Get.find<HomeController>();
   final CharacterController characterCtrl = Get.find<CharacterController>();
+
+  @override
+  void initState() {
+    super.initState();
+    // The sidebar also shows on pages other than home, where nothing else
+    // triggers the load.
+    if (homeCtrl.latestEvents.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => homeCtrl.getLatestEvents());
+    }
+  }
 
   @override
   Widget build(BuildContext context) => Column(
@@ -69,7 +79,7 @@ class _LatestEventsState extends State<LatestEvents> {
                 if (homeCtrl.latestEvents.isEmpty) return _empty();
                 return Column(
                   children: <Widget>[
-                    for (int i = 0; i < homeCtrl.latestEvents.length; i++) _row(i, homeCtrl.latestEvents[i]),
+                    for (int i = 0; i < homeCtrl.latestEvents.length && i < 5; i++) _row(i, homeCtrl.latestEvents[i]),
                   ],
                 );
               },
@@ -80,7 +90,7 @@ class _LatestEventsState extends State<LatestEvents> {
 
   Widget _empty() => ClickableContainer(
         onTap: homeCtrl.getLatestEvents,
-        height: 100,
+        height: 150,
         alignment: Alignment.center,
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
@@ -100,69 +110,77 @@ class _LatestEventsState extends State<LatestEvents> {
         ),
       );
 
-  Widget _row(int index, EventEntry item) {
-    final Color typeColor = EventStyle.colorFor(item.type);
-    return ClickableContainer(
-      onTap: () => _onTap(item),
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-      color: index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-      hoverColor: AppColors.bgHover,
-      decoration: BoxDecoration(
-        border: Border(left: BorderSide(color: typeColor, width: 3)),
-      ),
-      child: Row(
-        children: <Widget>[
-          StatusBadge(
-            icon: EventStyle.iconFor(item.type),
-            color: typeColor,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  item.character ?? '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(height: 1),
+  Widget _row(int index, EventEntry item) => ClickableContainer(
+        onTap: () => _onTap(item),
+        height: 30,
+        padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
+        color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+        hoverColor: AppColors.bgHover,
+        child: Row(
+          children: <Widget>[
+            SizedBox(
+              width: 20,
+              child: Text(
+                _iconFor(item.type),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 13,
+                  height: 17 / 13,
                 ),
-                const SizedBox(height: 2),
-                RichText(
-                  maxLines: 1,
+              ),
+            ),
+            const SizedBox(width: 2),
+            Expanded(
+              child: Text(
+                item.character ?? '',
+                maxLines: 1,
+                style: const TextStyle(
+                  fontSize: 11,
+                  height: 17 / 11,
                   overflow: TextOverflow.ellipsis,
-                  text: TextSpan(
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.textSecondary.withValues(alpha: 0.5),
-                    ),
-                    children: <TextSpan>[
-                      TextSpan(
-                        text: item.label,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: typeColor,
-                        ),
-                      ),
-                      TextSpan(text: ' · ${item.levelChange} · ${item.world ?? ''}'),
-                    ],
-                  ),
                 ),
-              ],
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'Lv ${item.level ?? ''}',
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              height: 1,
+            const SizedBox(width: 2),
+            if (MediaQuery.of(context).size.width >= 1280)
+              Text(
+                item.world ?? '',
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 17 / 11,
+                  color: AppColors.textSecondary.withValues(alpha: 0.5),
+                ),
+              ),
+            if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
+            Text(
+              _valueText(item),
+              style: TextStyle(
+                fontSize: 11,
+                height: 17 / 11,
+                color: EventStyle.colorFor(item.type),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-          ),
-        ],
-      ),
-    );
+          ],
+        ),
+      );
+
+  String _iconFor(String? type) {
+    switch (type) {
+      case 'advancement':
+        return '📈';
+      case 'regression':
+        return '📉';
+      case 'death':
+        return '💀';
+      default:
+        return '•';
+    }
+  }
+
+  String _valueText(EventEntry item) {
+    if (item.type == 'death') return 'Lv ${item.level ?? ''}';
+    return item.levelChange;
   }
 
   void _onTap(EventEntry item) {
