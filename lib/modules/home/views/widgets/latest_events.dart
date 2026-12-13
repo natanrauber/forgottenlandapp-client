@@ -6,6 +6,7 @@ import '../../../../core/routes.dart';
 import '../../../../utils/utils.dart';
 import '../../../character/controllers/character_controller.dart';
 import '../../../events/models/event_entry.dart';
+import '../../../events/views/widgets/events_info_button.dart';
 import '../../controllers/home_controller.dart';
 
 /// "Latest events" sidebar widget: the 5 most recent character events
@@ -55,6 +56,8 @@ class _LatestEventsState extends State<LatestEvents> {
                 ),
               ),
             ),
+            const EventsInfoButton(size: 15),
+            const SizedBox(width: 8),
             InkWell(
               onTap: () => Get.toNamed<dynamic>(Routes.events.name),
               child: const Text(
@@ -161,7 +164,6 @@ class _LatestEventsState extends State<LatestEvents> {
           ],
         ),
       );
-
 
   String _valueText(EventEntry item) {
     if (item.type == 'death') return 'Lv ${item.level ?? ''}';

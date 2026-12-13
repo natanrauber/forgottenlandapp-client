@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../shared/controllers/worlds_controller.dart';
 import '../../controllers/events_controller.dart';
+import 'events_info_button.dart';
 
 class EventsFilterBar extends StatefulWidget {
   @override
@@ -41,14 +42,24 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
 
               SizedBox(
                 height: 53,
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
-                  scrollDirection: Axis.horizontal,
-                  shrinkWrap: true,
-                  physics: const BouncingScrollPhysics(),
+                child: Row(
                   children: <Widget>[
-                    _world(),
-                    _type(),
+                    Expanded(
+                      child: ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+                        scrollDirection: Axis.horizontal,
+                        shrinkWrap: true,
+                        physics: const BouncingScrollPhysics(),
+                        children: <Widget>[
+                          _world(),
+                          _type(),
+                        ],
+                      ),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(right: 14, top: 5),
+                      child: EventsInfoButton(size: 18),
+                    ),
                   ],
                 ),
               ),
