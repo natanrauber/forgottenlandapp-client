@@ -1,5 +1,4 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
@@ -167,45 +166,44 @@ class _AppPageState extends State<AppPage> {
         margin: const EdgeInsets.all(16),
         child: Column(
           children: <Widget>[
-            SelectableText.rich(
-              TextSpan(
-                style: const TextStyle(
-                  fontSize: AppTypography.bodySmall,
-                  height: 1.5,
-                  fontWeight: FontWeight.w200,
-                  color: AppColors.textSecondary,
-                ),
-                children: <InlineSpan>[
-                  //
-                  const TextSpan(
-                    text: 'Feature temporarily disabled\n',
-                  ),
-
-                  TextSpan(
-                    text: 'Go to homepage',
-                    style: const TextStyle(
-                      color: AppColors.blue,
-                      decoration: TextDecoration.underline,
-                      decorationColor: AppColors.blue,
-                    ),
-                    recognizer: TapGestureRecognizer()..onTap = () => Get.toNamed<dynamic>(Routes.home.name),
-                  ),
-                ],
-              ),
+            Text(
+              'Feature temporarily disabled',
               textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: AppTypography.bodySmall,
+                height: 1.5,
+                fontWeight: FontWeight.w200,
+                color: context.colors.textSecondary,
+              ),
+            ),
+            TextButton(
+              onPressed: () => Get.toNamed<dynamic>(Routes.home.name),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(44, 44),
+                foregroundColor: context.colors.link,
+              ),
+              child: const Text(
+                'Go to homepage',
+                style: TextStyle(decoration: TextDecoration.underline),
+              ),
             ),
           ],
         ),
       );
 
-  BoxDecoration get _backgroundDecoration => const BoxDecoration(
-        color: AppColors.black,
-        image: DecorationImage(
-          image: AssetImage('assets/images/background/offline.jpg'),
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
-        ),
-      );
+  /// Dark: the offline photo backdrop. Light: solid bgDefault —
+  /// the dark photo behind light panels read as a broken theme.
+  BoxDecoration get _backgroundDecoration =>
+      Theme.of(context).brightness == Brightness.dark
+          ? const BoxDecoration(
+              color: AppColors.black,
+              image: DecorationImage(
+                image: AssetImage('assets/images/background/offline.jpg'),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+            )
+          : BoxDecoration(color: context.colors.bgDefault);
 
   BoxDecoration get _bodyDecoration {
     final double width = MediaQuery.of(context).size.width;
@@ -216,7 +214,7 @@ class _AppPageState extends State<AppPage> {
         topLeft: Radius.circular(borderRadius),
         topRight: Radius.circular(borderRadius),
       ),
-      color: AppColors.bgDefault,
+      color: context.colors.bgDefault,
     );
   }
 

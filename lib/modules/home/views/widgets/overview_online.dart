@@ -28,7 +28,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
       );
 
   Widget _title() => Container(
-        height: 22,
+        constraints: const BoxConstraints(minHeight: 22),
         padding: const EdgeInsets.only(left: 3),
         child: SelectableText(
           'Online now',
@@ -42,13 +42,14 @@ class _OverviewOnlineState extends State<OverviewOnline> {
   Widget _body() => ShimmerLoading(
         isLoading: homeCtrl.overviewOnline.isEmpty && homeCtrl.isLoadingOverview.value,
         child: ClickableContainer(
-          height: 695,
+          semanticLabel: 'Online now',
+          height: _bodyHeight,
           enabled: !homeCtrl.isLoadingOverview.value && homeCtrl.overviewOnline.isEmpty,
           onTap: homeCtrl.getOverview,
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.all(12),
-          color: AppColors.bgPaper,
-          hoverColor: AppColors.bgHover,
+          color: context.colors.bgPaper,
+          hoverColor: context.colors.bgHover,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
           ),
@@ -71,7 +72,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           child: Icon(
             Icons.refresh,
             size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -100,8 +101,13 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         ],
       );
 
+  double get _scale =>
+      MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+  double get _itemHeight => 19 * _scale;
+  double get _bodyHeight => 24 + 25 * (_itemHeight + 6) + 44;
+
   Widget _item(HighscoresEntry item) => Container(
-        height: 19,
+        height: _itemHeight,
         margin: const EdgeInsets.only(bottom: 6),
         child: Row(
           children: <Widget>[
@@ -137,26 +143,27 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         style: TextStyle(
           fontSize: AppTypography.captionSmall,
           height: 19 / 11,
-          color: AppColors.textSecondary.withValues(alpha: 0.5),
+          color: context.colors.textSecondary,
           overflow: TextOverflow.ellipsis,
         ),
       );
 
   Widget _buttonSeeAll() => ClickableContainer(
         onTap: () => Get.toNamed<dynamic>(Routes.online.name),
-        height: 38,
+        semanticLabel: 'See all online characters',
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        color: AppColors.bgDefault,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgDefault,
+        hoverColor: context.colors.bgHover,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),
         ),
-        child: const Text(
+        child: Text(
           'See all',
           style: TextStyle(
             fontSize: AppTypography.bodySmall,
-            color: AppColors.primary,
+            color: context.colors.primary,
           ),
         ),
       );

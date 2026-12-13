@@ -70,17 +70,14 @@ class _BazaarPageState extends State<BazaarPage> {
     );
   }
 
-  Widget _reloadButton() => GestureDetector(
-        onTap: bazaarCtrl.getAuctions,
-        child: Container(
-          height: 110,
-          width: 110,
-          padding: const EdgeInsets.all(30),
-          child: const Icon(
-            Icons.refresh,
-            size: 50,
-            color: AppColors.bgPaper,
-          ),
+  Widget _reloadButton() => IconButton(
+        tooltip: 'Reload',
+        constraints: const BoxConstraints(minWidth: 110, minHeight: 110),
+        onPressed: bazaarCtrl.getAuctions,
+        icon: Icon(
+          Icons.refresh,
+          size: 50,
+          color: context.colors.textSecondary,
         ),
       );
 }

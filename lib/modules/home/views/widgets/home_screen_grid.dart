@@ -84,7 +84,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
           constraints: asRow ? null : const BoxConstraints(maxWidth: 404),
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
           decoration: BoxDecoration(
-            color: asRow && MediaQuery.of(context).size.width >= 1280 ? AppColors.bgDefault : AppColors.bgPaper,
+            color: asRow && MediaQuery.of(context).size.width >= 1280 ? context.colors.bgDefault : context.colors.bgPaper,
             borderRadius: BorderRadius.circular(8),
           ),
           child: GridView.builder(
@@ -130,20 +130,21 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
     return ClickableContainer(
       enabled: item.enabled,
       onTap: item.onTap,
+      semanticLabel: item.shortName ?? item.name.replaceAll('\n', ' '),
       height: buttonSize,
       width: buttonSize,
       constraints: const BoxConstraints(maxHeight: 86, maxWidth: 86),
       color: asRow && MediaQuery.of(context).size.width >= 1280
-          ? AppColors.bgPaper
-          : AppColors.bgDefault.withValues(alpha: 0.75),
-      hoverColor: AppColors.bgHover,
+          ? context.colors.bgPaper
+          : context.colors.bgDefault.withValues(alpha: 0.75),
+      hoverColor: context.colors.bgHover,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
       ),
       child: Icon(
         item.icon,
         size: 30 + item.resizeBy,
-        color: item.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
+        color: item.enabled ? context.colors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
       ),
     );
   }
@@ -151,11 +152,11 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   Widget _buttonName(GridButtonModel item, bool asRow) => Text(
         asRow ? item.shortName ?? item.name : item.name,
         textAlign: TextAlign.center,
-        maxLines: !asRow && item.name.contains('\n') ? 2 : 1,
+        maxLines: 2,
         style: TextStyle(
           fontSize: asRow ? 10 : 11,
           height: asRow ? 15 / 10 : 15 / 11,
-          color: item.enabled ? AppColors.textPrimary : AppColors.textSecondary.withValues(alpha: 0.5),
+          color: item.enabled ? context.colors.textPrimary : context.colors.textSecondary.withValues(alpha: 0.5),
           overflow: TextOverflow.ellipsis,
         ),
       );

@@ -93,17 +93,14 @@ class _OnlineCharactersPageState extends State<OnlineCharactersPage> {
     );
   }
 
-  Widget _reloadButton() => GestureDetector(
-        onTap: onlineCtrl.getOnlineCharacters,
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(30),
-          child: Icon(
-            Icons.refresh,
-            size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
-          ),
+  Widget _reloadButton() => IconButton(
+        tooltip: 'Reload',
+        constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
+        onPressed: onlineCtrl.getOnlineCharacters,
+        icon: Icon(
+          Icons.refresh,
+          size: 40,
+          color: context.colors.textSecondary,
         ),
       );
 }

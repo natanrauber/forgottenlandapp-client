@@ -30,11 +30,13 @@ class AppController extends Controller {
   Future<void> copyUrl() async {
     final String url = Uri.base.toString();
     await Clipboard.setData(ClipboardData(text: url));
+    final AppThemeTokens colors =
+        Get.context?.colors ?? AppThemeTokens.dark;
     Get.snackbar(
       'Copied to clipboard',
       url,
-      backgroundColor: AppColors.bgPaper,
-      colorText: AppColors.textPrimary,
+      backgroundColor: colors.bgPaper,
+      colorText: colors.textPrimary,
       borderRadius: 8,
       duration: const Duration(seconds: 2),
       margin: const EdgeInsets.all(10),

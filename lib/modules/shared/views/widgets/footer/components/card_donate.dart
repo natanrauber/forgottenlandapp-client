@@ -30,17 +30,17 @@ class _CardDonateState extends State<CardDonate> {
   BoxDecoration get _decoration => BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: AppColors.bgPaper,
+          color: context.colors.bgPaper,
         ),
       );
 
   Widget _body() => SelectableText.rich(
         TextSpan(
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.bodySmall,
             height: 1.5,
             fontWeight: FontWeight.w200,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
           children: <InlineSpan>[
             //
@@ -51,10 +51,10 @@ class _CardDonateState extends State<CardDonate> {
             if (!expanded)
               TextSpan(
                 text: '\nSee more',
-                style: const TextStyle(
-                  color: AppColors.blue,
+                style: TextStyle(
+                  color: context.colors.link,
                   decoration: TextDecoration.underline,
-                  decorationColor: AppColors.blue,
+                  decorationColor: context.colors.link,
                 ),
                 recognizer: TapGestureRecognizer()..onTap = () => setState(() => expanded = true),
               ),
@@ -67,10 +67,10 @@ class _CardDonateState extends State<CardDonate> {
             if (expanded)
               TextSpan(
                 text: 'Awaken',
-                style: const TextStyle(
-                  color: AppColors.blue,
+                style: TextStyle(
+                  color: context.colors.link,
                   decoration: TextDecoration.underline,
-                  decorationColor: AppColors.blue,
+                  decorationColor: context.colors.link,
                 ),
                 recognizer: TapGestureRecognizer()..onTap = _pushCharacterPage,
               ),
@@ -84,10 +84,10 @@ class _CardDonateState extends State<CardDonate> {
             if (expanded)
               TextSpan(
                 text: '\nSee less',
-                style: const TextStyle(
-                  color: AppColors.blue,
+                style: TextStyle(
+                  color: context.colors.link,
                   decoration: TextDecoration.underline,
-                  decorationColor: AppColors.blue,
+                  decorationColor: context.colors.link,
                 ),
                 recognizer: TapGestureRecognizer()..onTap = () => setState(() => expanded = false),
               ),

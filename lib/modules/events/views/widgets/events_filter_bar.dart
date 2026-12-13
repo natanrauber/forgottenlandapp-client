@@ -27,6 +27,7 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
   @override
   Widget build(BuildContext context) => Obx(
         () => FilterBar(
+          useThemedBackground: true,
           header: AppSegmentedControl<String>(
             semanticLabel: 'Event type',
             analyticsLabel: 'events_type',
@@ -97,8 +98,8 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
           style: TextStyle(
             fontSize: AppTypography.bodyLarge,
             color: value?.name == selectedItem?.name
-                ? AppColors.primary
-                : AppColors.textPrimary,
+                ? context.colors.primary
+                : context.colors.textPrimary,
           ),
         ),
       );

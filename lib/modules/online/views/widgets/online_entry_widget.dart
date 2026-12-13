@@ -41,7 +41,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
         isLast: widget.index ==
             (widget.itemCount ?? widget.onlineCtrl.filteredList.length) - 1,
         borderColor:
-            widget.item.supporterTitle == null ? null : AppColors.primary,
+            widget.item.supporterTitle == null ? null : context.colors.primary,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -90,7 +90,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
           maxLines: 1,
           style: TextStyle(
             fontSize: AppTypography.bodySmall,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            color: context.colors.textSecondary,
           ),
         ),
       );

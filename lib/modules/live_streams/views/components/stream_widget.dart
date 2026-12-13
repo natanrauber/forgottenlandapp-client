@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
@@ -19,14 +20,19 @@ class _StreamWidgetState extends State<StreamWidget> {
   final CharacterController characterCtrl = Get.find<CharacterController>();
 
   @override
-  Widget build(BuildContext context) => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: _onTap,
+  Widget build(BuildContext context) => MergeSemantics(
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: _onTap,
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            focusColor: context.colors.focusRing.withValues(alpha: 0.18),
+            mouseCursor: SystemMouseCursors.click,
           child: Container(
             padding: const EdgeInsets.fromLTRB(25, 20, 25, 20),
             decoration: _decoration(context),
             child: MediaQuery.of(context).size.width < 770 ? _verticalLayout() : _horizontalLayout(),
+          ),
           ),
         ),
       );
@@ -85,7 +91,7 @@ class _StreamWidgetState extends State<StreamWidget> {
         height: height,
         borderRadius: BorderRadius.circular(6),
         borderThickness: 1,
-        borderColor: AppColors.primary,
+        borderColor: context.colors.primary,
       );
 
   Widget _userNameRow() => SizedBox(
@@ -116,9 +122,9 @@ class _StreamWidgetState extends State<StreamWidget> {
   }
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
+        color: context.colors.bgPaper,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.bgPaper),
+        border: Border.all(color: context.colors.bgPaper),
       );
 
   Widget _name() => Text(
@@ -141,9 +147,9 @@ class _StreamWidgetState extends State<StreamWidget> {
         margin: const EdgeInsets.only(top: 8),
         child: BetterText(
           widget.item.title ?? '',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.bodySmall,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -180,7 +186,7 @@ class _StreamWidgetState extends State<StreamWidget> {
       padding: const EdgeInsets.symmetric(horizontal: 5),
       height: 20,
       decoration: BoxDecoration(
-        color: AppColors.bgDefault,
+        color: context.colors.bgDefault,
         borderRadius: BorderRadius.circular(100),
       ),
       child: Row(
@@ -190,18 +196,18 @@ class _StreamWidgetState extends State<StreamWidget> {
             style: TextStyle(
               fontSize: AppTypography.captionSmall,
               height: 20 / 10,
-              color: tag == 'Verified' ? AppColors.green : AppColors.textSecondary,
+              color: tag == 'Verified' ? context.colors.success : context.colors.textSecondary,
             ),
           ),
           if (tag.length > 10) const SizedBox(width: 1),
           if (tag.length > 10)
-            const Text(
+            Text(
               '...',
               style: TextStyle(
                 fontSize: AppTypography.captionSmall,
                 height: 20 / 10,
                 letterSpacing: -4,
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ),
         ],

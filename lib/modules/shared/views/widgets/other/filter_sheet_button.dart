@@ -52,10 +52,10 @@ class FilterSheetButton extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.tune,
                       size: 20,
-                      color: AppColors.textSecondary,
+                      color: context.colors.textSecondary,
                     ),
                     if (hasActiveFilters)
                       Positioned(
@@ -64,8 +64,8 @@ class FilterSheetButton extends StatelessWidget {
                         child: Container(
                           width: 8,
                           height: 8,
-                          decoration: const BoxDecoration(
-                            color: AppColors.primary,
+                          decoration: BoxDecoration(
+                            color: context.colors.primary,
                             shape: BoxShape.circle,
                           ),
                         ),

@@ -14,8 +14,8 @@ class OverviewWidget extends StatefulWidget {
     required this.list,
     this.customValueText,
     this.showBar = false,
-    this.barColorFirst = AppColors.blue,
-    this.barColorLast = AppColors.blue,
+    this.barColorFirst,
+    this.barColorLast,
     this.topValue,
   });
 
@@ -26,8 +26,9 @@ class OverviewWidget extends StatefulWidget {
   final List<HighscoresEntry> list;
   final String Function(HighscoresEntry item)? customValueText;
   final bool showBar;
-  final Color barColorFirst;
-  final Color barColorLast;
+  /// Null = themed link token for both ends of the bar gradient.
+  final Color? barColorFirst;
+  final Color? barColorLast;
   final int? topValue;
 
   @override
@@ -56,12 +57,13 @@ class _OverviewWidgetState extends State<OverviewWidget> {
           borderRadius: BorderRadius.circular(AppRadius.sm),
           child: ClickableContainer(
             enabled: widget.isEnabled,
-            height: 150,
+            semanticLabel: widget.title,
+            height: _bodyHeight,
             onTap: widget.onTap,
             analyticsLabel: 'overview_${widget.title}',
             alignment: Alignment.centerLeft,
-            color: widget.isLoading || widget.list.isEmpty ? AppColors.bgPaper : Colors.transparent,
-            hoverColor: AppColors.bgHover,
+            color: widget.isLoading || widget.list.isEmpty ? context.colors.bgPaper : Colors.transparent,
+            hoverColor: context.colors.bgHover,
             child: Builder(
               builder: (_) {
                 if (widget.isLoading) return _loading();
@@ -78,9 +80,15 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         leading: Image.asset('assets/creatures/skeleton.gif'),
       );
 
+  /// 5 rows of 30 at 100% text; grows with text scaling so rows
+  /// never clip (Phase E Dynamic Type).
+  double get _rowHeight =>
+      30 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+  double get _bodyHeight => _rowHeight * 5;
+
   Widget _loading() => Center(
         child: Container(
-          height: 150,
+          height: _bodyHeight,
           width: 150,
           padding: const EdgeInsets.all(50),
           child: Center(
@@ -103,9 +111,9 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _item(int index) {
     HighscoresEntry item = widget.list[index];
     return Container(
-      height: 30,
+      height: _rowHeight,
       padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-      color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+      color: index.isOdd ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
       child: Column(
         children: <Widget>[
           Expanded(
@@ -139,7 +147,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         style: TextStyle(
           fontSize: AppTypography.captionSmall,
           height: 17 / 11,
-          color: item.isOnline ? Colors.transparent : AppColors.textSecondary.withValues(alpha: 0.5),
+          color: item.isOnline ? Colors.transparent : context.colors.textSecondary,
         ),
       );
 
@@ -153,7 +161,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         style: TextStyle(
           fontSize: AppTypography.captionSmall,
           height: 17 / 11,
-          color: AppColors.textSecondary.withValues(alpha: 0.5),
+          color: context.colors.textSecondary,
         ),
       );
 
@@ -193,7 +201,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         children: <Widget>[
           Container(
             decoration: BoxDecoration(
-              color: AppColors.bgDefault,
+              color: context.colors.bgDefault,
               borderRadius: BorderRadius.circular(3),
             ),
           ),
@@ -219,6 +227,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
     final int current = item.value ?? 0;
 
     final double t = top <= 0 ? 0 : (current / top).clamp(0.0, 1.0);
-    return Color.lerp(widget.barColorLast, widget.barColorFirst, t)!;
+    return Color.lerp(widget.barColorLast ?? context.colors.link,
+        widget.barColorFirst ?? context.colors.link, t)!;
   }
 }

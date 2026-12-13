@@ -167,8 +167,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
-    return a == b ? AppColors.primary : AppColors.textPrimary;
+    if (a is World && b is World) return a.name == b.name ? context.colors.primary : context.colors.textPrimary;
+    return a == b ? context.colors.primary : context.colors.textPrimary;
   }
 
   Widget _worldOnlineAmount(World value, dynamic selectedItem) => Text(
@@ -191,8 +191,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   Color _worldOnlineAmountTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textSecondary;
-    return a == b ? AppColors.primary : AppColors.textSecondary;
+    if (a is World && b is World) return a.name == b.name ? context.colors.primary : context.colors.textSecondary;
+    return a == b ? context.colors.primary : context.colors.textSecondary;
   }
 
   Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
@@ -264,9 +264,9 @@ class _BazaarFiltersState extends State<BazaarFilters> {
           padding: const EdgeInsets.fromLTRB(25, 10, 25, 0),
           child: Text(
             _selectedFiltersText,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: AppTypography.captionSmall,
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
             ),
           ),
         ),
@@ -288,9 +288,9 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         padding: const EdgeInsets.fromLTRB(25, 10, 25, 0),
         child: Text(
           _amountText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.captionSmall,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );

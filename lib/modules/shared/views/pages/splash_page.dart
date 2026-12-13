@@ -64,22 +64,27 @@ class _SplashPageState extends State<SplashPage> {
         ),
       );
 
-  BoxDecoration get _backgroundDecoration => const BoxDecoration(
-        color: AppColors.black,
-        image: DecorationImage(
-          image: AssetImage('assets/images/background/offline.jpg'),
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
-        ),
-      );
+  /// Dark: the offline photo backdrop. Light: solid bgDefault —
+  /// the dark photo behind light panels read as a broken theme.
+  BoxDecoration get _backgroundDecoration =>
+      Theme.of(context).brightness == Brightness.dark
+          ? const BoxDecoration(
+              color: AppColors.black,
+              image: DecorationImage(
+                image: AssetImage('assets/images/background/offline.jpg'),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+            )
+          : BoxDecoration(color: context.colors.bgDefault);
 
   Widget _loading() => Center(
         child: Container(
           height: 100,
           width: 100,
           padding: const EdgeInsets.all(37.5),
-          child: const Center(
-            child: LoadingIndicator(color: AppColors.textPrimary),
+          child: Center(
+            child: LoadingIndicator(color: context.colors.textPrimary),
           ),
         ),
       );
