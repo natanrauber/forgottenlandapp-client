@@ -25,13 +25,16 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   final double crossAxisSpacing = 12;
 
   @override
-  Widget build(BuildContext context) => Builder(
+  Widget build(BuildContext context) => Obx(() {
+        _featureButtons.settingsCtrl.features.length;
+        return Builder(
         builder: (_) {
           if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
           if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
           return _gridNarrow();
         },
-      );
+        );
+      });
 
   Widget _gridWide() => _grid(
         list: _highscoresButtons + _otherButtons + _libraryButtons,
@@ -144,7 +147,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
       child: Icon(
         item.icon,
         size: 30 + item.resizeBy,
-        color: item.enabled ? context.colors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
+        color: item.enabled ? context.colors.textPrimary : context.colors.textSecondary.withValues(alpha: 0.5),
       ),
     );
   }

@@ -125,7 +125,10 @@ class _AppPageState extends State<AppPage> {
                                       padding: widget.padding,
                                       child: Container(
                                         constraints: _bodyConstraints,
-                                        child: _featureDisabled ? _disabledPageBody() : widget.body ?? Container(),
+                                        child: Obx(() {
+                                          settingsCtrl.features.length;
+                                          return _featureDisabled ? _disabledPageBody() : widget.body ?? Container();
+                                        }),
                                       ),
                                     ),
                                     AppFooter(),
