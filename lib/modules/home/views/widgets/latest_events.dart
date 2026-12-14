@@ -13,7 +13,9 @@ import '../../controllers/home_controller.dart';
 /// (level up, level down and deaths), rendered through the design
 /// system's shared [FeaturePreview] — the same component as exp
 /// gained / online time / rook master / top level / online now — so
-/// shell, hover, clipping and row layout cannot drift apart. Like
+/// shell, hover, clipping and row layout cannot drift apart — fill
+/// and hover come only from the shared previewFill/previewHoverFill
+/// tokens, so this preview cannot render darker than the others. Like
 /// the other previews, the whole body is one tap target opening the
 /// full feed; rows do not open the character. Today's provisional
 /// rows carry a clock icon.
@@ -94,9 +96,8 @@ class _LatestEventsState extends State<LatestEvents> {
           ),
         ),
         title: item.character ?? '',
-        secondary: MediaQuery.of(context).size.width >= 1280
-            ? item.world ?? ''
-            : null,
+        secondary:
+            MediaQuery.of(context).size.width >= 1280 ? item.world ?? '' : null,
         valueLeading: item.isProvisional
             ? Icon(
                 MdiIcons.clockOutline,

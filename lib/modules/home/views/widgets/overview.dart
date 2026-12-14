@@ -6,7 +6,8 @@ import '../../../shared/views/widgets/other/blinking_circle.dart';
 
 /// Ranked sidebar preview (exp gained, online time, rook master,
 /// top level): maps highscores entries onto the design system's
-/// shared [FeaturePreview] rows, so its shell, hover, clipping and
+/// shared [FeaturePreview] rows (shared previewFill/previewHoverFill
+/// tokens), so its shell, hover, clipping and
 /// row layout match every other sidebar preview (latest events,
 /// online now) exactly. Only the data mapping lives here.
 class OverviewWidget extends StatelessWidget {
@@ -45,8 +46,7 @@ class OverviewWidget extends StatelessWidget {
         // Label carries the rows, not just the title, so the data
         // is not excluded behind the container (audit 2026-12-13).
         semanticLabel: _semanticLabel,
-        analyticsLabel:
-            'sidebar_${title.toLowerCase().replaceAll(' ', '_')}',
+        analyticsLabel: 'sidebar_${title.toLowerCase().replaceAll(' ', '_')}',
         onTap: onTap == null
             ? null
             : () {
@@ -60,8 +60,7 @@ class OverviewWidget extends StatelessWidget {
                 ? _empty()
                 : null,
         rows: <FeaturePreviewRow>[
-          for (final HighscoresEntry item in list.take(5))
-            _row(context, item),
+          for (final HighscoresEntry item in list.take(5)) _row(context, item),
         ],
       );
 
@@ -122,9 +121,8 @@ class OverviewWidget extends StatelessWidget {
         style: TextStyle(
           fontSize: AppTypography.body,
           height: 18 / 13,
-          color: item.isOnline
-              ? Colors.transparent
-              : context.colors.textSecondary,
+          color:
+              item.isOnline ? Colors.transparent : context.colors.textSecondary,
         ),
       );
 
