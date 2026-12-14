@@ -205,8 +205,11 @@ class _AppPageState extends State<AppPage> {
         ),
       );
 
-  /// Dark: the offline photo backdrop. Light: solid bgDefault —
-  /// the dark photo behind light panels read as a broken theme.
+  /// Offline photo backdrop in both themes. Dark: photo as-is on
+  /// black. Light: same photo under a light bgDefault scrim
+  /// (srcOver at 78%) so it stays visible in the margins/gaps
+  /// around the opaque grouped cards without fighting their text
+  /// (restored 2026-12-14; phase E had dropped it for solid grey).
   BoxDecoration get _backgroundDecoration =>
       Theme.of(context).brightness == Brightness.dark
           ? const BoxDecoration(
@@ -217,7 +220,18 @@ class _AppPageState extends State<AppPage> {
                 alignment: Alignment.topCenter,
               ),
             )
-          : BoxDecoration(color: context.colors.bgDefault);
+          : BoxDecoration(
+              color: context.colors.bgDefault,
+              image: DecorationImage(
+                image: const AssetImage('assets/images/background/offline.jpg'),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+                colorFilter: ColorFilter.mode(
+                  context.colors.bgDefault.withValues(alpha: 0.78),
+                  BlendMode.srcOver,
+                ),
+              ),
+            );
 
   BoxDecoration get _bodyDecoration {
     final double width = MediaQuery.of(context).size.width;
