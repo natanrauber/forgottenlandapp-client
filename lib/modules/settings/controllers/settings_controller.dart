@@ -15,13 +15,14 @@ class SettingsController extends Controller {
 
   /// Whether [name] is enabled in the features table.
   ///
-  /// Before the features are loaded (empty list) everything counts as
-  /// disabled, matching the feature buttons. Once loaded, a missing row
-  /// counts as disabled unless [enabledWhenMissing] is set — used by
-  /// Events so it stays visible until its row is inserted, and only an
-  /// explicit `enabled = false` row turns it off.
+  /// A missing row counts as disabled unless [enabledWhenMissing] is
+  /// set — used by Events so it stays visible until its row is
+  /// inserted, and only an explicit `enabled = false` row turns it
+  /// off. That includes the not-yet-loaded state: an empty list has
+  /// no row for [name], so it must not override [enabledWhenMissing]
+  /// (previously Events stayed hidden until the first load landed,
+  /// and vanished again whenever a refresh emptied the list).
   bool isFeatureEnabled(String name, {bool enabledWhenMissing = false}) {
-    if (features.isEmpty) return false;
     for (final Feature e in features) {
       if (e.name == name) return e.enabled;
     }
@@ -33,18 +34,27 @@ class SettingsController extends Controller {
     if (!force && features.isNotEmpty) return null;
 
     isLoading.value = true;
-    if (force) features.clear();
+    try {
+      // Never clear [features] up front: pull-to-refresh used to empty
+      // the list for the whole request, so every flag-gated button and
+      // the Latest events widget flickered or vanished until the
+      // response landed (and stayed gone when it failed). Build the
+      // replacement locally and swap it in atomically on success;
+      // on failure the previous flags stay in effect.
+      final MyHttpResponse response = await httpClient
+          .get('${env[EnvVar.pathForgottenLandApi]}/settings/features');
 
-    final MyHttpResponse response = await httpClient
-        .get('${env[EnvVar.pathForgottenLandApi]}/settings/features');
-
-    if (response.success && response.dataAsMap['data'] is List) {
-      for (final dynamic e in response.dataAsMap['data'] as List<dynamic>) {
-        if (e is Map<String, dynamic>) features.add(Feature.fromJson(e));
+      if (response.success && response.dataAsMap['data'] is List) {
+        final List<Feature> loaded = <Feature>[
+          for (final dynamic e in response.dataAsMap['data'] as List<dynamic>)
+            if (e is Map<String, dynamic>) Feature.fromJson(e),
+        ];
+        features.assignAll(loaded);
       }
-    }
 
-    isLoading.value = false;
-    return response;
+      return response;
+    } finally {
+      isLoading.value = false;
+    }
   }
 }
