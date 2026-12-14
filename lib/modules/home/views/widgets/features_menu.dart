@@ -64,12 +64,11 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           padding: EdgeInsets.symmetric(horizontal: 12),
           child: Row(
             children: <Widget>[
-              Icon(
-                item.icon,
-                size: 26 + item.resizeBy,
-                color: item.enabled
-                    ? context.colors.textPrimary
-                    : context.colors.textSecondary,
+              FeatureIconTile(
+                icon: item.icon,
+                color: item.iconColor,
+                size: 30,
+                enabled: item.enabled,
               ),
               SizedBox(width: 12),
               Expanded(

@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
@@ -27,7 +26,8 @@ class FeatureButtons {
   GridButtonModel get home => GridButtonModel(
         enabled: true,
         name: 'Home',
-        icon: CupertinoIcons.home,
+        icon: CupertinoIcons.house_fill,
+        iconColor: FeatureIconColors.home,
         onTap: () => Get.toNamed<dynamic>(Routes.home.name),
       );
 
@@ -36,14 +36,15 @@ class FeatureButtons {
         _rookmaster(),
         _expgained(),
         _onlineTime(),
-        _events(),
       ];
 
+  // Events leads Other (2026-12-14); Live streams hidden for now —
+  // route kept for direct links, just no menu/grid entry.
   List<GridButtonModel> get other => <GridButtonModel>[
+        _events(),
         _onlineCharacters(),
         _characters(),
         _bazaar(),
-        _liveStreams(),
       ];
 
   List<GridButtonModel> get library => <GridButtonModel>[
@@ -57,7 +58,7 @@ class FeatureButtons {
         enabled: _isEnabled('Highscores'),
         name: 'Highscores',
         icon: CupertinoIcons.chart_bar_alt_fill,
-        resizeBy: 2,
+        iconColor: FeatureIconColors.highscores,
         onTap: _goToHighscoresPage,
       );
 
@@ -74,8 +75,8 @@ class FeatureButtons {
         enabled: _isEnabled('Highscores'),
         name: 'Exp\ngained',
         shortName: 'Exp gained',
-        icon: FontAwesomeIcons.chartLine,
-        resizeBy: -4,
+        icon: CupertinoIcons.graph_square_fill,
+        iconColor: FeatureIconColors.expGained,
         onTap: () {
           final String timeframe =
               highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
@@ -88,8 +89,8 @@ class FeatureButtons {
         enabled: _isEnabled('Highscores'),
         name: 'Rook\nMaster',
         shortName: 'Rook Master',
-        icon: FontAwesomeIcons.trophy,
-        resizeBy: -4,
+        icon: CupertinoIcons.star_fill,
+        iconColor: FeatureIconColors.rookMaster,
         onTap: () =>
             Get.toNamed<dynamic>('${Routes.highscores.name}/rookmaster'),
       );
@@ -98,8 +99,8 @@ class FeatureButtons {
         enabled: _isEnabled('Highscores'),
         name: 'Online\ntime',
         shortName: 'Online time',
-        icon: FontAwesomeIcons.solidClock,
-        resizeBy: -4,
+        icon: CupertinoIcons.clock_fill,
+        iconColor: FeatureIconColors.onlineTime,
         onTap: () {
           final String timeframe =
               highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
@@ -113,8 +114,8 @@ class FeatureButtons {
         enabled:
             settingsCtrl.isFeatureEnabled('Events', enabledWhenMissing: true),
         name: 'Events',
-        icon: MdiIcons.bell,
-        resizeBy: -2,
+        icon: CupertinoIcons.bell_fill,
+        iconColor: FeatureIconColors.events,
         onTap: () => Get.toNamed<dynamic>(Routes.events.name),
       );
 
@@ -122,7 +123,8 @@ class FeatureButtons {
         enabled: _isEnabled('Online'),
         name: 'Who is\nonline',
         shortName: 'Online',
-        icon: CupertinoIcons.check_mark_circled_solid,
+        icon: CupertinoIcons.person_2_fill,
+        iconColor: FeatureIconColors.online,
         onTap: () => Get.toNamed<dynamic>(Routes.online.name),
       );
 
@@ -130,6 +132,7 @@ class FeatureButtons {
         enabled: _isEnabled('Characters'),
         name: 'Characters',
         icon: CupertinoIcons.person_fill,
+        iconColor: FeatureIconColors.characters,
         onTap: () => Get.toNamed<dynamic>(Routes.character.name),
       );
 
@@ -137,23 +140,16 @@ class FeatureButtons {
         enabled: _isEnabled('Bazaar'),
         name: 'Char\nBazaar',
         shortName: 'Bazaar',
-        icon: CupertinoIcons.money_dollar_circle_fill,
+        icon: CupertinoIcons.cart_fill,
+        iconColor: FeatureIconColors.bazaar,
         onTap: () => Get.toNamed<dynamic>(Routes.bazaar.name),
-      );
-
-  GridButtonModel _liveStreams() => GridButtonModel(
-        enabled: _isEnabled('Streams'),
-        name: 'Live\nstreams',
-        shortName: 'Streaming',
-        icon: CupertinoIcons.dot_radiowaves_left_right,
-        onTap: () => Get.toNamed<dynamic>(Routes.livestreams.name),
       );
 
   GridButtonModel _books() => GridButtonModel(
         enabled: _isEnabled('Books'),
         name: 'Books',
-        icon: FontAwesomeIcons.book,
-        resizeBy: -2,
+        icon: CupertinoIcons.book_fill,
+        iconColor: FeatureIconColors.books,
         onTap: () => Get.toNamed<dynamic>(Routes.books.name),
       );
 
@@ -162,14 +158,15 @@ class FeatureButtons {
         name: 'NPCs\ntranscripts',
         shortName: 'Transcripts',
         icon: CupertinoIcons.doc_text_fill,
+        iconColor: FeatureIconColors.npcs,
         onTap: () => Get.toNamed<dynamic>(Routes.npcs.name),
       );
 
   GridButtonModel _creatures() => GridButtonModel(
         enabled: _isEnabled('Creatures'),
         name: 'Creatures',
-        icon: FontAwesomeIcons.paw,
-        resizeBy: -2,
+        icon: CupertinoIcons.paw_solid,
+        iconColor: FeatureIconColors.creatures,
         onTap: () => Get.toNamed<dynamic>(Routes.creatures.name),
       );
 
@@ -177,7 +174,8 @@ class FeatureButtons {
         enabled: _isEnabled('About'),
         name: 'About\nFL',
         shortName: 'About FL',
-        icon: CupertinoIcons.shield_lefthalf_fill,
+        icon: CupertinoIcons.shield_fill,
+        iconColor: FeatureIconColors.about,
         onTap: () => Get.toNamed<dynamic>(Routes.guild.name),
       );
 }
