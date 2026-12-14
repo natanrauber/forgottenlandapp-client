@@ -11,9 +11,13 @@ import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import '../../controllers/npcs_controller.dart';
 
 class NpcWidget extends StatefulWidget {
-  const NpcWidget(this.npc);
+  const NpcWidget(this.npc, {this.index = 0, this.itemCount = 1});
 
   final NPC npc;
+
+  /// Position in the grouped list, for first/last corner radius.
+  final int index;
+  final int itemCount;
 
   @override
   State<NpcWidget> createState() => _NpcWidgetState();
@@ -26,25 +30,35 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   NpcsController npcsCtrl = Get.find<NpcsController>();
 
-  @override
-  Widget build(BuildContext context) => Container(
-        decoration: _decoration(context),
-        child: expandedView ? _expandedBody() : _header(),
-      );
+  bool get _isFirst => widget.index == 0;
+  bool get _isLast => widget.index == widget.itemCount - 1;
 
-  BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.bgPaper),
+  // Grouped inset row (radius 12 + hairline), like books/creatures.
+  @override
+  Widget build(BuildContext context) => GroupedListRow(
+        isFirst: _isFirst,
+        isLast: _isLast,
+        padding: EdgeInsets.zero,
+        child: expandedView ? _expandedBody() : _header(),
       );
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
+        analyticsLabel: 'npc_card_toggle',
+        semanticLabel:
+            '${expandedView ? 'Collapse' : 'Expand'} ${widget.npc.name ?? 'NPC'}',
+        semanticExpanded: expandedView,
         padding: const EdgeInsets.all(12),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.vertical(
+            top: _isFirst
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+            bottom: !expandedView && _isLast
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+          ),
         ),
         child: Row(
           children: <Widget>[
@@ -66,20 +80,29 @@ class _NpcWidgetState extends State<NpcWidget> {
         ],
       );
 
-  Widget _sprite() => WebImage(
-        '${env[EnvVar.pathTibiaArchive]}/images/npcs/${widget.npc.name?.replaceAll(' ', '_')}.png',
-        backgroundColor: Colors.transparent,
-        borderColor: Colors.transparent,
+  // Same SQM anchoring as creatures: at least 32x32, sprite
+  // bottom-right, larger sprites expand the box.
+  Widget _sprite() => Container(
+        constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+        alignment: Alignment.bottomRight,
+        child: WebImage(
+          '${env[EnvVar.pathTibiaArchive]}/images/npcs/${widget.npc.name?.replaceAll(' ', '_')}.png',
+          fit: BoxFit.none,
+          backgroundColor: Colors.transparent,
+          borderColor: Colors.transparent,
+          semanticLabel: widget.npc.name,
+        ),
       );
 
   Widget _name() {
     if (expandedView) {
       return Text(
         widget.npc.name ?? '',
-        style: const TextStyle(
-          fontSize: AppTypography.body,
-          height: 16 / 13,
-          color: AppColors.primary,
+        style: TextStyle(
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
+          color: context.colors.textPrimary,
         ),
         textAlign: TextAlign.left,
       );
@@ -87,10 +110,11 @@ class _NpcWidgetState extends State<NpcWidget> {
 
     return Text(
       widget.npc.name ?? '',
-      style: const TextStyle(
-        fontSize: AppTypography.body,
-        height: 32 / 13,
-        color: AppColors.primary,
+      style: TextStyle(
+        fontSize: 15,
+        height: 20 / 15,
+        fontWeight: FontWeight.w600,
+        color: context.colors.textPrimary,
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -99,17 +123,17 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.bgDefault),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _text() => Padding(
         padding: const EdgeInsets.all(12),
         child: BetterText(
           _resultText,
-          style: const TextStyle(
-            fontSize: AppTypography.bodySmall,
-            height: 18 / 12,
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.left,
         ),
@@ -126,33 +150,37 @@ class _NpcWidgetState extends State<NpcWidget> {
     final StringBuffer buffer = StringBuffer();
     final List<String> aux = (widget.npc.transcripts ?? '').split('\n');
     for (String e in aux) {
-      e = e.contains('Player:') ? '<blue>${e.trim()}<blue>' : '<lBlue>${e.trim()}<lBlue>';
+      e = e.contains('Player:')
+          ? '<blue>${e.trim()}<blue>'
+          : '<lBlue>${e.trim()}<lBlue>';
       buffer.write(buffer.isEmpty ? e : '\n$e');
     }
     return buffer.toString();
   }
 
-  Widget _toggleViewButton() => ClickableContainer(
-        onTap: _toggleView,
-        height: 32,
-        width: 32,
-        alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+  // Chevron only: header is the single toggle action (audit).
+  Widget _toggleViewButton() => ExcludeSemantics(
+        child: SizedBox(
+          height: 44,
+          width: 44,
+          child: Center(
+            child: isLoading
+                ? _loading()
+                : Icon(
+                    expandedView
+                        ? CupertinoIcons.chevron_up
+                        : CupertinoIcons.chevron_down,
+                    size: 17,
+                    color: context.colors.textSecondary,
+                  ),
+          ),
         ),
-        child: isLoading
-            ? _loading()
-            : Icon(
-                expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-                size: 17,
-              ),
       );
 
   Future<void> _toggleView() async {
     if (expandedView) return setState(() => expandedView = false);
-    if (!expandedView && widget.npc.transcripts != null) return setState(() => expandedView = true);
+    if (!expandedView && widget.npc.transcripts != null)
+      return setState(() => expandedView = true);
 
     setState(() => isLoading = true);
     final MyHttpResponse? result = await npcsCtrl.getTranscripts(widget.npc);
@@ -164,11 +192,11 @@ class _NpcWidgetState extends State<NpcWidget> {
     });
   }
 
-  Widget _loading() => const SizedBox(
+  Widget _loading() => SizedBox(
         height: 17,
         width: 17,
         child: Center(
-          child: LoadingIndicator(color: AppColors.primary),
+          child: LoadingIndicator(color: context.colors.primary),
         ),
       );
 }

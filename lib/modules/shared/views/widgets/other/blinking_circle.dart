@@ -11,11 +11,12 @@ class BlinkingCircle extends StatelessWidget {
   const BlinkingCircle({
     super.key,
     this.size = 10,
-    this.color = AppColors.green,
+    this.color,
   });
 
   final double size;
-  final Color color;
+  /// Null = DS LiveDot themed success token.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {

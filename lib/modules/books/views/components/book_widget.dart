@@ -13,9 +13,13 @@ import '../../../../utils/utils.dart';
 import '../../controllers/books_controller.dart';
 
 class BookWidget extends StatefulWidget {
-  const BookWidget(this.book);
+  const BookWidget(this.book, {this.index = 0, this.itemCount = 1});
 
   final Book book;
+
+  /// Position in the grouped list, for first/last corner radius.
+  final int index;
+  final int itemCount;
 
   @override
   State<BookWidget> createState() => _BookWidgetState();
@@ -27,8 +31,15 @@ class _BookWidgetState extends State<BookWidget> {
   BooksController booksCtrl = Get.find<BooksController>();
 
   @override
-  Widget build(BuildContext context) => Container(
-        decoration: _decoration(context),
+  bool get _isFirst => widget.index == 0;
+  bool get _isLast => widget.index == widget.itemCount - 1;
+
+  // Grouped row shell owns bgPaper/radius/separator; the header keeps
+  // its own tap target so expanded text stays selectable.
+  Widget build(BuildContext context) => GroupedListRow(
+        isFirst: _isFirst,
+        isLast: _isLast,
+        padding: EdgeInsets.zero,
         child: expandedView ? _expandedBody() : _collapsedBody(),
       );
 
@@ -57,7 +68,8 @@ class _BookWidgetState extends State<BookWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 if (_authorText != null) _author(),
-                if (_authorText != null) _divider(margin: const EdgeInsets.symmetric(vertical: 12)),
+                if (_authorText != null)
+                  _divider(margin: const EdgeInsets.symmetric(vertical: 12)),
                 _text(),
                 _divider(margin: const EdgeInsets.symmetric(vertical: 12)),
                 _locations(),
@@ -67,19 +79,23 @@ class _BookWidgetState extends State<BookWidget> {
         ],
       );
 
-  BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.bgPaper),
-      );
-
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
+        analyticsLabel: 'book_card_toggle',
+        semanticLabel:
+            '${expandedView ? 'Collapse' : 'Expand'} ${widget.book.name ?? 'book'}',
+        semanticExpanded: expandedView,
         padding: const EdgeInsets.all(12),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.vertical(
+            top: _isFirst
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+            bottom: !expandedView && _descriptionText == null && _isLast
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+          ),
         ),
         child: Row(
           children: <Widget>[
@@ -112,10 +128,11 @@ class _BookWidgetState extends State<BookWidget> {
     if (expandedView) {
       return Text(
         widget.book.name ?? '',
-        style: const TextStyle(
-          fontSize: AppTypography.body,
-          height: 16 / 13,
-          color: AppColors.primary,
+        style: TextStyle(
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
+          color: context.colors.textPrimary,
         ),
         textAlign: TextAlign.left,
       );
@@ -123,10 +140,11 @@ class _BookWidgetState extends State<BookWidget> {
 
     return Text(
       widget.book.name ?? '',
-      style: const TextStyle(
-        fontSize: AppTypography.body,
-        height: 32 / 13,
-        color: AppColors.primary,
+      style: TextStyle(
+        fontSize: 15,
+        height: 20 / 15,
+        fontWeight: FontWeight.w600,
+        color: context.colors.textPrimary,
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -135,10 +153,10 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _author() => BetterText(
         _authorText ?? '',
-        style: const TextStyle(
-          fontSize: AppTypography.bodySmall,
-          height: 18 / 12,
-          color: AppColors.textSecondary,
+        style: TextStyle(
+          fontSize: AppTypography.body,
+          height: 18 / 13,
+          color: context.colors.textSecondary,
         ),
         textAlign: TextAlign.left,
       );
@@ -152,10 +170,10 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _description() => BetterText(
         _descriptionText ?? '',
         selectable: false,
-        style: const TextStyle(
-          fontSize: AppTypography.bodySmall,
-          height: 18 / 12,
-          color: AppColors.textSecondary,
+        style: TextStyle(
+          fontSize: AppTypography.body,
+          height: 18 / 13,
+          color: context.colors.textSecondary,
           overflow: TextOverflow.ellipsis,
         ),
         textAlign: TextAlign.left,
@@ -177,15 +195,15 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.bgDefault),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _text() => BetterText(
         _resultText,
-        style: const TextStyle(
-          fontSize: AppTypography.bodySmall,
-          height: 18 / 12,
-          color: AppColors.textSecondary,
+        style: TextStyle(
+          fontSize: AppTypography.body,
+          height: 18 / 13,
+          color: context.colors.textSecondary,
         ),
         textAlign: TextAlign.left,
       );
@@ -201,12 +219,12 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _locations() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SelectableText(
+          SelectableText(
             'Locations:',
             style: TextStyle(
-              fontSize: AppTypography.bodySmall,
-              height: 18 / 12,
-              color: AppColors.textSecondary,
+              fontSize: AppTypography.body,
+              height: 18 / 13,
+              color: context.colors.textSecondary,
             ),
           ),
           const SizedBox(height: 5),
@@ -217,21 +235,21 @@ class _BookWidgetState extends State<BookWidget> {
             itemBuilder: (_, int i) => Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text(
+                Text(
                   ' - ',
                   style: TextStyle(
-                    fontSize: AppTypography.bodySmall,
-                    height: 18 / 12,
-                    color: AppColors.textSecondary,
+                    fontSize: AppTypography.body,
+                    height: 18 / 13,
+                    color: context.colors.textSecondary,
                   ),
                 ),
                 Expanded(
                   child: SelectableText(
                     '${widget.book.locations[i].area ?? ''}: ${widget.book.locations[i].subArea ?? ''}',
-                    style: const TextStyle(
-                      fontSize: AppTypography.bodySmall,
-                      height: 18 / 12,
-                      color: AppColors.textSecondary,
+                    style: TextStyle(
+                      fontSize: AppTypography.body,
+                      height: 18 / 13,
+                      color: context.colors.textSecondary,
                     ),
                     textAlign: TextAlign.left,
                     scrollPhysics: const NeverScrollableScrollPhysics(),
@@ -243,19 +261,19 @@ class _BookWidgetState extends State<BookWidget> {
         ],
       );
 
-  Widget _toggleViewButton() => ClickableContainer(
-        onTap: _toggleView,
-        height: 32,
-        width: 32,
-        alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Icon(
-          expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-          size: 17,
+  // Chevron only: the header is the single toggle action, so this
+  // must not be a second nested button for screen readers (audit).
+  Widget _toggleViewButton() => ExcludeSemantics(
+        child: SizedBox(
+          height: 44,
+          width: 44,
+          child: Icon(
+            expandedView
+                ? CupertinoIcons.chevron_up
+                : CupertinoIcons.chevron_down,
+            size: 17,
+            color: context.colors.textSecondary,
+          ),
         ),
       );
 

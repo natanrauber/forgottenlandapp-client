@@ -27,34 +27,41 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         ),
       );
 
-  Widget _title() => Container(
-        height: 22,
-        padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(
-          'Online now',
-          style: TextStyle(
-            fontSize: AppTypography.body,
-            height: 22 / 13,
-          ),
-        ),
+  Widget _title() => const SectionHeader(
+        title: 'Online now',
+        selectable: true,
       );
 
   Widget _body() => ShimmerLoading(
-        isLoading: homeCtrl.overviewOnline.isEmpty && homeCtrl.isLoadingOverview.value,
+        isLoading:
+            homeCtrl.overviewOnline.isEmpty && homeCtrl.isLoadingOverview.value,
         child: ClickableContainer(
-          height: 695,
-          enabled: !homeCtrl.isLoadingOverview.value && homeCtrl.overviewOnline.isEmpty,
+          // Only the empty/reload state is one button node. With data,
+          // no container label: rows and the See all button stay
+          // individually reachable instead of being excluded behind a
+          // disabled 'Online now' container (audit 2026-12-13).
+          semanticLabel: homeCtrl.overviewOnline.isEmpty &&
+                  !homeCtrl.isLoadingOverview.value
+              ? 'Reload online now'
+              : null,
+          analyticsLabel:
+              homeCtrl.overviewOnline.isEmpty ? 'sidebar_online_reload' : null,
+          height: _bodyHeight,
+          enabled: !homeCtrl.isLoadingOverview.value &&
+              homeCtrl.overviewOnline.isEmpty,
           onTap: homeCtrl.getOverview,
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.all(12),
-          color: AppColors.bgPaper,
-          hoverColor: AppColors.bgHover,
+          color: context.colors.bgPaper,
+          hoverColor: context.colors.bgHover,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(AppRadius.iosCard),
+            border: Border.all(color: context.colors.separator),
           ),
           child: Builder(
             builder: (_) {
-              if (homeCtrl.overviewOnline.isEmpty && homeCtrl.isLoadingOverview.value) return _loading();
+              if (homeCtrl.overviewOnline.isEmpty &&
+                  homeCtrl.isLoadingOverview.value) return _loading();
               if (homeCtrl.overviewOnline.isEmpty) return _reloadButton();
               if (homeCtrl.overviewOnline.isNotEmpty) return _listBuilder();
               return Container();
@@ -71,7 +78,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           child: Icon(
             Icons.refresh,
             size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -92,20 +99,36 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: homeCtrl.overviewOnline.length > 25 ? 25 : homeCtrl.overviewOnline.length,
-            itemBuilder: (_, int index) => _item(homeCtrl.overviewOnline[index]),
+            itemCount: homeCtrl.overviewOnline.length > 25
+                ? 25
+                : homeCtrl.overviewOnline.length,
+            itemBuilder: (_, int index) =>
+                _item(homeCtrl.overviewOnline[index]),
           ),
           Expanded(child: Container()),
           _buttonSeeAll(),
         ],
       );
 
+  double get _scale =>
+      MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+  double get _itemHeight => 18 * _scale;
+  double get _bodyHeight => 24 + 25 * (_itemHeight + 6) + 44;
+
   Widget _item(HighscoresEntry item) => Container(
-        height: 19,
+        height: _itemHeight,
         margin: const EdgeInsets.only(bottom: 6),
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: context.colors.separator),
+          ),
+        ),
         child: Row(
           children: <Widget>[
-            if (homeCtrl.isLoadingOverview.value) const SizedBox(width: 10) else _onlineIndicator(),
+            if (homeCtrl.isLoadingOverview.value)
+              const SizedBox(width: 10)
+            else
+              _onlineIndicator(),
             const SizedBox(width: 9),
             _itemName(item),
             const SizedBox(width: 10),
@@ -123,9 +146,11 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         child: Text(
           item.name ?? '',
           maxLines: 1,
-          style: const TextStyle(
-            fontSize: AppTypography.captionSmall,
-            height: 19 / 11,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            color: context.colors.textPrimary,
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -135,28 +160,34 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         '${item.world?.name ?? ''} <blue>${item.level?.toString() ?? ''}<blue>',
         selectable: false,
         style: TextStyle(
-          fontSize: AppTypography.captionSmall,
-          height: 19 / 11,
-          color: AppColors.textSecondary.withValues(alpha: 0.5),
+          fontSize: AppTypography.body,
+          height: 18 / 13,
+          fontWeight: FontWeight.w600,
+          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+          color: context.colors.textSecondary,
           overflow: TextOverflow.ellipsis,
         ),
       );
 
   Widget _buttonSeeAll() => ClickableContainer(
         onTap: () => Get.toNamed<dynamic>(Routes.online.name),
-        height: 38,
+        semanticLabel: 'See all online characters',
+        analyticsLabel: 'sidebar_online_see_all',
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        color: AppColors.bgDefault,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgDefault,
+        hoverColor: context.colors.bgHover,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(4),
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
         ),
-        child: const Text(
+        child: Text(
           'See all',
           style: TextStyle(
-            fontSize: AppTypography.bodySmall,
-            color: AppColors.primary,
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            color: context.colors.primary,
           ),
         ),
       );

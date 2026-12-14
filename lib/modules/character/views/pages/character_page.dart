@@ -57,18 +57,25 @@ class _CharacterPageState extends State<CharacterPage> {
 
   Widget _searchButton() => ClickableContainer(
         onTap: _search,
+        semanticLabel: 'Search character',
+        analyticsLabel: 'character_search',
         height: 48,
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
         ),
         child: Text(
           'Search',
           style: TextStyle(
-            color: characterCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            color: characterCtrl.isLoading.value
+                ? context.colors.textSecondary
+                : context.colors.primary,
           ),
         ),
       );
@@ -91,8 +98,10 @@ class _CharacterPageState extends State<CharacterPage> {
       );
 
   Widget _errorBuilder() {
-    if (characterCtrl.response.statusCode == 404) return ErrorBuilder('Character not found');
-    if (characterCtrl.response.statusCode == 406) return ErrorBuilder('Character is not in Rookgaard');
+    if (characterCtrl.response.statusCode == 404)
+      return ErrorBuilder('Character not found');
+    if (characterCtrl.response.statusCode == 406)
+      return ErrorBuilder('Character is not in Rookgaard');
     return ErrorBuilder(
       'Internal server error',
       reloadButtonText: 'Try again',
@@ -103,11 +112,14 @@ class _CharacterPageState extends State<CharacterPage> {
   Widget _characterData() => Column(
         children: <Widget>[
           if (characterCtrl.character.value.data?.name != null) _about(),
-          if (characterCtrl.character.value.achievements?.isNotEmpty ?? false) _achievements(),
+          if (characterCtrl.character.value.achievements?.isNotEmpty ?? false)
+            _achievements(),
           if (characterCtrl.character.value.rookmaster != null) _rookMaster(),
-          if (characterCtrl.character.value.experienceGained != null) _experienceGained(),
+          if (characterCtrl.character.value.experienceGained != null)
+            _experienceGained(),
           if (characterCtrl.character.value.onlinetime != null) _onlineTime(),
-          if (characterCtrl.character.value.data?.name != null) _buttonViewOfficialWebsite(),
+          if (characterCtrl.character.value.data?.name != null)
+            _buttonViewOfficialWebsite(),
         ],
       );
 
@@ -121,44 +133,43 @@ class _CharacterPageState extends State<CharacterPage> {
           const SizedBox(height: 16),
           _title(title),
           const SizedBox(height: 3),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: list.length,
-              itemBuilder: (_, int index) => ColoredBox(
-                color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Flexible(
-                      flex: 2,
-                      child: _info(list[index]['name'] ?? ''),
-                    ),
-                    if (list[index]['value'] != null) ...<Widget>[
-                      const SizedBox(width: 1),
+          GroupedList(
+            rows: <GroupedListRow>[
+              for (int index = 0; index < list.length; index++)
+                GroupedListRow(
+                  separatorIndent: 12,
+                  padding: EdgeInsets.zero,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
                       Flexible(
-                        flex: _flex,
-                        child: Container(
-                          decoration: const BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                color: AppColors.bgDefault,
+                        flex: 2,
+                        child: _info(list[index]['name'] ?? ''),
+                      ),
+                      if (list[index]['value'] != null) ...<Widget>[
+                        const SizedBox(width: 1),
+                        Flexible(
+                          flex: _flex,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border(
+                                left: BorderSide(
+                                  color: context.colors.separator,
+                                ),
                               ),
                             ),
-                          ),
-                          child: _info(
-                            list[index]['value'] ?? '',
-                            hyperlink: list[index]['hyperlink'] ?? '',
+                            child: _info(
+                              list[index]['value'] ?? '',
+                              hyperlink: list[index]['hyperlink'] ?? '',
+                              isValue: true,
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-            ),
+            ],
           ),
         ],
       );
@@ -170,27 +181,26 @@ class _CharacterPageState extends State<CharacterPage> {
     return flex;
   }
 
-  Widget _title(String title) => Container(
-        height: 22,
-        padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(
-          title,
-          style: const TextStyle(
-            fontSize: AppTypography.bodyLarge,
-            height: 22 / 14,
-          ),
-        ),
+  Widget _title(String title) => SectionHeader(
+        title: title,
+        selectable: true,
       );
 
-  Widget _info(String text, {String? hyperlink}) => Container(
+  Widget _info(String text, {String? hyperlink, bool isValue = false}) =>
+      Container(
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
         alignment: Alignment.centerLeft,
         child: BetterText(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.body,
-            height: 16 / 13,
-            color: AppColors.textSecondary,
+            height: 18 / 13,
+            fontWeight: isValue ? FontWeight.w600 : FontWeight.w400,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+            color: isValue
+                ? context.colors.textPrimary
+                : context.colors.textSecondary,
           ),
           hyperlink: hyperlink,
         ),
@@ -205,7 +215,10 @@ class _CharacterPageState extends State<CharacterPage> {
         <String, String>{'name': 'Name:', 'value': data?.name ?? ''},
         <String, String>{'name': 'Title:', 'value': data?.title ?? ''},
         <String, String>{'name': 'Sex:', 'value': data?.sex ?? ''},
-        <String, String>{'name': 'Level:', 'value': data?.level?.toString() ?? ''},
+        <String, String>{
+          'name': 'Level:',
+          'value': data?.level?.toString() ?? ''
+        },
         // <String, String>{
         //   'name': 'Achievement Points:',
         //   'value': data?.achievementPoints?.toString() ?? '',
@@ -213,12 +226,16 @@ class _CharacterPageState extends State<CharacterPage> {
         <String, String>{'name': 'World:', 'value': data?.world ?? ''},
         if (data?.guild != null)
           <String, String>{
-            'name': MediaQuery.of(context).size.width >= 380 ? 'Guild Membership:' : 'Guild:',
-            'value': '${data?.guild?.rank ?? ''} of the <a>${data?.guild?.name ?? ''}<a>',
+            'name': MediaQuery.of(context).size.width >= 380
+                ? 'Guild Membership:'
+                : 'Guild:',
+            'value':
+                '${data?.guild?.rank ?? ''} of the <a>${data?.guild?.name ?? ''}<a>',
             'hyperlink':
                 'https://www.tibia.com/community/?subtopic=guilds&page=view&GuildName=${data?.guild?.name?.replaceAll(' ', '+') ?? ''}',
           },
-        if (data?.comment != null) <String, String>{'name': 'Comment:', 'value': data?.comment ?? ''},
+        if (data?.comment != null)
+          <String, String>{'name': 'Comment:', 'value': data?.comment ?? ''},
       ],
     );
   }
@@ -226,7 +243,8 @@ class _CharacterPageState extends State<CharacterPage> {
   Widget _achievements() => _section(
         title: 'Account achievements',
         list: characterCtrl.character.value.achievements
-                ?.map((Achievements e) => <String, String>{'name': e.name ?? ''})
+                ?.map(
+                    (Achievements e) => <String, String>{'name': e.name ?? ''})
                 .toList() ??
             <Map<String, String>>[],
       );
@@ -236,51 +254,60 @@ class _CharacterPageState extends State<CharacterPage> {
         list: <Map<String, String>>[
           <String, String>{
             'name': 'Rank:',
-            'value': '<blue>${characterCtrl.character.value.rookmaster?.rank ?? ''}<blue>',
+            'value':
+                '<blue>${characterCtrl.character.value.rookmaster?.rank ?? ''}<blue>',
           },
           <String, String>{
             'name': 'Points:',
-            'value': '<blue>${characterCtrl.character.value.rookmaster?.stringValue ?? ''}<blue>',
+            'value':
+                '<blue>${characterCtrl.character.value.rookmaster?.stringValue ?? ''}<blue>',
           },
         ],
       );
 
   Widget _experienceGained() {
-    final HighscoresEntryTimeframes? experienceGained = characterCtrl.character.value.experienceGained;
+    final HighscoresEntryTimeframes? experienceGained =
+        characterCtrl.character.value.experienceGained;
     return _section(
       title: 'Experience gained',
       list: <Map<String, String>>[
         if (experienceGained?.today?.stringValue != null)
           <String, String>{
             'name': 'Today:',
-            'value': '<green>+${experienceGained?.today?.stringValue ?? ''}<green>',
+            'value':
+                '<green>+${experienceGained?.today?.stringValue ?? ''}<green>',
           },
         if (experienceGained?.yesterday?.stringValue != null)
           <String, String>{
             'name': 'Yesterday:',
-            'value': '<green>+${experienceGained?.yesterday?.stringValue ?? ''}<green>',
+            'value':
+                '<green>+${experienceGained?.yesterday?.stringValue ?? ''}<green>',
           },
         if (experienceGained?.last7days?.stringValue != null)
           <String, String>{
             'name': '7 days:',
-            'value': '<green>+${experienceGained?.last7days?.stringValue ?? ''}<green>',
+            'value':
+                '<green>+${experienceGained?.last7days?.stringValue ?? ''}<green>',
           },
         if (experienceGained?.last30days?.stringValue != null)
           <String, String>{
             'name': '30 days:',
-            'value': '<green>+${experienceGained?.last30days?.stringValue ?? ''}<green>',
+            'value':
+                '<green>+${experienceGained?.last30days?.stringValue ?? ''}<green>',
           },
         if (experienceGained?.last365days?.stringValue != null)
           <String, String>{
             'name': '365 days:',
-            'value': '<green>+${experienceGained?.last365days?.stringValue ?? ''}<green>',
+            'value':
+                '<green>+${experienceGained?.last365days?.stringValue ?? ''}<green>',
           },
       ],
     );
   }
 
   Widget _onlineTime() {
-    final HighscoresEntryTimeframes? onlinetime = characterCtrl.character.value.onlinetime;
+    final HighscoresEntryTimeframes? onlinetime =
+        characterCtrl.character.value.onlinetime;
     return _section(
       title: 'Online Time',
       list: <Map<String, String>>[
@@ -292,7 +319,8 @@ class _CharacterPageState extends State<CharacterPage> {
         if (onlinetime?.yesterday?.onlineTime != null)
           <String, String>{
             'name': 'Yesterday:',
-            'value': _onlineTimeValue('yesterday', onlinetime?.yesterday?.onlineTime),
+            'value': _onlineTimeValue(
+                'yesterday', onlinetime?.yesterday?.onlineTime),
           },
         if (onlinetime?.last7days?.onlineTime != null)
           <String, String>{
@@ -307,7 +335,8 @@ class _CharacterPageState extends State<CharacterPage> {
         if (onlinetime?.last365days?.onlineTime != null)
           <String, String>{
             'name': '365 days:',
-            'value': _onlineTimeValue('365', onlinetime?.last365days?.onlineTime),
+            'value':
+                _onlineTimeValue('365', onlinetime?.last365days?.onlineTime),
           },
       ],
     );
@@ -323,52 +352,58 @@ class _CharacterPageState extends State<CharacterPage> {
     if (timeframe.contains('7')) {
       if (days >= 3) return '<red>${time ?? ''}<red>';
       if (days >= 2) return '<orange>${time ?? ''}<orange>';
-      if (days >= 1) return '<yellow>${time ?? ''}<yellow>';
+      if (days >= 1) return '<green>${time ?? ''}<green>';
       return time ?? '';
     }
     if (timeframe.contains('30')) {
       if (days >= 12) return '<red>${time ?? ''}<red>';
       if (days >= 8) return '<orange>${time ?? ''}<orange>';
-      if (days >= 4) return '<yellow>${time ?? ''}<yellow>';
+      if (days >= 4) return '<green>${time ?? ''}<green>';
       return time ?? '';
     }
     if (timeframe.contains('365')) {
       if (days >= 135) return '<red>${time ?? ''}<red>';
       if (days >= 90) return '<orange>${time ?? ''}<orange>';
-      if (days >= 45) return '<yellow>${time ?? ''}<yellow>';
+      if (days >= 45) return '<green>${time ?? ''}<green>';
       return time ?? '';
     }
     if (hours >= 9) return '<red>${time ?? ''}<red>';
     if (hours >= 6) return '<orange>${time ?? ''}<orange>';
-    if (hours >= 3) return '<yellow>${time ?? ''}<yellow>';
+    if (hours >= 3) return '<green>${time ?? ''}<green>';
     return time ?? '';
   }
 
   Widget _buttonViewOfficialWebsite() => ClickableContainer(
+        semanticLabel: 'View on Tibia.com',
+        analyticsLabel: 'character_view_tibia',
+        constraints: const BoxConstraints(minHeight: 44),
         onTap: () => launchUrlString(
           'https://www.tibia.com/community/?subtopic=characters&name=${characterCtrl.character.value.data?.name}',
         ),
         padding: const EdgeInsets.all(12),
         margin: const EdgeInsets.only(top: 25),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
+          border: Border.all(color: context.colors.separator),
         ),
-        child: const Row(
+        child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
             Text(
               'View on Tibia.com',
               style: TextStyle(
                 fontSize: AppTypography.body,
-                color: AppColors.primary,
+                height: 18 / 13,
+                fontWeight: FontWeight.w600,
+                color: context.colors.primary,
               ),
             ),
             Icon(
               CupertinoIcons.arrow_up_right_square,
               size: 18,
-              color: AppColors.primary,
+              color: context.colors.primary,
             ),
           ],
         ),

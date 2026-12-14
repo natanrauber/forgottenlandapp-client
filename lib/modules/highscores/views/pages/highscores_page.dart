@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
@@ -142,6 +141,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
     return HighscoresItemCard(
       item: item,
       index: index,
+      itemCount: itemCount,
       characterCtrl: characterCtrl,
       highscoresCtrl: highscoresCtrl,
       userCtrl: userCtrl,
@@ -167,17 +167,14 @@ class _HighscoresPageState extends State<HighscoresPage> {
     if (hideData && highscoresCtrl.filteredList.length > 3) return Container(height: 100);
     if (highscoresCtrl.loadedAll.value) return Container(height: 100);
 
-    return GestureDetector(
-      onTap: () => _loadHighscores(newPage: true),
-      child: Container(
-        height: 100,
-        width: 100,
-        padding: const EdgeInsets.all(30),
-        child: const Icon(
-          Icons.refresh,
-          size: 40,
-          color: AppColors.bgPaper,
-        ),
+    return IconButton(
+      tooltip: 'Reload',
+      constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
+      onPressed: () => _loadHighscores(newPage: true),
+      icon: Icon(
+        Icons.refresh,
+        size: 40,
+        color: context.colors.textSecondary,
       ),
     );
   }
@@ -185,29 +182,26 @@ class _HighscoresPageState extends State<HighscoresPage> {
   Widget _loginText() => Container(
         alignment: Alignment.center,
         margin: const EdgeInsets.only(top: 20, bottom: 30),
-        child: SelectableText.rich(
-          TextSpan(
-            style: const TextStyle(
-              color: AppColors.textPrimary,
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: <Widget>[
+            TextButton(
+              onPressed: () => Get.toNamed<dynamic>(Routes.login.name),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(44, 44),
+                foregroundColor: context.colors.link,
+              ),
+              child: const Text(
+                'Log in',
+                style: TextStyle(decoration: TextDecoration.underline),
+              ),
             ),
-            children: <InlineSpan>[
-              //
-              TextSpan(
-                text: 'Log in',
-                style: const TextStyle(
-                  color: AppColors.blue,
-                  decoration: TextDecoration.underline,
-                  decorationColor: AppColors.blue,
-                ),
-                recognizer: TapGestureRecognizer()..onTap = () => Get.toNamed<dynamic>(Routes.login.name),
-              ),
-
-              const TextSpan(
-                text: ' to view the full content.',
-              ),
-            ],
-          ),
-          textAlign: TextAlign.center,
+            Text(
+              'to view the full content.',
+              style: TextStyle(color: context.colors.textPrimary),
+            ),
+          ],
         ),
       );
 }

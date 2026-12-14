@@ -14,9 +14,14 @@ class OnlineEntryWidget extends StatefulWidget {
     required this.item,
     required this.characterCtrl,
     required this.onlineCtrl,
+    this.itemCount,
   });
 
   final int index;
+
+  /// Visible row count for grouped-list first/last radius; defaults to
+  /// the full filtered list.
+  final int? itemCount;
   final HighscoresEntry item;
   final CharacterController characterCtrl;
   final OnlineController onlineCtrl;
@@ -27,24 +32,29 @@ class OnlineEntryWidget extends StatefulWidget {
 
 class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
   @override
-  Widget build(BuildContext context) => ClickableContainer(
+  Widget build(BuildContext context) => GroupedListRow(
         onTap: _onTap,
-        padding: const EdgeInsets.all(12),
-        color: widget.index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-        hoverColor: AppColors.bgHover,
-        decoration: _decoration,
+        analyticsLabel: 'online_card',
+        semanticLabel: '${widget.item.name ?? ''}, online, '
+            'level ${widget.item.level ?? ''}, ${widget.item.world?.name ?? ''}',
+        isFirst: widget.index == 0,
+        isLast: widget.index ==
+            (widget.itemCount ?? widget.onlineCtrl.filteredList.length) - 1,
+        borderColor:
+            widget.item.supporterTitle == null ? null : context.colors.primary,
+        separatorIndent: 12,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            SizedBox(
-              height: 20,
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 20),
               child: Row(
                 children: <Widget>[
                   const BlinkingCircle(size: 12),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: 8),
                   Expanded(child: _name()),
                   const SizedBox(width: 10),
-                  _info('Level <blue>${widget.item.level ?? ''}<blue>'),
+                  _amount('Level <blue>${widget.item.level ?? ''}<blue>'),
                 ],
               ),
             ),
@@ -65,33 +75,48 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
     widget.characterCtrl.searchCharacter();
   }
 
-  BoxDecoration get _decoration => BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(widget.index == 0 ? 8 : 0),
-          topRight: Radius.circular(widget.index == 0 ? 8 : 0),
-          bottomLeft: Radius.circular(widget.index == widget.onlineCtrl.filteredList.length - 1 ? 8 : 0),
-          bottomRight: Radius.circular(widget.index == widget.onlineCtrl.filteredList.length - 1 ? 8 : 0),
-        ),
-        border: widget.item.supporterTitle == null ? null : Border.all(color: AppColors.primary),
-      );
-
+  // Events hierarchy: name 15/20 semibold, info/amount 13/18.
   Widget _name() => Text(
         widget.item.name ?? '',
-        style: const TextStyle(
-          height: 20 / 14,
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
+          color: context.colors.textPrimary,
           overflow: TextOverflow.ellipsis,
         ),
       );
 
-  Widget _info(String text) => Padding(
-        padding: const EdgeInsets.only(top: 2),
+  Widget _info(String text) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 18),
         child: BetterText(
           text,
           selectable: false,
           maxLines: 1,
           style: TextStyle(
-            fontSize: AppTypography.bodySmall,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            color: context.colors.textSecondary,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      );
+
+  Widget _amount(String text) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 18),
+        child: BetterText(
+          text,
+          selectable: false,
+          maxLines: 1,
+          textAlign: TextAlign.end,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+            color: context.colors.textSecondary,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       );

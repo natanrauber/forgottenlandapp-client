@@ -40,14 +40,17 @@ class _HomePageState extends State<HomePage> {
         postFrameCallback: _loadHomeData,
         onRefresh: _refreshHomeData,
         body: Shimmer(
-          child: Builder(
+          child: Obx(() {
+            settingsCtrl.features.length;
+            return Builder(
             builder: (_) {
               if (MediaQuery.of(context).size.width >= 1000) return _bodyWide();
               if (MediaQuery.of(context).size.width >= 600)
                 return _bodyMedium();
               return _bodyNarrow();
             },
-          ),
+            );
+          }),
         ),
       );
 

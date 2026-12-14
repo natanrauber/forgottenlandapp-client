@@ -26,16 +26,9 @@ class _NewsWidgetState extends State<NewsWidget> {
         ],
       );
 
-  Widget _title() => Container(
-        height: 22,
-        padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(
-          'Latest news',
-          style: TextStyle(
-            fontSize: AppTypography.body,
-            height: 22 / 13,
-          ),
-        ),
+  Widget _title() => const SectionHeader(
+        title: 'Latest news',
+        selectable: true,
       );
 
   Widget _body() => Obx(
@@ -43,15 +36,18 @@ class _NewsWidgetState extends State<NewsWidget> {
           isLoading: homeCtrl.news.isEmpty && homeCtrl.isLoading.value,
           child: ClickableContainer(
             enabled: homeCtrl.news.isEmpty,
+            semanticLabel: homeCtrl.news.isEmpty ? 'Reload news' : null,
+            analyticsLabel: homeCtrl.news.isEmpty ? 'home_news_reload' : null,
             onTap: homeCtrl.getNews,
-            color: AppColors.bgDefault,
-            hoverColor: AppColors.bgHover,
+            color: context.colors.bgDefault,
+            hoverColor: context.colors.bgHover,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5),
+              borderRadius: BorderRadius.circular(AppRadius.iosCard),
             ),
             child: Builder(
               builder: (_) {
-                if (homeCtrl.news.isEmpty && homeCtrl.isLoading.value) return _loading();
+                if (homeCtrl.news.isEmpty && homeCtrl.isLoading.value)
+                  return _loading();
                 if (homeCtrl.news.isEmpty) return _reloadButton();
                 if (homeCtrl.news.isNotEmpty) return _listBuilder();
                 return Container();
@@ -69,7 +65,7 @@ class _NewsWidgetState extends State<NewsWidget> {
           child: Icon(
             Icons.refresh,
             size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -87,7 +83,8 @@ class _NewsWidgetState extends State<NewsWidget> {
 
   Widget _listBuilder() {
     final bool wideBody = MediaQuery.of(context).size.width >= 600;
-    final List<News> items = wideBody ? homeCtrl.news.toList() : homeCtrl.news.take(2).toList();
+    final List<News> items =
+        wideBody ? homeCtrl.news.toList() : homeCtrl.news.take(2).toList();
 
     return Flex(
       direction: wideBody ? Axis.vertical : Axis.horizontal,
@@ -109,15 +106,19 @@ class _NewsWidgetState extends State<NewsWidget> {
 
   Widget _itemBody(News item) => ClickableContainer(
         onTap: () => _openSelectedNews(item),
+        semanticLabel:
+            '${item.news ?? ''}, ${item.date ?? ''}, ${item.category?.capitalizeString() ?? ''}',
+        analyticsLabel: 'home_news_card',
+        constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.all(12),
         alignment: Alignment.centerLeft,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5),
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
           border: item.date == DT.tibia.today()
               ? Border.all(
-                  color: AppColors.primary,
+                  color: context.colors.primary,
                   strokeAlign: BorderSide.strokeAlignOutside,
                 )
               : null,
@@ -129,7 +130,11 @@ class _NewsWidgetState extends State<NewsWidget> {
             Text(
               item.news ?? '',
               maxLines: 1,
-              style: const TextStyle(
+              style: TextStyle(
+                fontSize: 15,
+                height: 20 / 15,
+                fontWeight: FontWeight.w600,
+                color: context.colors.textPrimary,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -137,12 +142,12 @@ class _NewsWidgetState extends State<NewsWidget> {
             Text(
               '${item.date ?? ''} - ${item.category?.capitalizeString() ?? ''}',
               style: TextStyle(
-                fontSize: AppTypography.captionSmall,
-                color: AppColors.textSecondary,
+                fontSize: AppTypography.body,
+                height: 18 / 13,
+                color: context.colors.textSecondary,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-
           ],
         ),
       );

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
@@ -7,6 +5,7 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../shared/controllers/worlds_controller.dart';
+import '../../../shared/views/widgets/other/filter_sheet_button.dart';
 import '../../controllers/highscores_controller.dart';
 
 class HighscoresFilterBar extends StatefulWidget {
@@ -26,63 +25,96 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
 
   @override
   Widget build(BuildContext context) => Obx(
-        () => Container(
-          decoration: BoxDecoration(
-            color: AppColors.bgDefault,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              //
-              const SizedBox(height: 11),
-
-              SizedBox(
-                height: 53,
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
-                  scrollDirection: Axis.horizontal,
-                  shrinkWrap: true,
-                  physics: const BouncingScrollPhysics(),
-                  children: <Widget>[
-                    _category(),
-                    _timeframe(),
-                    _world(),
-                    _battleyeType(),
-                    _location(),
-                    _pvpType(),
-                    _worldType(),
-                  ],
-                ),
+        () => FilterBar(
+          useThemedBackground: true,
+          // Category is the primary switch: a scrollable segmented
+          // control (11 categories, intrinsic widths). Timeframe and
+          // the world filters stay dropdowns (long/many options, icons
+          // in the popup). Shell/widths: DS FilterBar/FilterBarMetrics.
+          header: _categorySegmented(),
+          fields: <Widget>[
+            _timeframe(),
+            _world(),
+            _battleyeType(),
+            _location(),
+            _pvpType(),
+            _worldType(),
+          ],
+          trailing: MediaQuery.of(context).size.width < AppBreakpoints.compact
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: FilterSheetButton(
+                    title: 'Highscores filters',
+                    analyticsLabel: 'highscores_filters',
+                    hasActiveFilters: _hasActiveSecondaryFilters,
+                    sheetBuilder: _filterSheet,
+                  ),
+                )
+              : null,
+          below: <Widget>[
+            const SizedBox(height: 5),
+            Container(
+              height: 53,
+              padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+              child: Row(
+                children: <Widget>[
+                  Expanded(child: _searchBar()),
+                  const SizedBox(width: 10),
+                  _searchButton(),
+                  if (anyFilterSelected) const SizedBox(width: 10),
+                  if (anyFilterSelected) _clearButton(),
+                ],
               ),
-
-              const SizedBox(height: 5),
-
-              Container(
-                height: 53,
-                padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
-                child: Row(
-                  children: <Widget>[
-                    Expanded(child: _searchBar()),
-                    const SizedBox(width: 10),
-                    _searchButton(),
-                    if (anyFilterSelected) const SizedBox(width: 10),
-                    if (anyFilterSelected) _clearButton(),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 10),
-              _selectedFilters(),
-
-              if (highscoresCtrl.rankLastUpdate != null) const SizedBox(height: 3),
-              if (highscoresCtrl.rankLastUpdate != null) _lastUpdated(),
-
-              const SizedBox(height: 12),
-            ],
-          ),
+            ),
+            const SizedBox(height: 10),
+            _selectedFilters(),
+            if (highscoresCtrl.rankLastUpdate != null)
+              const SizedBox(height: 3),
+            if (highscoresCtrl.rankLastUpdate != null) _lastUpdated(),
+          ],
         ),
       );
+
+  Widget _categorySegmented() => AppSegmentedControl<String>(
+        semanticLabel: 'Highscore category',
+        analyticsLabel: 'highscores_category',
+        isScrollable: true,
+        enabled: !highscoresCtrl.isLoading.value,
+        selected: highscoresCtrl.category.value,
+        onChanged: _selectCategory,
+        segments: LIST.category
+            .map(
+              (String category) => AppSegment<String>(
+                value: category,
+                label: category,
+              ),
+            )
+            .toList(),
+      );
+
+  bool get _hasActiveSecondaryFilters =>
+      highscoresCtrl.battleyeType.value != 'All' ||
+      highscoresCtrl.location.value != 'All' ||
+      highscoresCtrl.pvpType.value != 'All' ||
+      highscoresCtrl.worldType.value != 'All';
+
+  /// Narrow-screen sheet with the same secondary dropdowns, full
+  /// width; state and onChanged behavior are shared with the row.
+  Widget _filterSheet(BuildContext context) {
+    final double width = MediaQuery.of(context).size.width - 32;
+    const EdgeInsets margin = EdgeInsets.only(bottom: 12);
+    return Obx(
+      () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          _battleyeType(width: width, margin: margin),
+          _location(width: width, margin: margin),
+          _pvpType(width: width, margin: margin),
+          _worldType(width: width, margin: EdgeInsets.zero),
+        ],
+      ),
+    );
+  }
 
   Widget _dropdown<T>({
     bool enabled = true,
@@ -91,9 +123,10 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
     required List<T>? itemList,
     void Function(T?)? onChanged,
     EdgeInsets margin = const EdgeInsets.only(right: 10),
+    double? width,
   }) =>
       Container(
-        width: _dropdownWidth,
+        width: width ?? _dropdownWidth,
         margin: margin,
         child: CustomDropdown<T>(
           loading: highscoresCtrl.isLoading.value,
@@ -101,7 +134,8 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
           labelText: labelText,
           selectedItem: selectedItem,
           itemList: itemList,
-          popupItemBuilder: (_, T? value, __) => _popupItemBuilder(value, enabled, selectedItem, labelText),
+          popupItemBuilder: (_, T? value, __) =>
+              _popupItemBuilder(value, enabled, selectedItem, labelText),
           onChanged: (T? value) {
             if (value == selectedItem) return;
             onChanged?.call(value);
@@ -109,15 +143,12 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         ),
       );
 
-  double get _dropdownWidth {
-    final double width = MediaQuery.of(context).size.width;
-    if (width < 460) return (width - 42) / 2;
-    if (width < 630) return (width - 52) / 3;
-    if (width < 800) return (width - 62) / 4;
-    return (800 - 62) / 4;
-  }
+  double get _dropdownWidth =>
+      FilterBarMetrics.fieldWidth(MediaQuery.of(context).size.width);
 
-  Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem, String labelText) => Padding(
+  Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem,
+          String labelText) =>
+      Padding(
         padding: const EdgeInsets.symmetric(
           vertical: 8,
           horizontal: 25,
@@ -132,10 +163,13 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
             if (value is World && value.pvpType != null) _pvpTypeIcon(value),
             if (labelText.toLowerCase().contains('pvp')) _pvpTypeIcon(value),
 
-            if (value is World && value.battleyeType != null) _battleyeTypeIcon(value),
-            if (labelText.toLowerCase().contains('battleye')) _battleyeTypeIcon(value),
+            if (value is World && value.battleyeType != null)
+              _battleyeTypeIcon(value),
+            if (labelText.toLowerCase().contains('battleye'))
+              _battleyeTypeIcon(value),
 
-            if (value is World && value.location != null) _locationIcon(value.location),
+            if (value is World && value.location != null)
+              _locationIcon(value.location),
             if (LIST.location.contains(value)) _locationIcon(value),
           ],
         ),
@@ -152,11 +186,18 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
-    return a == b ? AppColors.primary : AppColors.textPrimary;
+    if (a is World && b is World)
+      return a.name == b.name
+          ? context.colors.primary
+          : context.colors.textPrimary;
+    return a == b ? context.colors.primary : context.colors.textPrimary;
   }
 
-  Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
+  Widget _infoIcon(
+          {required Widget child,
+          Color? backgroundColor,
+          EdgeInsets? padding}) =>
+      Container(
         height: 20,
         width: 20,
         margin: const EdgeInsets.only(left: 4),
@@ -170,16 +211,32 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
 
   Widget _pvpTypeIcon(dynamic value) {
     String image = '${value?.toString().toLowerCase().replaceAll(' ', '_')}';
-    if (value is World) image = '${value.pvpType?.toLowerCase().replaceAll(' ', '_')}';
+    if (value is World)
+      image = '${value.pvpType?.toLowerCase().replaceAll(' ', '_')}';
     if (image == 'all') return Container();
-    return _infoIcon(child: Image.asset('assets/icons/pvp_type/$image.png'));
+    return Semantics(
+      label: 'PvP type: ${image.replaceAll('_', ' ')}',
+      image: true,
+      child: ExcludeSemantics(
+        child:
+            _infoIcon(child: Image.asset('assets/icons/pvp_type/$image.png')),
+      ),
+    );
   }
 
   Widget _battleyeTypeIcon(dynamic value) {
     String image = '${value?.toString().toLowerCase().replaceAll(' ', '_')}';
-    if (value is World) image = '${value.battleyeType?.toLowerCase().replaceAll(' ', '_')}';
+    if (value is World)
+      image = '${value.battleyeType?.toLowerCase().replaceAll(' ', '_')}';
     if (image == 'all') return Container();
-    return _infoIcon(child: Image.asset('assets/icons/battleye_type/$image.png'));
+    return Semantics(
+      label: 'BattlEye type: ${image.replaceAll('_', ' ')}',
+      image: true,
+      child: ExcludeSemantics(
+        child: _infoIcon(
+            child: Image.asset('assets/icons/battleye_type/$image.png')),
+      ),
+    );
   }
 
   Widget _locationIcon(dynamic value) {
@@ -190,10 +247,16 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
     };
     if (value is! String) return Container();
     if (!map.containsKey(value)) return Container();
-    return _infoIcon(
-      backgroundColor: Colors.black87,
-      padding: const EdgeInsets.all(1.5),
-      child: SvgImage(asset: 'assets/icons/location/${map[value]}.svg'),
+    return Semantics(
+      label: 'Location: $value',
+      image: true,
+      child: ExcludeSemantics(
+        child: _infoIcon(
+          backgroundColor: Colors.black87,
+          padding: const EdgeInsets.all(1.5),
+          child: SvgImage(asset: 'assets/icons/location/${map[value]}.svg'),
+        ),
+      ),
     );
   }
 
@@ -206,44 +269,53 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
 
   void _search() {
     dismissKeyboard(context);
-    highscoresCtrl.searchController.text = highscoresCtrl.searchController.text.trim();
+    highscoresCtrl.searchController.text =
+        highscoresCtrl.searchController.text.trim();
     highscoresCtrl.filterList();
   }
 
   Widget _searchButton() => ClickableContainer(
         onTap: _search,
+        semanticLabel: 'Search',
+        analyticsLabel: 'highscores_search',
         height: 48,
         constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgDefault,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgDefault,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
         ),
         child: Text(
           'Search',
           style: TextStyle(
-            color: highscoresCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
+            color: highscoresCtrl.isLoading.value
+                ? context.colors.textSecondary
+                : context.colors.primary,
           ),
         ),
       );
 
   Widget _clearButton() => ClickableContainer(
+        semanticLabel: 'Clear filters',
+        analyticsLabel: 'highscores_clear_filters',
         onTap: highscoresCtrl.isLoading.value ? null : _clearFilters,
         height: 48,
         constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
         ),
         child: Text(
           'Clear',
           style: TextStyle(
-            color: highscoresCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
+            color: highscoresCtrl.isLoading.value
+                ? context.colors.textSecondary
+                : context.colors.primary,
           ),
         ),
       );
@@ -269,9 +341,10 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         padding: const EdgeInsets.symmetric(horizontal: 19),
         child: Text(
           _selectedFiltersText,
-          style: const TextStyle(
-            fontSize: AppTypography.captionSmall,
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            fontSize: AppTypography.caption,
+            height: 14 / 11,
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -279,21 +352,31 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   String get _selectedFiltersText {
     String? text = 'Filter: ${highscoresCtrl.category.value}';
 
-    if (highscoresCtrl.category.value == 'Experience gained') text = '$text, ${highscoresCtrl.timeframe.value}';
-    if (highscoresCtrl.category.value == 'Online time') text = '$text, ${highscoresCtrl.timeframe.value}';
-    if (highscoresCtrl.world.value.name != 'All') return '$text, ${highscoresCtrl.world.value}.';
-    if (highscoresCtrl.battleyeType.value != 'All') text = '$text, Battleye ${highscoresCtrl.battleyeType.value}';
-    if (highscoresCtrl.location.value != 'All') text = '$text, ${highscoresCtrl.location.value}';
-    if (highscoresCtrl.pvpType.value != 'All') text = '$text, ${highscoresCtrl.pvpType.value}';
-    if (highscoresCtrl.worldType.value != 'All') text = '$text, ${highscoresCtrl.worldType.value} World';
-    if (highscoresCtrl.searchController.text.isNotEmpty) text = '$text, "${highscoresCtrl.searchController.text}"';
+    if (highscoresCtrl.category.value == 'Experience gained')
+      text = '$text, ${highscoresCtrl.timeframe.value}';
+    if (highscoresCtrl.category.value == 'Online time')
+      text = '$text, ${highscoresCtrl.timeframe.value}';
+    if (highscoresCtrl.world.value.name != 'All')
+      return '$text, ${highscoresCtrl.world.value}.';
+    if (highscoresCtrl.battleyeType.value != 'All')
+      text = '$text, Battleye ${highscoresCtrl.battleyeType.value}';
+    if (highscoresCtrl.location.value != 'All')
+      text = '$text, ${highscoresCtrl.location.value}';
+    if (highscoresCtrl.pvpType.value != 'All')
+      text = '$text, ${highscoresCtrl.pvpType.value}';
+    if (highscoresCtrl.worldType.value != 'All')
+      text = '$text, ${highscoresCtrl.worldType.value} World';
+    if (highscoresCtrl.searchController.text.isNotEmpty)
+      text = '$text, "${highscoresCtrl.searchController.text}"';
 
     return '$text.';
   }
 
   bool get anyFilterSelected {
-    if (highscoresCtrl.category.value == 'Experience gained') return _selectedFiltersText.split(',').length > 2;
-    if (highscoresCtrl.category.value == 'Online time') return _selectedFiltersText.split(',').length > 2;
+    if (highscoresCtrl.category.value == 'Experience gained')
+      return _selectedFiltersText.split(',').length > 2;
+    if (highscoresCtrl.category.value == 'Online time')
+      return _selectedFiltersText.split(',').length > 2;
     return _selectedFiltersText.contains(',');
   }
 
@@ -301,39 +384,39 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         padding: const EdgeInsets.symmetric(horizontal: 19),
         child: Text(
           'Updated: ${highscoresCtrl.rankLastUpdate?.replaceAll('-', '.')}',
-          style: const TextStyle(
-            fontSize: AppTypography.captionSmall,
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            fontSize: AppTypography.caption,
+            height: 14 / 11,
+            color: context.colors.textSecondary,
           ),
         ),
       );
 
-  Widget _category() => _dropdown<String>(
-        labelText: 'Category',
-        selectedItem: highscoresCtrl.category.value,
-        itemList: LIST.category,
-        onChanged: (String? value) async {
-          if (value is! String) return;
-          if (value == 'Experience gained' || value == 'Online time') {
-            final String category = value.toLowerCase().replaceAll(' ', '');
-            final String timeframe = highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
-            return Get.toNamed('/highscores/$category/$timeframe');
-          }
-          return Get.toNamed('/highscores/${value.toLowerCase().replaceAll(' ', '')}');
-        },
-      );
+  void _selectCategory(String value) {
+    if (value == 'Experience gained' || value == 'Online time') {
+      final String category = value.toLowerCase().replaceAll(' ', '');
+      final String timeframe =
+          highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
+      Get.toNamed('/highscores/$category/$timeframe');
+      return;
+    }
+    Get.toNamed('/highscores/${value.toLowerCase().replaceAll(' ', '')}');
+  }
 
   Widget _timeframe() => Obx(
         () {
           final String category = highscoresCtrl.category.value;
-          if (category != 'Experience gained' && category != 'Online time') return Container();
+          if (category != 'Experience gained' && category != 'Online time')
+            return Container();
           return _dropdown<String>(
             labelText: 'Timeframe',
             selectedItem: highscoresCtrl.timeframe.value,
             itemList: LIST.timeframe,
             onChanged: (String? value) async {
               if (value is! String) return;
-              final String category = highscoresCtrl.category.value.toLowerCase().replaceAll(' ', '');
+              final String category = highscoresCtrl.category.value
+                  .toLowerCase()
+                  .replaceAll(' ', '');
               final String timeframe = value.toLowerCase().replaceAll(' ', '');
               Get.toNamed<dynamic>('/highscores/$category/$timeframe');
             },
@@ -370,7 +453,8 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
 
     if (highscoresCtrl.battleyeType.value != 'All') {
       for (final World world in worldsCtrl.list) {
-        if (highscoresCtrl.battleyeType.value != world.battleyeType) removalList.add(world);
+        if (highscoresCtrl.battleyeType.value != world.battleyeType)
+          removalList.add(world);
       }
     }
 
@@ -384,7 +468,8 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
 
     if (highscoresCtrl.pvpType.value != 'All') {
       for (final World item in worldsCtrl.list) {
-        if (item.pvpType?.toLowerCase() != highscoresCtrl.pvpType.value.toLowerCase()) {
+        if (item.pvpType?.toLowerCase() !=
+            highscoresCtrl.pvpType.value.toLowerCase()) {
           removalList.add(item);
         }
       }
@@ -392,7 +477,8 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
 
     if (highscoresCtrl.worldType.value != 'All') {
       for (final World item in worldsCtrl.list) {
-        if (item.worldType?.toLowerCase() != highscoresCtrl.worldType.value.toLowerCase()) {
+        if (item.worldType?.toLowerCase() !=
+            highscoresCtrl.worldType.value.toLowerCase()) {
           removalList.add(item);
         }
       }
@@ -403,7 +489,10 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
     return list.where((World e) => !removalList.contains(e)).toList();
   }
 
-  Widget _battleyeType() => _dropdown<String>(
+  Widget _battleyeType({double? width, EdgeInsets? margin}) =>
+      _dropdown<String>(
+        width: width,
+        margin: margin ?? const EdgeInsets.only(right: 10),
         enabled: highscoresCtrl.enableBattleyeType.value,
         labelText: 'Battleye Type',
         selectedItem: highscoresCtrl.battleyeType.value,
@@ -416,7 +505,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         },
       );
 
-  Widget _location() => _dropdown<String>(
+  Widget _location({double? width, EdgeInsets? margin}) => _dropdown<String>(
+        width: width,
+        margin: margin ?? const EdgeInsets.only(right: 10),
         enabled: highscoresCtrl.enableLocation.value,
         labelText: 'Location',
         selectedItem: highscoresCtrl.location.value,
@@ -429,7 +520,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         },
       );
 
-  Widget _pvpType() => _dropdown<String>(
+  Widget _pvpType({double? width, EdgeInsets? margin}) => _dropdown<String>(
+        width: width,
+        margin: margin ?? const EdgeInsets.only(right: 10),
         enabled: highscoresCtrl.enablePvpType.value,
         labelText: 'Pvp Type',
         selectedItem: highscoresCtrl.pvpType.value,
@@ -442,8 +535,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         },
       );
 
-  Widget _worldType() => _dropdown<String>(
-        margin: EdgeInsets.zero,
+  Widget _worldType({double? width, EdgeInsets? margin}) => _dropdown<String>(
+        width: width,
+        margin: margin ?? EdgeInsets.zero,
         enabled: highscoresCtrl.enableWorldType.value,
         labelText: 'World Type',
         selectedItem: highscoresCtrl.worldType.value,

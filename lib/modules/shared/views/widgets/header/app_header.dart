@@ -8,6 +8,7 @@ import '../../../../main/app_controller.dart';
 import '../../../../user/controllers/user_controller.dart';
 import 'components/account_button.dart';
 import 'components/share_button.dart';
+import 'components/theme_button.dart';
 
 class AppHeader extends AppBar {
   AppHeader({
@@ -34,24 +35,42 @@ class _AppHeaderState extends State<AppHeader> {
         automaticallyImplyLeading: false,
         leading: const AccountButton(),
         actions: <Widget>[
+          const ThemeButton(),
           ShareButton(
             screenshotCtrl: widget.screenshotCtrl,
           ),
         ],
       );
 
-  Widget _logo() => MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: GestureDetector(
-          onTap: _pushHomeScreen,
-          child: const SvgImage(
-            asset: 'assets/svg/logo.svg',
-            height: 60,
+  Widget _logo() => Semantics(
+        container: true,
+        button: true,
+        label: 'Forgotten Land home',
+        onTap: _pushHomeScreen,
+        child: ExcludeSemantics(
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: _pushHomeScreen,
+              borderRadius: BorderRadius.circular(AppRadius.iosCard),
+              focusColor: context.colors.onBrand.withValues(alpha: 0.18),
+              hoverColor: context.colors.onBrand.withValues(alpha: 0.08),
+              mouseCursor: SystemMouseCursors.click,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minWidth: 44, minHeight: 44),
+                child: SvgImage(
+                  asset: 'assets/svg/logo.svg',
+                  height: 60,
+                ),
+              ),
+            ),
           ),
         ),
       );
 
   void _pushHomeScreen() {
-    if (ModalRoute.of(context)?.settings.name != Routes.home.name) Get.toNamed<dynamic>(Routes.home.name);
+    DsAnalytics.log('tap', component: 'header_button', label: 'header_home');
+    if (ModalRoute.of(context)?.settings.name != Routes.home.name)
+      Get.toNamed<dynamic>(Routes.home.name);
   }
 }

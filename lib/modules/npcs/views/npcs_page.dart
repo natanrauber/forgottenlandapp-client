@@ -35,14 +35,22 @@ class _NpcsPageState extends State<NpcsPage> {
         ),
       );
 
-  Widget _title() => SelectableText(
-        'Rookgaard NPCs transcripts',
-        style: appTheme().textTheme.titleMedium,
+  // Library scaffold: same section-header hierarchy as home/sidebar.
+  Widget _title() => Semantics(
+        header: true,
+        child: SelectableText(
+          'Rookgaard NPCs transcripts',
+          style: TextStyle(
+            fontSize: 15,
+            height: 20 / 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       );
 
   Widget _divider() => Container(
         margin: const EdgeInsets.only(top: 10, bottom: 20),
-        child: const Divider(height: 1),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _searchBar() => CustomTextField(
@@ -94,9 +102,10 @@ class _NpcsPageState extends State<NpcsPage> {
   Widget _itemBuilder(BuildContext context, int index) {
     final NPC npc = npcsCtrl.npcs[index];
 
-    return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
-      child: NpcWidget(npc),
+    return NpcWidget(
+      npc,
+      index: index,
+      itemCount: npcsCtrl.npcs.length,
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:forgottenlandapp_adapters/adapters.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
+import 'package:get/get.dart';
 
 import '../../../core/controller.dart';
 import '../../../main.dart';
@@ -10,7 +11,7 @@ class SettingsController extends Controller {
 
   final IHttpClient httpClient;
 
-  List<Feature> features = <Feature>[];
+  RxList<Feature> features = <Feature>[].obs;
 
   /// Whether [name] is enabled in the features table.
   ///

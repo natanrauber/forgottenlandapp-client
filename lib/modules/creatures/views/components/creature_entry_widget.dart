@@ -10,9 +10,13 @@ import '../../controllers/creature_controller.dart';
 import '../../models/creature_entry.dart';
 
 class CreatureEntryWidget extends StatefulWidget {
-  const CreatureEntryWidget(this.entry);
+  const CreatureEntryWidget(this.entry, {this.index = 0, this.itemCount = 1});
 
   final CreatureEntry entry;
+
+  /// Position in the grouped list, for first/last corner radius.
+  final int index;
+  final int itemCount;
 
   @override
   State<CreatureEntryWidget> createState() => _CreatureEntryWidgetState();
@@ -24,24 +28,35 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
   CreatureController creatureCtrl = Get.find<CreatureController>();
 
   @override
-  Widget build(BuildContext context) => Container(
-        decoration: _decoration(context),
-        child: expandedView ? _expandedBody() : _header(),
-      );
+  bool get _isFirst => widget.index == 0;
+  bool get _isLast => widget.index == widget.itemCount - 1;
 
-  BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.bgPaper),
+  // Grouped row shell owns bgPaper/radius/separator; the header keeps
+  // its own tap target so expanded text stays selectable.
+  Widget build(BuildContext context) => GroupedListRow(
+        isFirst: _isFirst,
+        isLast: _isLast,
+        padding: EdgeInsets.zero,
+        child: expandedView ? _expandedBody() : _header(),
       );
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
+        analyticsLabel: 'creature_card_toggle',
+        semanticLabel:
+            '${expandedView ? 'Collapse' : 'Expand'} ${widget.entry.name ?? 'creature'}',
+        semanticExpanded: expandedView,
         padding: const EdgeInsets.all(12),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.vertical(
+            top: _isFirst
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+            bottom: !expandedView && _isLast
+                ? const Radius.circular(AppRadius.iosCard)
+                : Radius.zero,
+          ),
         ),
         child: Row(
           children: <Widget>[
@@ -63,13 +78,23 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         ],
       );
 
+  // Tibia sprites are anchored to the bottom-right of their SQM
+  // (32x32). Keep at least one SQM so smaller creatures (rabbits,
+  // rats) sit where they would in game; larger sprites expand the box.
   Widget _sprite() {
     final String? image = widget.entry.image;
-    if (image == null) return Container(width: 32);
-    return WebImage(
-      '${env[EnvVar.pathTibiaArchive]}/images/creatures/$image',
-      backgroundColor: Colors.transparent,
-      borderColor: Colors.transparent,
+    return Container(
+      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+      alignment: Alignment.bottomRight,
+      child: image == null
+          ? const SizedBox(width: 32, height: 32)
+          : WebImage(
+              '${env[EnvVar.pathTibiaArchive]}/images/creatures/$image',
+              fit: BoxFit.none,
+              backgroundColor: Colors.transparent,
+              borderColor: Colors.transparent,
+              semanticLabel: widget.entry.name,
+            ),
     );
   }
 
@@ -77,10 +102,11 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
     if (expandedView) {
       return Text(
         widget.entry.name ?? '',
-        style: const TextStyle(
-          fontSize: AppTypography.body,
-          height: 16 / 13,
-          color: AppColors.primary,
+        style: TextStyle(
+          fontSize: 15,
+          height: 20 / 15,
+          fontWeight: FontWeight.w600,
+          color: context.colors.textPrimary,
         ),
         textAlign: TextAlign.left,
       );
@@ -88,10 +114,11 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
 
     return Text(
       widget.entry.name ?? '',
-      style: const TextStyle(
-        fontSize: AppTypography.body,
-        height: 32 / 13,
-        color: AppColors.primary,
+      style: TextStyle(
+        fontSize: 15,
+        height: 20 / 15,
+        fontWeight: FontWeight.w600,
+        color: context.colors.textPrimary,
       ),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -100,17 +127,17 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.bgDefault),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _text() => Padding(
         padding: const EdgeInsets.all(12),
         child: BetterText(
           _resultText,
-          style: const TextStyle(
-            fontSize: AppTypography.bodySmall,
-            height: 18 / 12,
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.left,
         ),
@@ -121,19 +148,19 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
     return highlightSearchMatches(widget.entry.text ?? '', filter);
   }
 
-  Widget _toggleViewButton() => ClickableContainer(
-        onTap: _toggleView,
-        height: 32,
-        width: 32,
-        alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Icon(
-          expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-          size: 17,
+  // Chevron only: the header is the single toggle action, so this
+  // must not be a second nested button for screen readers (audit).
+  Widget _toggleViewButton() => ExcludeSemantics(
+        child: SizedBox(
+          height: 44,
+          width: 44,
+          child: Icon(
+            expandedView
+                ? CupertinoIcons.chevron_up
+                : CupertinoIcons.chevron_down,
+            size: 17,
+            color: context.colors.textSecondary,
+          ),
         ),
       );
 

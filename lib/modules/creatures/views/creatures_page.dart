@@ -14,27 +14,10 @@ class CreaturesPage extends StatefulWidget {
   State<CreaturesPage> createState() => _CreaturesPageState();
 }
 
-class _CreaturesPageState extends State<CreaturesPage>
-    with SingleTickerProviderStateMixin {
+class _CreaturesPageState extends State<CreaturesPage> {
   CreatureController creatureCtrl = Get.find<CreatureController>();
 
   Timer searchTimer = Timer(Duration.zero, () {});
-  late TabController tabController;
-
-  @override
-  void initState() {
-    super.initState();
-    tabController = TabController(
-      length: CreatureController.categories.length,
-      vsync: this,
-    );
-  }
-
-  @override
-  void dispose() {
-    tabController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) => AppPage(
@@ -54,14 +37,22 @@ class _CreaturesPageState extends State<CreaturesPage>
         ),
       );
 
-  Widget _title() => SelectableText(
-        'Creatures',
-        style: appTheme().textTheme.titleMedium,
+  // Library scaffold: same section-header hierarchy as home/sidebar.
+  Widget _title() => Semantics(
+        header: true,
+        child: SelectableText(
+          'Creatures',
+          style: TextStyle(
+            fontSize: 15,
+            height: 20 / 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       );
 
   Widget _divider() => Container(
         margin: const EdgeInsets.only(top: 10, bottom: 20),
-        child: const Divider(height: 1),
+        child: Divider(height: 1, color: context.colors.separator),
       );
 
   Widget _searchBar() => CustomTextField(
@@ -78,17 +69,26 @@ class _CreaturesPageState extends State<CreaturesPage>
         },
       );
 
-  Widget _categoryTabs() => TabBar(
-        controller: tabController,
-        isScrollable: true,
-        labelColor: AppColors.primary,
-        unselectedLabelColor: AppColors.textSecondary,
-        indicatorColor: AppColors.primary,
-        onTap: (int index) => creatureCtrl
-            .selectCategory(CreatureController.categories[index]),
-        tabs: CreatureController.categories
-            .map((String category) => Tab(text: category))
-            .toList(),
+  // Phase D: category switch is a scrollable segmented control
+  // (5 categories; "Inaccessible" is too long for equal widths on
+  // narrow screens). Selection state lives in the controller, as
+  // it did with the TabBar.
+  Widget _categoryTabs() => Obx(
+        () => AppSegmentedControl<String>(
+          semanticLabel: 'Creature category',
+          analyticsLabel: 'creatures_category',
+          isScrollable: true,
+          selected: creatureCtrl.selectedCategory.value,
+          onChanged: creatureCtrl.selectCategory,
+          segments: CreatureController.categories
+              .map(
+                (String category) => AppSegment<String>(
+                  value: category,
+                  label: category,
+                ),
+              )
+              .toList(),
+        ),
       );
 
   Widget _body() => Obx(
@@ -126,9 +126,10 @@ class _CreaturesPageState extends State<CreaturesPage>
   Widget _itemBuilder(BuildContext context, int index) {
     final CreatureEntry entry = creatureCtrl.entries[index];
 
-    return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
-      child: CreatureEntryWidget(entry),
+    return CreatureEntryWidget(
+      entry,
+      index: index,
+      itemCount: creatureCtrl.entries.length,
     );
   }
 }

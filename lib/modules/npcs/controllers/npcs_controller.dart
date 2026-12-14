@@ -38,6 +38,8 @@ class NpcsController extends Controller {
     }
 
     isLoading.value = true;
+    // Clear a stale error (e.g. from a failed transcript load) so the
+    // page's "Try again" action can actually recover the list.
     response = MyHttpResponse(statusCode: 200);
 
     try {
@@ -53,6 +55,7 @@ class NpcsController extends Controller {
       _rawList.addAll(loaded);
 
       filterList();
+      response = MyHttpResponse(statusCode: 200);
     } catch (_) {
       response = MyHttpResponse(statusCode: 500);
     } finally {

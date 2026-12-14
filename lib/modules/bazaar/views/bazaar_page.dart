@@ -64,23 +64,21 @@ class _BazaarPageState extends State<BazaarPage> {
   Widget _itemBuilder(BuildContext context, int index) {
     final Auction entry = bazaarCtrl.filteredList[index];
 
-    return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
-      child: AuctionWidget(entry),
+    return AuctionWidget(
+      entry,
+      index: index,
+      itemCount: bazaarCtrl.filteredList.length,
     );
   }
 
-  Widget _reloadButton() => GestureDetector(
-        onTap: bazaarCtrl.getAuctions,
-        child: Container(
-          height: 110,
-          width: 110,
-          padding: const EdgeInsets.all(30),
-          child: const Icon(
-            Icons.refresh,
-            size: 50,
-            color: AppColors.bgPaper,
-          ),
+  Widget _reloadButton() => IconButton(
+        tooltip: 'Reload',
+        constraints: const BoxConstraints(minWidth: 110, minHeight: 110),
+        onPressed: bazaarCtrl.getAuctions,
+        icon: Icon(
+          Icons.refresh,
+          size: 50,
+          color: context.colors.textSecondary,
         ),
       );
 }

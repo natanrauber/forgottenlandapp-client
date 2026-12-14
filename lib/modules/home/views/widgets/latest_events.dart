@@ -64,20 +64,19 @@ class _LatestEventsState extends State<LatestEvents> {
           isLoading: homeCtrl.isLoadingLatestEvents.value &&
               homeCtrl.latestEvents.isEmpty,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.sm),
+            borderRadius: BorderRadius.circular(AppRadius.iosCard),
             child: ClickableContainer(
               // Same pattern as the overview widgets: one tap target for
               // the whole body; with no data yet, tapping retries the load.
               onTap: _onBodyTap,
-              analyticsLabel: 'latest_events_preview',
-              height: 150,
+              semanticLabel: _semanticLabel,
+              analyticsLabel: 'sidebar_latest_events',
+              height: _bodyHeight,
               alignment: homeCtrl.latestEvents.isEmpty
                   ? Alignment.center
                   : Alignment.topLeft,
-              color: homeCtrl.latestEvents.isEmpty
-                  ? AppColors.bgPaper
-                  : Colors.transparent,
-              hoverColor: AppColors.bgHover,
+              color: context.colors.bgPaper,
+              hoverColor: context.colors.bgHover,
               child: Builder(
                 builder: (_) {
                   if (homeCtrl.latestEvents.isEmpty) return _empty();
@@ -100,12 +99,21 @@ class _LatestEventsState extends State<LatestEvents> {
         leading: Image.asset('assets/creatures/skeleton.gif'),
       );
 
+  double get _rowHeight =>
+      30 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
+  double get _bodyHeight => _rowHeight * 5;
+
   Widget _row(int index, EventEntry item) => Container(
-        height: 30,
+        height: _rowHeight,
         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-        color: index.isOdd
-            ? AppColors.bgPaper
-            : AppColors.bgPaper.withValues(alpha: 0.5),
+        decoration: BoxDecoration(
+          color: context.colors.bgPaper,
+          border: index < 4 && index < homeCtrl.latestEvents.length - 1
+              ? Border(
+                  bottom: BorderSide(color: context.colors.separator),
+                )
+              : null,
+        ),
         child: Row(
           children: <Widget>[
             // 13px slot, matching the single-digit rank column
@@ -116,7 +124,7 @@ class _LatestEventsState extends State<LatestEvents> {
               child: Icon(
                 EventStyle.iconFor(item.type),
                 size: 13,
-                color: EventStyle.colorFor(item.type),
+                color: EventStyle.colorFor(item.type, context.colors),
               ),
             ),
             const SizedBox(width: 2),
@@ -124,9 +132,11 @@ class _LatestEventsState extends State<LatestEvents> {
               child: Text(
                 item.character ?? '',
                 maxLines: 1,
-                style: const TextStyle(
-                  fontSize: AppTypography.captionSmall,
-                  height: 17 / 11,
+                style: TextStyle(
+                  fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  fontWeight: FontWeight.w600,
+                  color: context.colors.textPrimary,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -136,9 +146,9 @@ class _LatestEventsState extends State<LatestEvents> {
               Text(
                 item.world ?? '',
                 style: TextStyle(
-                  fontSize: AppTypography.captionSmall,
-                  height: 17 / 11,
-                  color: AppColors.textSecondary.withValues(alpha: 0.5),
+                  fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  color: context.colors.textSecondary,
                 ),
               ),
             if (MediaQuery.of(context).size.width >= 1280)
@@ -147,22 +157,38 @@ class _LatestEventsState extends State<LatestEvents> {
               Icon(
                 MdiIcons.clockOutline,
                 size: 11,
-                color: AppColors.warning,
+                color: context.colors.link,
               ),
               const SizedBox(width: 4),
             ],
             Text(
               _valueText(item),
               style: TextStyle(
-                fontSize: AppTypography.captionSmall,
-                height: 17 / 11,
-                color: EventStyle.colorFor(item.type),
+                fontSize: AppTypography.body,
+                height: 18 / 13,
+                fontWeight: FontWeight.w600,
+                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+                color: EventStyle.colorFor(item.type, context.colors),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ],
         ),
       );
+
+  String get _semanticLabel {
+    if (homeCtrl.latestEvents.isEmpty) {
+      return homeCtrl.isLoadingLatestEvents.value
+          ? 'Latest events, loading'
+          : 'Latest events, reload';
+    }
+    final String rows = homeCtrl.latestEvents
+        .take(5)
+        .map((EventEntry e) => '${e.character ?? ''}, ${_valueText(e)}'
+            '${e.isProvisional ? ', in progress' : ''}')
+        .join('; ');
+    return 'Latest events: $rows';
+  }
 
   String _valueText(EventEntry item) {
     // Single 30px row, so the card's three-row layout compresses to

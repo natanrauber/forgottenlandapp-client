@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
@@ -23,77 +22,79 @@ class _CardDonateState extends State<CardDonate> {
         width: double.maxFinite,
         margin: const EdgeInsets.symmetric(horizontal: 20),
         padding: const EdgeInsets.all(12),
-        decoration: _decoration,
-        child: _body(),
-      );
-
-  BoxDecoration get _decoration => BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: AppColors.bgPaper,
+        decoration: BoxDecoration(
+          color: context.colors.bgPaper,
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
+          border: Border.all(color: context.colors.separator),
         ),
-      );
-
-  Widget _body() => SelectableText.rich(
-        TextSpan(
-          style: const TextStyle(
-            fontSize: AppTypography.bodySmall,
-            height: 1.5,
-            fontWeight: FontWeight.w200,
-            color: AppColors.textSecondary,
-          ),
-          children: <InlineSpan>[
-            //
-            const TextSpan(
-              text: 'Please consider supporting us.',
+        child: Column(
+          children: <Widget>[
+            SelectableText(
+              expanded
+                  ? 'Please consider supporting us. You can do this by '
+                      'donating Tibia Coins to the character Awaken. Any '
+                      'donation is appreciated and will be put toward the '
+                      'costs of maintaining our website. Your character '
+                      'will also display a supporter badge on our website. '
+                      'Thank you!'
+                  : 'Please consider supporting us.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: AppTypography.body,
+                height: 18 / 13,
+                color: context.colors.textSecondary,
+              ),
             ),
-
-            if (!expanded)
-              TextSpan(
-                text: '\nSee more',
-                style: const TextStyle(
-                  color: AppColors.blue,
-                  decoration: TextDecoration.underline,
-                  decorationColor: AppColors.blue,
+            Wrap(
+              alignment: WrapAlignment.center,
+              children: <Widget>[
+                if (expanded)
+                  _link(
+                    label: 'Awaken',
+                    analyticsLabel: 'footer_donate_awaken',
+                    onPressed: _pushCharacterPage,
+                  ),
+                _link(
+                  label: expanded ? 'See less' : 'See more',
+                  analyticsLabel: expanded
+                      ? 'footer_donate_see_less'
+                      : 'footer_donate_see_more',
+                  onPressed: () => setState(() => expanded = !expanded),
                 ),
-                recognizer: TapGestureRecognizer()..onTap = () => setState(() => expanded = true),
-              ),
-
-            if (expanded)
-              const TextSpan(
-                text: ' You can do this by donating Tibia Coins to the character ',
-              ),
-
-            if (expanded)
-              TextSpan(
-                text: 'Awaken',
-                style: const TextStyle(
-                  color: AppColors.blue,
-                  decoration: TextDecoration.underline,
-                  decorationColor: AppColors.blue,
-                ),
-                recognizer: TapGestureRecognizer()..onTap = _pushCharacterPage,
-              ),
-
-            if (expanded)
-              const TextSpan(
-                text:
-                    '. Any donation is appreciated and will be put toward the costs of maintaining our website. Your character will also display a supporter badge on our website. Thank you!',
-              ),
-
-            if (expanded)
-              TextSpan(
-                text: '\nSee less',
-                style: const TextStyle(
-                  color: AppColors.blue,
-                  decoration: TextDecoration.underline,
-                  decorationColor: AppColors.blue,
-                ),
-                recognizer: TapGestureRecognizer()..onTap = () => setState(() => expanded = false),
-              ),
+              ],
+            ),
           ],
         ),
-        textAlign: TextAlign.center,
+      );
+
+  Widget _link({
+    required String label,
+    required String analyticsLabel,
+    required VoidCallback onPressed,
+  }) =>
+      Semantics(
+        button: true,
+        label: label,
+        child: TextButton(
+          onPressed: () {
+            DsAnalytics.log('tap',
+                component: 'footer_link', label: analyticsLabel);
+            onPressed();
+          },
+          style: TextButton.styleFrom(
+            minimumSize: const Size(44, 44),
+            foregroundColor: context.colors.link,
+          ),
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: AppTypography.body,
+              height: 18 / 13,
+              fontWeight: FontWeight.w600,
+              decoration: TextDecoration.underline,
+            ),
+          ),
+        ),
       );
 
   Future<void> _pushCharacterPage() async {

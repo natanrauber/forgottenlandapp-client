@@ -1,5 +1,4 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
@@ -59,7 +58,10 @@ class _AppPageState extends State<AppPage> {
       appCtrl.ensureSplashIsVisited();
       if (appCtrl.visitedSplash) {
         _logScreenEvent();
-        if (!_featureDisabled) widget.postFrameCallback?.call();
+        // Always load data; reactive body gates display. A one-time
+        // disabled check here permanently skipped getAll when flags
+        // had not loaded yet (library pages stuck not loading).
+        widget.postFrameCallback?.call();
       }
     });
   }
@@ -101,11 +103,14 @@ class _AppPageState extends State<AppPage> {
                   onNotification: widget.onNotification,
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: width >= 600 ? EdgeInsets.fromLTRB(16, 16, 16, 0) : EdgeInsets.zero,
+                    padding: width >= 600
+                        ? EdgeInsets.fromLTRB(16, 16, 16, 0)
+                        : EdgeInsets.zero,
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        if (MediaQuery.of(context).size.width >= 800) ...<Widget>[
+                        if (MediaQuery.of(context).size.width >=
+                            800) ...<Widget>[
                           FeaturesMenu(),
                           const SizedBox(width: 16),
                         ],
@@ -122,11 +127,17 @@ class _AppPageState extends State<AppPage> {
                                 child: Column(
                                   children: <Widget>[
                                     SingleChildScrollView(
-                                      physics: const NeverScrollableScrollPhysics(),
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
                                       padding: widget.padding,
                                       child: Container(
                                         constraints: _bodyConstraints,
-                                        child: _featureDisabled ? _disabledPageBody() : widget.body ?? Container(),
+                                        child: Obx(() {
+                                          settingsCtrl.features.length;
+                                          return _featureDisabled
+                                              ? _disabledPageBody()
+                                              : widget.body ?? Container();
+                                        }),
                                       ),
                                     ),
                                     AppFooter(),
@@ -136,7 +147,8 @@ class _AppPageState extends State<AppPage> {
                             ],
                           ),
                         ),
-                        if (MediaQuery.of(context).size.width >= 1000) ...<Widget>[
+                        if (MediaQuery.of(context).size.width >=
+                            1000) ...<Widget>[
                           const SizedBox(width: 16),
                           Expanded(
                             flex: 3,
@@ -158,7 +170,9 @@ class _AppPageState extends State<AppPage> {
   bool get _featureDisabled {
     final String? routeName = Get.rawRoute?.settings.name?.toLowerCase();
     for (final Feature e in settingsCtrl.features) {
-      if (e.name != null && routeName?.contains(e.name!.toLowerCase()) == true && !e.enabled) return true;
+      if (e.name != null &&
+          routeName?.contains(e.name!.toLowerCase()) == true &&
+          !e.enabled) return true;
     }
     return false;
   }
@@ -167,56 +181,64 @@ class _AppPageState extends State<AppPage> {
         margin: const EdgeInsets.all(16),
         child: Column(
           children: <Widget>[
-            SelectableText.rich(
-              TextSpan(
-                style: const TextStyle(
-                  fontSize: AppTypography.bodySmall,
-                  height: 1.5,
-                  fontWeight: FontWeight.w200,
-                  color: AppColors.textSecondary,
-                ),
-                children: <InlineSpan>[
-                  //
-                  const TextSpan(
-                    text: 'Feature temporarily disabled\n',
-                  ),
-
-                  TextSpan(
-                    text: 'Go to homepage',
-                    style: const TextStyle(
-                      color: AppColors.blue,
-                      decoration: TextDecoration.underline,
-                      decorationColor: AppColors.blue,
-                    ),
-                    recognizer: TapGestureRecognizer()..onTap = () => Get.toNamed<dynamic>(Routes.home.name),
-                  ),
-                ],
-              ),
+            Text(
+              'Feature temporarily disabled',
               textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: AppTypography.body,
+                height: 18 / 13,
+                color: context.colors.textSecondary,
+              ),
+            ),
+            TextButton(
+              onPressed: () => Get.toNamed<dynamic>(Routes.home.name),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(44, 44),
+                foregroundColor: context.colors.link,
+              ),
+              child: const Text(
+                'Go to homepage',
+                style: TextStyle(decoration: TextDecoration.underline),
+              ),
             ),
           ],
         ),
       );
 
-  BoxDecoration get _backgroundDecoration => const BoxDecoration(
-        color: AppColors.black,
-        image: DecorationImage(
-          image: AssetImage('assets/images/background/offline.jpg'),
-          fit: BoxFit.cover,
-          alignment: Alignment.topCenter,
-        ),
-      );
+  /// Dark: the offline photo backdrop. Light: solid bgDefault —
+  /// the dark photo behind light panels read as a broken theme.
+  BoxDecoration get _backgroundDecoration =>
+      Theme.of(context).brightness == Brightness.dark
+          ? const BoxDecoration(
+              color: AppColors.black,
+              image: DecorationImage(
+                image: AssetImage('assets/images/background/offline.jpg'),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+            )
+          : BoxDecoration(color: context.colors.bgDefault);
 
   BoxDecoration get _bodyDecoration {
     final double width = MediaQuery.of(context).size.width;
-    final double borderRadius = (width >= widget.maxWidth) ? 6 : 0;
+    final double borderRadius =
+        (width >= widget.maxWidth) ? AppRadius.iosCard : 0;
 
     return BoxDecoration(
       borderRadius: BorderRadius.only(
         topLeft: Radius.circular(borderRadius),
         topRight: Radius.circular(borderRadius),
       ),
-      color: AppColors.bgDefault,
+      color: context.colors.bgDefault,
+      // Hairline so the panel stays visible on the light bgDefault
+      // backdrop instead of blending into it (audit 2026-12-13).
+      border: width >= widget.maxWidth
+          ? Border(
+              top: BorderSide(color: context.colors.separator),
+              left: BorderSide(color: context.colors.separator),
+              right: BorderSide(color: context.colors.separator),
+            )
+          : null,
     );
   }
 
