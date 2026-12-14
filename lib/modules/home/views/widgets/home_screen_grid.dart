@@ -88,12 +88,10 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         Container(
           constraints: asRow ? null : const BoxConstraints(maxWidth: 404),
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
-          decoration: BoxDecoration(
+          decoration: context.colors.cardDecoration(
             color: asRow && MediaQuery.of(context).size.width >= 1280
                 ? context.colors.bgDefault
                 : context.colors.bgPaper,
-            borderRadius: BorderRadius.circular(AppRadius.iosCard),
-            border: Border.all(color: context.colors.separator),
           ),
           child: GridView.builder(
             shrinkWrap: true,
@@ -155,9 +153,10 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
           ? context.colors.bgPaper
           : context.colors.bgDefault,
       hoverColor: context.colors.bgHover,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppRadius.iosCard),
-        border: Border.all(color: context.colors.separator),
+      decoration: context.colors.insetDecoration(
+        color: asRow && MediaQuery.of(context).size.width >= 1280
+            ? context.colors.bgPaper
+            : context.colors.bgDefault,
       ),
       child: Icon(
         item.icon,
