@@ -16,6 +16,13 @@ import '../modules/online/online.dart';
 import '../modules/shared/views/pages/splash_page.dart';
 import '../modules/user/user.dart';
 
+/// Observes page-route pushes/pops so AppPage can re-attribute
+/// DsAnalytics.page when back-navigation returns to an existing page
+/// (its initState does not run again). Registered on GetMaterialApp
+/// in forgotten_land.dart.
+final RouteObserver<PageRoute<dynamic>> appRouteObserver =
+    RouteObserver<PageRoute<dynamic>>();
+
 class MyPage extends GetPage<dynamic> {
   MyPage(
     String name,

@@ -24,6 +24,9 @@ class ForgottenLand extends StatelessWidget {
           initialRoute: Routes.splash.name,
           initialBinding: AppBinding(),
           getPages: Routes.getPages(),
+          // Lets AppPage notice back-navigation (didPopNext) and keep
+          // DsAnalytics.page on the page actually being shown.
+          navigatorObservers: <NavigatorObserver>[appRouteObserver],
           scrollBehavior: const MaterialScrollBehavior().copyWith(
             dragDevices: <PointerDeviceKind>{
               PointerDeviceKind.mouse,
