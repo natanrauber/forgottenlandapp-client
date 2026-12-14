@@ -158,12 +158,11 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
             ? context.colors.bgPaper
             : context.colors.bgDefault,
       ),
-      child: Icon(
-        item.icon,
-        size: 30 + item.resizeBy,
-        color: item.enabled
-            ? context.colors.textPrimary
-            : context.colors.textSecondary,
+      child: FeatureIconTile(
+        icon: item.icon,
+        color: item.iconColor,
+        size: 54,
+        enabled: item.enabled,
       ),
     );
   }
