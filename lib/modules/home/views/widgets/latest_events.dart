@@ -10,11 +10,13 @@ import '../../../settings/controllers/settings_controller.dart';
 import '../../controllers/home_controller.dart';
 
 /// "Latest events" sidebar widget: the 5 most recent character events
-/// (level up, level down and deaths), sized exactly like the other
-/// overview sidebar widgets (22 title + 150 body, 5 rows of 30).
-/// Like the exp gain / online time widgets, the whole preview is one
-/// tap target opening the full feed; rows do not open the character.
-/// Today's provisional rows carry a clock icon.
+/// (level up, level down and deaths), rendered through the design
+/// system's shared [FeaturePreview] — the same component as exp
+/// gained / online time / rook master / top level / online now — so
+/// shell, hover, clipping and row layout cannot drift apart. Like
+/// the other previews, the whole body is one tap target opening the
+/// full feed; rows do not open the character. Today's provisional
+/// rows carry a clock icon.
 class LatestEvents extends StatefulWidget {
   @override
   State<LatestEvents> createState() => _LatestEventsState();
@@ -43,137 +45,67 @@ class _LatestEventsState extends State<LatestEvents> {
   @override
   Widget build(BuildContext context) {
     if (!_eventsEnabled) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        _header(),
-        const SizedBox(height: 3),
-        _body(),
-      ],
+    return Obx(
+      () => FeaturePreview(
+        title: 'Latest events',
+        headerSelectable: false,
+        onHeaderTap: _openEvents,
+        headerTrailing: const EventsInfoButton(size: 15),
+        isLoading: homeCtrl.isLoadingLatestEvents.value &&
+            homeCtrl.latestEvents.isEmpty,
+        // Same pattern as the overview widgets: one tap target for
+        // the whole body; with no data yet, tapping retries the load.
+        onTap: _onBodyTap,
+        semanticLabel: _semanticLabel,
+        analyticsLabel: 'sidebar_latest_events',
+        bodyHeight: _bodyHeight(context),
+        rowHeight: _rowHeight(context),
+        alignment: homeCtrl.latestEvents.isEmpty
+            ? Alignment.center
+            : Alignment.topLeft,
+        stateChild: homeCtrl.latestEvents.isEmpty ? _empty() : null,
+        rows: <FeaturePreviewRow>[
+          for (final EventEntry item in homeCtrl.latestEvents.take(5))
+            _row(context, item),
+        ],
+      ),
     );
   }
-
-  Widget _header() => SectionHeader(
-        title: 'Latest events',
-        onTap: _openEvents,
-        trailing: const EventsInfoButton(size: 15),
-      );
-
-  Widget _body() => Obx(
-        () => ShimmerLoading(
-          isLoading: homeCtrl.isLoadingLatestEvents.value &&
-              homeCtrl.latestEvents.isEmpty,
-          child: ClickableContainer(
-            // Same pattern as the overview widgets: one tap target for
-            // the whole body; with no data yet, tapping retries the load.
-            onTap: _onBodyTap,
-            semanticLabel: _semanticLabel,
-            analyticsLabel: 'sidebar_latest_events',
-            height: _bodyHeight,
-            alignment: homeCtrl.latestEvents.isEmpty
-                ? Alignment.center
-                : Alignment.topLeft,
-            // Inset fill + outline, same as overview widgets.
-            color: context.colors.bgDefault,
-            hoverColor: context.colors.bgHover,
-            decoration:
-                context.colors.cardDecoration(color: context.colors.bgDefault),
-            child: Builder(
-              builder: (_) {
-                if (homeCtrl.latestEvents.isEmpty) return _empty();
-                return Column(
-                  children: <Widget>[
-                    for (int i = 0;
-                        i < homeCtrl.latestEvents.length && i < 5;
-                        i++)
-                      _row(i, homeCtrl.latestEvents[i]),
-                  ],
-                );
-              },
-            ),
-          ),
-        ),
-      );
 
   Widget _empty() => EmptyState(
         leading: Image.asset('assets/creatures/skeleton.gif'),
       );
 
-  double get _rowHeight =>
+  double _rowHeight(BuildContext context) =>
       30 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0);
-  double get _bodyHeight => _rowHeight * 5;
+  double _bodyHeight(BuildContext context) => _rowHeight(context) * 5;
 
-  Widget _row(int index, EventEntry item) => Container(
-        height: _rowHeight,
-        padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-        decoration: BoxDecoration(
-          color: context.colors.bgDefault,
-          border: index < 4 && index < homeCtrl.latestEvents.length - 1
-              ? Border(
-                  bottom: BorderSide(color: context.colors.separator),
-                )
-              : null,
+  FeaturePreviewRow _row(BuildContext context, EventEntry item) =>
+      FeaturePreviewRow(
+        // 13px slot, matching the single-digit rank column
+        // ('1.') of the other overview widgets, so character
+        // names start at the same x as exp gain / online time.
+        leading: SizedBox(
+          width: 13,
+          child: Icon(
+            EventStyle.iconFor(item.type),
+            size: 13,
+            color: EventStyle.colorFor(item.type, context.colors),
+          ),
         ),
-        child: Row(
-          children: <Widget>[
-            // 13px slot, matching the single-digit rank column
-            // ('1.') of the other overview widgets, so character
-            // names start at the same x as exp gain / online time.
-            SizedBox(
-              width: 13,
-              child: Icon(
-                EventStyle.iconFor(item.type),
-                size: 13,
-                color: EventStyle.colorFor(item.type, context.colors),
-              ),
-            ),
-            const SizedBox(width: 2),
-            Expanded(
-              child: Text(
-                item.character ?? '',
-                maxLines: 1,
-                style: TextStyle(
-                  fontSize: AppTypography.body,
-                  height: 18 / 13,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.textPrimary,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ),
-            const SizedBox(width: 2),
-            if (MediaQuery.of(context).size.width >= 1280)
-              Text(
-                item.world ?? '',
-                style: TextStyle(
-                  fontSize: AppTypography.body,
-                  height: 18 / 13,
-                  color: context.colors.textSecondary,
-                ),
-              ),
-            if (MediaQuery.of(context).size.width >= 1280)
-              const SizedBox(width: 10),
-            if (item.isProvisional) ...<Widget>[
-              Icon(
+        title: item.character ?? '',
+        secondary: MediaQuery.of(context).size.width >= 1280
+            ? item.world ?? ''
+            : null,
+        valueLeading: item.isProvisional
+            ? Icon(
                 MdiIcons.clockOutline,
                 size: 11,
                 color: context.colors.link,
-              ),
-              const SizedBox(width: 4),
-            ],
-            Text(
-              _valueText(item),
-              style: TextStyle(
-                fontSize: AppTypography.body,
-                height: 18 / 13,
-                fontWeight: FontWeight.w600,
-                fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-                color: EventStyle.colorFor(item.type, context.colors),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
+              )
+            : null,
+        valueText: _valueText(item),
+        valueColor: EventStyle.colorFor(item.type, context.colors),
       );
 
   String get _semanticLabel {

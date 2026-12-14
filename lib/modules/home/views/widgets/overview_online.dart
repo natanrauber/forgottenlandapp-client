@@ -7,6 +7,12 @@ import '../../../../core/routes.dart';
 import '../../../shared/views/widgets/other/blinking_circle.dart';
 import '../../controllers/home_controller.dart';
 
+/// "Online now" sidebar preview: up to 25 online characters plus a
+/// "See all" footer, rendered through the design system's shared
+/// [FeaturePreview] like every other sidebar preview. It is the one
+/// preview whose body is not a tap target when it has data (rows are
+/// display-only, the footer button navigates); the empty state is
+/// the reload tap target.
 class OverviewOnline extends StatefulWidget {
   @override
   State<OverviewOnline> createState() => _OverviewOnlineState();
@@ -15,62 +21,71 @@ class OverviewOnline extends StatefulWidget {
 class _OverviewOnlineState extends State<OverviewOnline> {
   final HomeController homeCtrl = Get.find<HomeController>();
 
+  bool get _isEmpty => homeCtrl.overviewOnline.isEmpty;
+  bool get _isLoading => homeCtrl.isLoadingOverview.value;
+
   @override
   Widget build(BuildContext context) => Obx(
-        () => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            _title(),
-            const SizedBox(height: 3),
-            _body(),
-          ],
-        ),
-      );
-
-  Widget _title() => const SectionHeader(
-        title: 'Online now',
-        selectable: true,
-      );
-
-  Widget _body() => ShimmerLoading(
-        isLoading:
-            homeCtrl.overviewOnline.isEmpty && homeCtrl.isLoadingOverview.value,
-        child: ClickableContainer(
+        () => FeaturePreview(
+          title: 'Online now',
+          isLoading: _isEmpty && _isLoading,
           // Only the empty/reload state is one button node. With data,
           // no container label: rows and the See all button stay
           // individually reachable instead of being excluded behind a
           // disabled 'Online now' container (audit 2026-12-13).
-          semanticLabel: homeCtrl.overviewOnline.isEmpty &&
-                  !homeCtrl.isLoadingOverview.value
-              ? 'Reload online now'
-              : null,
-          analyticsLabel:
-              homeCtrl.overviewOnline.isEmpty ? 'sidebar_online_reload' : null,
-          height: _bodyHeight,
-          enabled: !homeCtrl.isLoadingOverview.value &&
-              homeCtrl.overviewOnline.isEmpty,
+          semanticLabel: _isEmpty && !_isLoading ? 'Reload online now' : null,
+          analyticsLabel: _isEmpty ? 'sidebar_online_reload' : null,
+          enabled: !_isLoading && _isEmpty,
           onTap: homeCtrl.getOverview,
-          alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.all(12),
-          color: context.colors.bgPaper,
-          hoverColor: context.colors.bgHover,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.iosCard),
-            border: Border.all(color: context.colors.separator),
-          ),
-          child: Builder(
-            builder: (_) {
-              if (homeCtrl.overviewOnline.isEmpty &&
-                  homeCtrl.isLoadingOverview.value) return _loading();
-              if (homeCtrl.overviewOnline.isEmpty) return _reloadButton();
-              if (homeCtrl.overviewOnline.isNotEmpty) return _listBuilder();
-              return Container();
-            },
+          bodyHeight: _bodyHeight(context),
+          bodyPadding: const EdgeInsets.all(12),
+          rowHeight: _itemHeight(context),
+          rowPadding: EdgeInsets.zero,
+          rowSpacing: 6,
+          separatorAfterLastRow: true,
+          stateChild: !_isEmpty
+              ? null
+              : _isLoading
+                  ? _loading()
+                  : _reloadButton(context),
+          rows: <FeaturePreviewRow>[
+            for (final HighscoresEntry item
+                in homeCtrl.overviewOnline.take(25))
+              _row(context, item),
+          ],
+          footer: Align(
+            alignment: Alignment.center,
+            child: _buttonSeeAll(context),
           ),
         ),
       );
 
-  Widget _reloadButton() => Center(
+  FeaturePreviewRow _row(BuildContext context, HighscoresEntry item) =>
+      FeaturePreviewRow(
+        leading: _isLoading
+            ? const SizedBox(width: 10)
+            : const Padding(
+                padding: EdgeInsets.only(bottom: 1),
+                child: BlinkingCircle(),
+              ),
+        leadingSpacing: 9,
+        title: item.name ?? '',
+        valueSpacing: 10,
+        valueWidget: BetterText(
+          '${item.world?.name ?? ''} <blue>${item.level?.toString() ?? ''}<blue>',
+          selectable: false,
+          style: TextStyle(
+            fontSize: AppTypography.body,
+            height: 18 / 13,
+            fontWeight: FontWeight.w600,
+            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
+            color: context.colors.textSecondary,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      );
+
+  Widget _reloadButton(BuildContext context) => Center(
         child: Container(
           height: 125,
           width: 125,
@@ -94,92 +109,26 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         ),
       );
 
-  Widget _listBuilder() => Column(
-        children: <Widget>[
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: homeCtrl.overviewOnline.length > 25
-                ? 25
-                : homeCtrl.overviewOnline.length,
-            itemBuilder: (_, int index) =>
-                _item(homeCtrl.overviewOnline[index]),
-          ),
-          Expanded(child: Container()),
-          _buttonSeeAll(),
-        ],
-      );
-
-  double get _scale =>
+  double _scale(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
-  double get _itemHeight => 18 * _scale;
-  double get _bodyHeight => 24 + 25 * (_itemHeight + 6) + 44;
+  double _itemHeight(BuildContext context) => 18 * _scale(context);
+  double _bodyHeight(BuildContext context) =>
+      24 + 25 * (_itemHeight(context) + 6) + 44;
 
-  Widget _item(HighscoresEntry item) => Container(
-        height: _itemHeight,
-        margin: const EdgeInsets.only(bottom: 6),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(color: context.colors.separator),
-          ),
-        ),
-        child: Row(
-          children: <Widget>[
-            if (homeCtrl.isLoadingOverview.value)
-              const SizedBox(width: 10)
-            else
-              _onlineIndicator(),
-            const SizedBox(width: 9),
-            _itemName(item),
-            const SizedBox(width: 10),
-            _itemValue(item),
-          ],
-        ),
-      );
-
-  Widget _onlineIndicator() => const Padding(
-        padding: EdgeInsets.only(bottom: 1),
-        child: BlinkingCircle(),
-      );
-
-  Widget _itemName(HighscoresEntry item) => Expanded(
-        child: Text(
-          item.name ?? '',
-          maxLines: 1,
-          style: TextStyle(
-            fontSize: AppTypography.body,
-            height: 18 / 13,
-            fontWeight: FontWeight.w600,
-            color: context.colors.textPrimary,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      );
-
-  Widget _itemValue(HighscoresEntry item) => BetterText(
-        '${item.world?.name ?? ''} <blue>${item.level?.toString() ?? ''}<blue>',
-        selectable: false,
-        style: TextStyle(
-          fontSize: AppTypography.body,
-          height: 18 / 13,
-          fontWeight: FontWeight.w600,
-          fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-          color: context.colors.textSecondary,
-          overflow: TextOverflow.ellipsis,
-        ),
-      );
-
-  Widget _buttonSeeAll() => ClickableContainer(
+  Widget _buttonSeeAll(BuildContext context) => ClickableContainer(
         onTap: () => Get.toNamed<dynamic>(Routes.online.name),
         semanticLabel: 'See all online characters',
         analyticsLabel: 'sidebar_online_see_all',
         constraints: const BoxConstraints(minHeight: 44),
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        color: context.colors.bgDefault,
+        // Raised fill inside the inset preview body (the inverse of
+        // the old bgDefault button on a bgPaper body), same outline
+        // as the other inset buttons.
+        color: context.colors.bgPaper,
         hoverColor: context.colors.bgHover,
         alignment: Alignment.center,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.iosCard),
+        decoration: context.colors.insetDecoration(
+          color: context.colors.bgPaper,
         ),
         child: Text(
           'See all',
