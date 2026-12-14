@@ -116,12 +116,15 @@ class _NewsWidgetState extends State<NewsWidget> {
         hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.iosCard),
-          border: item.date == DT.tibia.today()
-              ? Border.all(
-                  color: context.colors.primary,
-                  strokeAlign: BorderSide.strokeAlignOutside,
-                )
-              : null,
+          // Every card outlined + lifted; today's news keeps the
+          // primary highlight instead of the surface outline.
+          border: Border.all(
+            color: item.date == DT.tibia.today()
+                ? context.colors.primary
+                : context.colors.surfaceBorder,
+            strokeAlign: BorderSide.strokeAlignOutside,
+          ),
+          boxShadow: context.colors.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

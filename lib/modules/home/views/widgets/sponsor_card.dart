@@ -44,7 +44,8 @@ class _SponsorCardState extends State<SponsorCard> {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.iosCard),
-          border: Border.all(color: context.colors.separator),
+          border: Border.all(color: context.colors.surfaceBorder),
+          boxShadow: context.colors.cardShadow,
         ),
         child: Container(
           decoration: BoxDecoration(

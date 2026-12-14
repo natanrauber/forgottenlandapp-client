@@ -63,33 +63,33 @@ class _LatestEventsState extends State<LatestEvents> {
         () => ShimmerLoading(
           isLoading: homeCtrl.isLoadingLatestEvents.value &&
               homeCtrl.latestEvents.isEmpty,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.iosCard),
-            child: ClickableContainer(
-              // Same pattern as the overview widgets: one tap target for
-              // the whole body; with no data yet, tapping retries the load.
-              onTap: _onBodyTap,
-              semanticLabel: _semanticLabel,
-              analyticsLabel: 'sidebar_latest_events',
-              height: _bodyHeight,
-              alignment: homeCtrl.latestEvents.isEmpty
-                  ? Alignment.center
-                  : Alignment.topLeft,
-              color: context.colors.bgPaper,
-              hoverColor: context.colors.bgHover,
-              child: Builder(
-                builder: (_) {
-                  if (homeCtrl.latestEvents.isEmpty) return _empty();
-                  return Column(
-                    children: <Widget>[
-                      for (int i = 0;
-                          i < homeCtrl.latestEvents.length && i < 5;
-                          i++)
-                        _row(i, homeCtrl.latestEvents[i]),
-                    ],
-                  );
-                },
-              ),
+          child: ClickableContainer(
+            // Same pattern as the overview widgets: one tap target for
+            // the whole body; with no data yet, tapping retries the load.
+            onTap: _onBodyTap,
+            semanticLabel: _semanticLabel,
+            analyticsLabel: 'sidebar_latest_events',
+            height: _bodyHeight,
+            alignment: homeCtrl.latestEvents.isEmpty
+                ? Alignment.center
+                : Alignment.topLeft,
+            // Inset fill + outline, same as overview widgets.
+            color: context.colors.bgDefault,
+            hoverColor: context.colors.bgHover,
+            decoration:
+                context.colors.cardDecoration(color: context.colors.bgDefault),
+            child: Builder(
+              builder: (_) {
+                if (homeCtrl.latestEvents.isEmpty) return _empty();
+                return Column(
+                  children: <Widget>[
+                    for (int i = 0;
+                        i < homeCtrl.latestEvents.length && i < 5;
+                        i++)
+                      _row(i, homeCtrl.latestEvents[i]),
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -107,7 +107,7 @@ class _LatestEventsState extends State<LatestEvents> {
         height: _rowHeight,
         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
         decoration: BoxDecoration(
-          color: context.colors.bgPaper,
+          color: context.colors.bgDefault,
           border: index < 4 && index < homeCtrl.latestEvents.length - 1
               ? Border(
                   bottom: BorderSide(color: context.colors.separator),

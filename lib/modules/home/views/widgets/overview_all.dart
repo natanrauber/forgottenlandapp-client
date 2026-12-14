@@ -41,11 +41,7 @@ class _OverviewAllState extends State<OverviewAll> {
         child: Container(
           // width: 400,
           padding: EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: context.colors.bgPaper,
-            borderRadius: BorderRadius.circular(AppRadius.iosCard),
-            border: Border.all(color: context.colors.separator),
-          ),
+          decoration: context.colors.cardDecoration(),
           child: Column(
             children: <Widget>[
               _sinceServerSave(),

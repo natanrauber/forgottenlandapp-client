@@ -33,11 +33,8 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
         return Container(
           width: 225,
           padding: EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: context.colors.bgPaper,
-            borderRadius: BorderRadius.circular(AppRadius.iosCard),
-            border: Border.all(color: context.colors.separator),
-          ),
+          // Panel surface: visible outline + shadow off the page bg.
+          decoration: context.colors.cardDecoration(),
           child: ListView.builder(
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
@@ -60,12 +57,10 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           semanticLabel: item.shortName ?? item.name.replaceAll('\n', ' '),
           analyticsLabel:
               'sidebar_feature_${(item.shortName ?? item.name).toLowerCase().replaceAll('\n', '_').replaceAll(' ', '_')}',
-          color: context.colors.bgPaper,
+          // Inset fill contrasts with the panel's bgPaper.
+          color: context.colors.bgDefault,
           hoverColor: context.colors.bgHover,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.iosCard),
-            border: Border.all(color: context.colors.separator),
-          ),
+          decoration: context.colors.insetDecoration(),
           padding: EdgeInsets.symmetric(horizontal: 12),
           child: Row(
             children: <Widget>[

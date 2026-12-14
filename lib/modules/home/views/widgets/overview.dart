@@ -54,28 +54,30 @@ class _OverviewWidgetState extends State<OverviewWidget> {
 
   Widget _body() => ShimmerLoading(
         isLoading: widget.isLoading,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadius.iosCard),
-          child: ClickableContainer(
-            enabled: widget.isEnabled,
-            // Label carries the rows, not just the title, so the data
-            // is not excluded behind the container (audit 2026-12-13).
-            semanticLabel: _semanticLabel,
-            height: _bodyHeight,
-            onTap: widget.onTap,
-            analyticsLabel:
-                'sidebar_${widget.title.toLowerCase().replaceAll(' ', '_')}',
-            alignment: Alignment.centerLeft,
-            color: context.colors.bgPaper,
-            hoverColor: context.colors.bgHover,
-            child: Builder(
-              builder: (_) {
-                if (widget.isLoading) return _loading();
-                if (widget.list.isEmpty) return _emptyBuilder();
-                if (widget.list.isNotEmpty) return _listBuilder();
-                return Container();
-              },
-            ),
+        child: ClickableContainer(
+          enabled: widget.isEnabled,
+          // Label carries the rows, not just the title, so the data
+          // is not excluded behind the container (audit 2026-12-13).
+          semanticLabel: _semanticLabel,
+          height: _bodyHeight,
+          onTap: widget.onTap,
+          analyticsLabel:
+              'sidebar_${widget.title.toLowerCase().replaceAll(' ', '_')}',
+          alignment: Alignment.centerLeft,
+          // Inset fill + visible outline: separates from the
+          // sidebar panel (bgPaper) and from the page background
+          // when standalone. Rows use the same inset fill.
+          color: context.colors.bgDefault,
+          hoverColor: context.colors.bgHover,
+          decoration:
+              context.colors.cardDecoration(color: context.colors.bgDefault),
+          child: Builder(
+            builder: (_) {
+              if (widget.isLoading) return _loading();
+              if (widget.list.isEmpty) return _emptyBuilder();
+              if (widget.list.isNotEmpty) return _listBuilder();
+              return Container();
+            },
           ),
         ),
       );
@@ -130,7 +132,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
       height: _rowHeight,
       padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
       decoration: BoxDecoration(
-        color: context.colors.bgPaper,
+        color: context.colors.bgDefault,
         border: index < 4 && index < widget.list.length - 1
             ? Border(
                 bottom: BorderSide(color: context.colors.separator),
