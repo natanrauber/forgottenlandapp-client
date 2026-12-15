@@ -81,8 +81,11 @@ class _SplashPageState extends State<SplashPage> {
           height: 100,
           width: 100,
           padding: const EdgeInsets.all(37.5),
-          child: Center(
-            child: LoadingIndicator(color: context.colors.textPrimary),
+          child: const Center(
+            // Fixed on-dark color, not the themed textPrimary: the
+            // photo backdrop is dark in both themes (no scrim), so
+            // light theme's #1C1C1E spinner was near-invisible on it.
+            child: LoadingIndicator(color: Colors.white),
           ),
         ),
       );
