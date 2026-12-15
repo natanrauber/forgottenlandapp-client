@@ -43,7 +43,7 @@ class AppPage extends StatefulWidget {
   State<AppPage> createState() => _AppPageState();
 }
 
-class _AppPageState extends State<AppPage> {
+class _AppPageState extends State<AppPage> with RouteAware {
   AppController appCtrl = Get.find<AppController>();
   final HomeController homeCtrl = Get.find<HomeController>();
   SettingsController settingsCtrl = Get.find<SettingsController>();
@@ -64,6 +64,36 @@ class _AppPageState extends State<AppPage> {
         widget.postFrameCallback?.call();
       }
     });
+  }
+
+  PageRoute<dynamic>? _subscribedRoute;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final ModalRoute<dynamic>? route = ModalRoute.of(context);
+    if (route is PageRoute<dynamic> && route != _subscribedRoute) {
+      if (_subscribedRoute != null) {
+        appRouteObserver.unsubscribe(this);
+      }
+      _subscribedRoute = route;
+      appRouteObserver.subscribe(this, route);
+    }
+  }
+
+  @override
+  void dispose() {
+    appRouteObserver.unsubscribe(this);
+    super.dispose();
+  }
+
+  /// Back-navigation returns to this page without re-running
+  /// initState, so without this DsAnalytics.page stayed on the page
+  /// that was popped and its component events were attributed to
+  /// that wrong page. Re-logging also records the return visit.
+  @override
+  void didPopNext() {
+    if (appCtrl.visitedSplash) _logScreenEvent();
   }
 
   void _logScreenEvent() {
