@@ -28,6 +28,13 @@ class SettingsController extends Controller {
     return enabledWhenMissing;
   }
 
+  /// Whether [name] has an explicit `enabled = false` row. Unlike
+  /// [isFeatureEnabled], this is false before the features load and when
+  /// the row is missing, so callers can skip work only once the flag is
+  /// known to be off (never suppressing the initial load).
+  bool isFeatureExplicitlyDisabled(String name) =>
+      features.any((Feature e) => e.name == name && !e.enabled);
+
   Future<MyHttpResponse?> getFeatures({bool force = false}) async {
     if (isLoading.value) return null;
     if (!force && features.isNotEmpty) return null;

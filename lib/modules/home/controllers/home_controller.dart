@@ -9,6 +9,7 @@ import '../../../core/controller.dart';
 import '../../../core/routes.dart';
 import '../../../main.dart';
 import '../../events/models/event_entry.dart';
+import '../../settings/controllers/settings_controller.dart';
 
 class HomeController extends Controller {
   HomeController(this.httpClient);
@@ -77,6 +78,14 @@ class HomeController extends Controller {
   /// endpoint as the Events page (first page, all worlds/types).
   Future<void> getLatestEvents() async {
     if (isLoadingLatestEvents.value) return;
+    // The widget is hidden when the Events flag is off, so don't fetch
+    // on the 5-minute timer (or anywhere else) in that state. Only an
+    // explicit enabled=false row skips: before the features load, or
+    // with no Events row, the fetch proceeds as before.
+    if (Get.isRegistered<SettingsController>() &&
+        Get.find<SettingsController>().isFeatureExplicitlyDisabled('Events')) {
+      return;
+    }
     isLoadingLatestEvents.value = true;
     try {
       final MyHttpResponse response = await httpClient.get(
