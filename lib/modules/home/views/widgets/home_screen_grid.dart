@@ -148,6 +148,11 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
       height: buttonSize,
       width: buttonSize,
       constraints: const BoxConstraints(maxHeight: 86, maxWidth: 86),
+      // Center the 54px tile at its true size: without alignment the
+      // tight height/width propagate into the tile, stretching it
+      // over the whole button and covering the hover fill and the
+      // focus/splash tint painted behind it.
+      alignment: Alignment.center,
       // Solid fill, no translucent button background (audit).
       color: asRow && MediaQuery.of(context).size.width >= 1280
           ? context.colors.bgPaper
