@@ -66,7 +66,6 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
             children: <Widget>[
               FeatureIconTile(
                 icon: item.icon,
-                color: item.iconColor,
                 size: 30,
                 enabled: item.enabled,
               ),

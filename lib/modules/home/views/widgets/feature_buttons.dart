@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
@@ -27,7 +26,6 @@ class FeatureButtons {
         enabled: true,
         name: 'Home',
         icon: CupertinoIcons.house_fill,
-        iconColor: FeatureIconColors.home,
         onTap: () => Get.toNamed<dynamic>(Routes.home.name),
       );
 
@@ -58,7 +56,6 @@ class FeatureButtons {
         enabled: _isEnabled('Highscores'),
         name: 'Highscores',
         icon: CupertinoIcons.chart_bar_alt_fill,
-        iconColor: FeatureIconColors.highscores,
         onTap: _goToHighscoresPage,
       );
 
@@ -76,7 +73,6 @@ class FeatureButtons {
         name: 'Exp\ngained',
         shortName: 'Exp gained',
         icon: CupertinoIcons.graph_square_fill,
-        iconColor: FeatureIconColors.expGained,
         onTap: () {
           final String timeframe =
               highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
@@ -90,7 +86,6 @@ class FeatureButtons {
         name: 'Rook\nMaster',
         shortName: 'Rook Master',
         icon: CupertinoIcons.star_fill,
-        iconColor: FeatureIconColors.rookMaster,
         onTap: () =>
             Get.toNamed<dynamic>('${Routes.highscores.name}/rookmaster'),
       );
@@ -100,7 +95,6 @@ class FeatureButtons {
         name: 'Online\ntime',
         shortName: 'Online time',
         icon: CupertinoIcons.clock_fill,
-        iconColor: FeatureIconColors.onlineTime,
         onTap: () {
           final String timeframe =
               highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
@@ -115,7 +109,6 @@ class FeatureButtons {
             settingsCtrl.isFeatureEnabled('Events', enabledWhenMissing: true),
         name: 'Events',
         icon: CupertinoIcons.bell_fill,
-        iconColor: FeatureIconColors.events,
         onTap: () => Get.toNamed<dynamic>(Routes.events.name),
       );
 
@@ -124,7 +117,6 @@ class FeatureButtons {
         name: 'Who is\nonline',
         shortName: 'Online',
         icon: CupertinoIcons.person_2_fill,
-        iconColor: FeatureIconColors.online,
         onTap: () => Get.toNamed<dynamic>(Routes.online.name),
       );
 
@@ -132,7 +124,6 @@ class FeatureButtons {
         enabled: _isEnabled('Characters'),
         name: 'Characters',
         icon: CupertinoIcons.person_fill,
-        iconColor: FeatureIconColors.characters,
         onTap: () => Get.toNamed<dynamic>(Routes.character.name),
       );
 
@@ -141,7 +132,6 @@ class FeatureButtons {
         name: 'Char\nBazaar',
         shortName: 'Bazaar',
         icon: CupertinoIcons.cart_fill,
-        iconColor: FeatureIconColors.bazaar,
         onTap: () => Get.toNamed<dynamic>(Routes.bazaar.name),
       );
 
@@ -149,7 +139,6 @@ class FeatureButtons {
         enabled: _isEnabled('Books'),
         name: 'Books',
         icon: CupertinoIcons.book_fill,
-        iconColor: FeatureIconColors.books,
         onTap: () => Get.toNamed<dynamic>(Routes.books.name),
       );
 
@@ -158,7 +147,6 @@ class FeatureButtons {
         name: 'NPCs\ntranscripts',
         shortName: 'Transcripts',
         icon: CupertinoIcons.doc_text_fill,
-        iconColor: FeatureIconColors.npcs,
         onTap: () => Get.toNamed<dynamic>(Routes.npcs.name),
       );
 
@@ -166,7 +154,6 @@ class FeatureButtons {
         enabled: _isEnabled('Creatures'),
         name: 'Creatures',
         icon: CupertinoIcons.paw_solid,
-        iconColor: FeatureIconColors.creatures,
         onTap: () => Get.toNamed<dynamic>(Routes.creatures.name),
       );
 
@@ -175,7 +162,6 @@ class FeatureButtons {
         name: 'About\nFL',
         shortName: 'About FL',
         icon: CupertinoIcons.shield_fill,
-        iconColor: FeatureIconColors.about,
         onTap: () => Get.toNamed<dynamic>(Routes.guild.name),
       );
 }
