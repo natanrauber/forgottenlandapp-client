@@ -12,8 +12,8 @@ dependencies:
     sdk: flutter
   flutter_web_plugins:
     sdk: flutter
-  # Design system master: unified accent palette across light/dark
-  # themes (only backgrounds/text/separators differ), DS PR #41.
+  # Design system master: exact pre-DS master accent palette in
+  # light/dark themes (only backgrounds/text/separators differ).
   forgottenlandapp_designsystem:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-designsystem"
