@@ -160,7 +160,6 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
       ),
       child: FeatureIconTile(
         icon: item.icon,
-        color: item.iconColor,
         size: 54,
         enabled: item.enabled,
       ),
