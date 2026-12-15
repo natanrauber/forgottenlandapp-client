@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:forgottenlandapp_adapters/adapters.dart';
 import 'package:forgottenlandapp_models/models.dart';
 
 import 'package:forgottenland/modules/npcs/controllers/npcs_controller.dart';
@@ -62,12 +63,45 @@ void main() {
     });
     // Must not throw: the row's spinner has to clear and retries must stay
     // possible even when the asset cannot be loaded.
-    await ctrl.getTranscripts(npc);
+    final MyHttpResponse? result = await ctrl.getTranscripts(npc);
     expect(ctrl.isLoadingNpc.value, isFalse);
     expect(npc.transcripts, isNull);
-    expect(ctrl.response.error, isTrue);
+    expect(result, isNotNull);
+    expect(result!.error, isTrue);
+    // Issue #18: the failure is reported to the caller only. It must not
+    // land in the shared list response, which the page treats as "the
+    // whole list failed to load" and blanks the page for.
+    expect(ctrl.response.error, isFalse);
     // A retry after the failure must run again instead of returning early.
     await ctrl.getTranscripts(npc);
     expect(ctrl.isLoadingNpc.value, isFalse);
+  });
+
+  test('failed transcript load keeps the loaded list and Try again works',
+      () async {
+    final NpcsController ctrl = NpcsController();
+    final MyHttpResponse? listResult = await ctrl.getAll();
+    expect(listResult, isNotNull);
+    expect(listResult!.error, isFalse);
+    expect(ctrl.npcs.length, 22);
+
+    final NPC missing = NPC.fromJson(<String, dynamic>{
+      'path': 'data/npcs/text/Rookgaard/Nonexistent.txt',
+    });
+    final MyHttpResponse? result = await ctrl.getTranscripts(missing);
+    expect(result, isNotNull);
+    expect(result!.error, isTrue);
+    // The list page state is untouched by the transcript failure.
+    expect(ctrl.response.error, isFalse);
+    expect(ctrl.npcs.length, 22);
+
+    // Even with a stale list error, "Try again" (getAll with the list
+    // already loaded) must clear it instead of returning early forever.
+    ctrl.response = MyHttpResponse(statusCode: 500);
+    final MyHttpResponse? retry = await ctrl.getAll();
+    expect(retry, isNotNull);
+    expect(retry!.error, isFalse);
+    expect(ctrl.response.error, isFalse);
+    expect(ctrl.npcs.length, 22);
   });
 }
