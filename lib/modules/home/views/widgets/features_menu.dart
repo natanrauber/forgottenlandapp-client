@@ -26,7 +26,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
       ];
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => Obx(() => Container(
         height: (_allButtons.length * 55) - 10 + 24,
         width: 225,
         padding: EdgeInsets.all(12),
@@ -40,7 +40,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           itemCount: _allButtons.length,
           itemBuilder: _itemBuilder,
         ),
-      );
+      ));
 
   Widget _itemBuilder(_, int index) {
     GridButtonModel item = _allButtons[index];

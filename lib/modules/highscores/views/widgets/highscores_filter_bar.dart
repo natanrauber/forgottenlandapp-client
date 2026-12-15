@@ -7,7 +7,6 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../shared/controllers/worlds_controller.dart';
-import '../../../../utils/utils.dart';
 import '../../controllers/highscores_controller.dart';
 
 class HighscoresFilterBar extends StatefulWidget {

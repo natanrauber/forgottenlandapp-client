@@ -14,6 +14,7 @@ import '../../main.dart';
 import '../bazaar/controllers/bazaar_controller.dart';
 import '../books/controllers/books_controller.dart';
 import '../creatures/controllers/creature_controller.dart';
+import '../events/controllers/events_controller.dart';
 import '../live_streams/controllers/live_streams_controller.dart';
 import '../npcs/controllers/npcs_controller.dart';
 import '../settings/controllers/settings_controller.dart';
@@ -42,6 +43,7 @@ class AppBinding implements Bindings {
     Get.put(LiveStreamsController(_httpClient));
     Get.put(BooksController());
     Get.put(NpcsController());
+    Get.put(EventsController(_httpClient));
   }
 }
 

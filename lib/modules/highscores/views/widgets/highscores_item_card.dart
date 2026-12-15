@@ -5,7 +5,6 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
-import '../../../../utils/utils.dart';
 import '../../../character/controllers/character_controller.dart';
 import '../../../user/controllers/user_controller.dart';
 import '../../controllers/highscores_controller.dart';

@@ -25,13 +25,13 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   final double crossAxisSpacing = 12;
 
   @override
-  Widget build(BuildContext context) => Builder(
+  Widget build(BuildContext context) => Obx(() => Builder(
         builder: (_) {
           if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
           if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
           return _gridNarrow();
         },
-      );
+      ));
 
   Widget _gridWide() => _grid(
         list: _highscoresButtons + _otherButtons + _libraryButtons,

@@ -4,6 +4,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -38,6 +39,10 @@ Future<void> _initializeFirebase() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   customPrint('Firebase projectId: ${DefaultFirebaseOptions.currentPlatform.projectId}');
   await FirebaseAnalytics.instance.logAppOpen();
+  DsAnalytics.configure(
+    (String name, Map<String, Object> parameters) =>
+        FirebaseAnalytics.instance.logEvent(name: name, parameters: parameters),
+  );
 
   // Pass all uncaught "fatal" errors from the framework to Crashlytics
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;

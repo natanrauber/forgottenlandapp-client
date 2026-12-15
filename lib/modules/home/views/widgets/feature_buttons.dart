@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../../../core/routes.dart';
 import '../../../highscores/highscores.dart';
 import '../../../settings/controllers/settings_controller.dart';
-import '../../../settings/models/feature_model.dart';
 import 'grid_button_model.dart';
 
 class FeatureButtons {
@@ -17,8 +16,11 @@ class FeatureButtons {
   final HighscoresController highscoresCtrl;
   final SettingsController settingsCtrl;
 
-  bool _isEnabled(String name) =>
-      settingsCtrl.features.firstWhereOrNull((Feature e) => e.name == name)?.enabled ?? false;
+  bool _isEnabled(String name) => settingsCtrl.isFeatureEnabled(name);
+
+  // Events ships enabled until its flag row is inserted; flipping the
+  // row to false disables menu, page and widget.
+  bool get _eventsEnabled => settingsCtrl.isFeatureEnabled('Events', enabledWhenMissing: true);
 
   GridButtonModel get home => GridButtonModel(
         enabled: true,
@@ -35,6 +37,7 @@ class FeatureButtons {
       ];
 
   List<GridButtonModel> get other => <GridButtonModel>[
+        _events(),
         _onlineCharacters(),
         _characters(),
         _bazaar(),
@@ -96,6 +99,13 @@ class FeatureButtons {
           final String timeframe = highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
           return Get.toNamed<dynamic>('${Routes.highscores.name}/onlinetime/$timeframe');
         },
+      );
+
+  GridButtonModel _events() => GridButtonModel(
+        enabled: _eventsEnabled,
+        name: 'Events',
+        icon: CupertinoIcons.bell_fill,
+        onTap: () => Get.toNamed<dynamic>(Routes.events.name),
       );
 
   GridButtonModel _onlineCharacters() => GridButtonModel(
