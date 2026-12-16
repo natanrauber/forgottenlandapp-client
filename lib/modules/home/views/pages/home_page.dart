@@ -22,13 +22,13 @@ class _HomePageState extends State<HomePage> {
       settingsCtrl.isFeatureEnabled('Events', enabledWhenMissing: true);
 
   Future<void> _loadHomeData() async {
-    homeCtrl.getLatestEvents();
+    homeCtrl.getOverview();
     await homeCtrl.getNews();
     homeCtrl.runTimer();
   }
 
   Future<void> _refreshHomeData() async {
-    homeCtrl.getLatestEvents();
+    homeCtrl.getOverview();
     await homeCtrl.getNews();
   }
 

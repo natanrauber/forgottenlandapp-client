@@ -40,7 +40,7 @@ class _LatestEventsState extends State<LatestEvents> {
     // triggers the load.
     if (homeCtrl.latestEvents.isEmpty) {
       WidgetsBinding.instance
-          .addPostFrameCallback((_) => homeCtrl.getLatestEvents());
+          .addPostFrameCallback((_) => homeCtrl.getOverview());
     }
   }
 
@@ -53,7 +53,7 @@ class _LatestEventsState extends State<LatestEvents> {
         headerSelectable: false,
         onHeaderTap: _openEvents,
         headerTrailing: const EventsInfoButton(size: 15),
-        isLoading: homeCtrl.isLoadingLatestEvents.value &&
+        isLoading: homeCtrl.isLoadingOverview.value &&
             homeCtrl.latestEvents.isEmpty,
         // Same pattern as the overview widgets: one tap target for
         // the whole body; with no data yet, tapping retries the load.
@@ -111,7 +111,7 @@ class _LatestEventsState extends State<LatestEvents> {
 
   String get _semanticLabel {
     if (homeCtrl.latestEvents.isEmpty) {
-      return homeCtrl.isLoadingLatestEvents.value
+      return homeCtrl.isLoadingOverview.value
           ? 'Latest events, loading'
           : 'Latest events, reload';
     }
@@ -133,7 +133,7 @@ class _LatestEventsState extends State<LatestEvents> {
 
   void _onBodyTap() {
     if (homeCtrl.latestEvents.isEmpty) {
-      homeCtrl.getLatestEvents();
+      homeCtrl.getOverview();
       return;
     }
     _openEvents();
@@ -143,7 +143,7 @@ class _LatestEventsState extends State<LatestEvents> {
     // The sidebar also shows on the events page itself; there, tapping
     // the preview just refreshes the widget instead of stacking /events.
     if (Get.currentRoute == Routes.events.name) {
-      homeCtrl.getLatestEvents();
+      homeCtrl.getOverview();
       return;
     }
     Get.toNamed<dynamic>(Routes.events.name);
