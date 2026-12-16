@@ -31,10 +31,13 @@ class HomeController extends Controller {
 
   Future<MyHttpResponse> getNews({bool showLoading = true}) async {
     if (showLoading) isLoading.value = true;
-    final MyHttpResponse response = await httpClient.get('${env[EnvVar.pathTibiaDataApi]}/news/latest');
+    final MyHttpResponse response =
+        await httpClient.get('${env[EnvVar.pathTibiaDataApi]}/news/latest');
 
     if (response.success) {
-      news.value = (response.dataAsMap['news'] as List<dynamic>).map((dynamic e) => News.fromJson(e)).toList();
+      news.value = (response.dataAsMap['news'] as List<dynamic>)
+          .map((dynamic e) => News.fromJson(e))
+          .toList();
     }
 
     isLoading.value = false;
@@ -56,18 +59,35 @@ class HomeController extends Controller {
   }
 
   Future<MyHttpResponse> _fetchOverview() async {
-    final MyHttpResponse response = await httpClient.get('${env[EnvVar.pathForgottenLandApi]}/highscores/overview');
+    final MyHttpResponse response = await httpClient
+        .get('${env[EnvVar.pathForgottenLandApi]}/highscores/overview');
 
     if (response.success) {
       final Overview overview = Overview.fromJson(
-        (response.dataAsMap['data'] as Map<String, dynamic>?) ?? <String, dynamic>{},
+        (response.dataAsMap['data'] as Map<String, dynamic>?) ??
+            <String, dynamic>{},
       );
       overviewExpgain.value = overview.experiencegained.toList();
-      overviewOnlinetime.value =
-          overview.onlinetime.map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e)).toList();
+      overviewOnlinetime.value = overview.onlinetime
+          .map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e))
+          .toList();
       overviewRookmaster.value = overview.rookmaster.toList();
       overviewExperience.value = overview.experience.toList();
-      overviewOnline.value = overview.online.map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e)).toList();
+      overviewOnline.value = overview.online
+          .map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e))
+          .toList();
+      // Latest events ride along with the overview (top 5); the full
+      // list is only fetched when the Events page opens. Fallback to the
+      // separate endpoint only against an older API without `events`.
+      final Map<String, dynamic> data =
+          (response.dataAsMap['data'] as Map<String, dynamic>?) ??
+              <String, dynamic>{};
+      if (data.containsKey('events')) {
+        latestEvents.value =
+            overview.events.map(EventEntry.fromJson).take(5).toList();
+      } else {
+        getLatestEvents();
+      }
     }
 
     return response;
@@ -84,7 +104,11 @@ class HomeController extends Controller {
       );
       if (response.success && response.dataAsMap['data'] is List<dynamic>) {
         final List<dynamic> rows = response.dataAsMap['data'] as List<dynamic>;
-        latestEvents.value = rows.whereType<Map<String, dynamic>>().map(EventEntry.fromJson).take(5).toList();
+        latestEvents.value = rows
+            .whereType<Map<String, dynamic>>()
+            .map(EventEntry.fromJson)
+            .take(5)
+            .toList();
       }
     } catch (e) {
       customPrint(e, color: PrintColor.red);
@@ -97,9 +121,7 @@ class HomeController extends Controller {
       timerOverview = Timer.periodic(
         const Duration(minutes: 5),
         (_) {
-          // Today's events are provisional and update hourly; refreshing
-          // them with the overview keeps the widget from going stale.
-          getLatestEvents();
+          // Latest events refresh with the overview.
           if (isLoadingOverview.value) return;
           getOverview();
         },
