@@ -19,12 +19,12 @@ import '../../controllers/home_controller.dart';
 /// the other previews, the whole body is one tap target opening the
 /// full feed; rows do not open the character. Today's provisional
 /// rows carry a clock icon.
-class LatestEvents extends StatefulWidget {
+class OverviewEvents extends StatefulWidget {
   @override
-  State<LatestEvents> createState() => _LatestEventsState();
+  State<OverviewEvents> createState() => _OverviewEventsState();
 }
 
-class _LatestEventsState extends State<LatestEvents> {
+class _OverviewEventsState extends State<OverviewEvents> {
   final HomeController homeCtrl = Get.find<HomeController>();
   final SettingsController settingsCtrl = Get.find<SettingsController>();
 

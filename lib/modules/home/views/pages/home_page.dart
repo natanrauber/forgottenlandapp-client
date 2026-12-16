@@ -71,7 +71,7 @@ class _HomePageState extends State<HomePage> {
                 OverviewOnlinetime(),
                 if (_eventsEnabled) ...<Widget>[
                   const SizedBox(height: 16, width: 16),
-                  LatestEvents(),
+                  OverviewEvents(),
                 ],
                 const SizedBox(height: 16, width: 16),
                 OverviewRookmaster(),
@@ -91,7 +91,7 @@ class _HomePageState extends State<HomePage> {
           OverviewOnlinetime(),
           if (_eventsEnabled) ...<Widget>[
             const SizedBox(height: 16, width: 16),
-            LatestEvents(),
+            OverviewEvents(),
           ],
           const SizedBox(height: 16, width: 16),
           NewsWidget(),

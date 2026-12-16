@@ -51,7 +51,7 @@ class _OverviewAllState extends State<OverviewAll> {
               OverviewOnlinetime(),
               if (_eventsEnabled) ...<Widget>[
                 const SizedBox(height: 20),
-                LatestEvents(),
+                OverviewEvents(),
               ],
               const SizedBox(height: 20),
               OverviewRookmaster(),
