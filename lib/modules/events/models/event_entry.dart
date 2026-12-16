@@ -116,13 +116,19 @@ class EventEntry {
     return '$level · $exp';
   }
 
-  /// Provisional while the Tibia day is still in progress: today's rows are
-  /// recomputed hourly from the net movement so far and only become final
-  /// at server save. There is no provisional flag in the API, so it is
+  /// Provisional while the Tibia day is still in progress: today's level
+  /// rows are recomputed hourly from the net movement so far and only
+  /// become final at server save. An enriched death (real death_time,
+  /// not the sentinel placeholder) is irreversible, so it is never
+  /// provisional. There is no provisional flag in the API, so it is
   /// inferred from the date — the current Tibia day (Germany time minus
   /// 10h, the same DT.tibia the ETL dates rows with).
-  bool get isProvisional => date == DT.tibia.today();
+  bool get isProvisional =>
+      date == DT.tibia.today() &&
+      !(type == 'death' &&
+          deathTime != null &&
+          !deathTime!.startsWith('${date}T00:00:00'));
 
-  /// "Today" for provisional rows, the raw date for finalized ones.
-  String get displayDate => isProvisional ? 'Today' : date ?? '';
+  /// "Today" for today's rows, the raw date for older ones.
+  String get displayDate => date == DT.tibia.today() ? 'Today' : date ?? '';
 }
