@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
@@ -139,47 +140,17 @@ extension _EventsSearch on _EventsFilterBarState {
     return 80;
   }
 
-  Widget _searchButton() => ClickableContainer(
-        onTap: _search,
-        height: 48,
-        constraints: BoxConstraints(minWidth: _buttonWidth),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgDefault,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        child: Text(
-          'Search',
-          style: TextStyle(
-            color: eventsCtrl.isLoading.value
-                ? AppColors.textSecondary
-                : AppColors.primary,
-          ),
-        ),
-      );
+  Widget _searchButton() => FilterActionButton(
+      label: 'Search',
+      onTap: _search,
+      width: _buttonWidth,
+      isLoading: eventsCtrl.isLoading.value);
 
-  Widget _clearButton() => ClickableContainer(
-        onTap: eventsCtrl.isLoading.value ? null : _clearFilters,
-        height: 48,
-        constraints: BoxConstraints(minWidth: _buttonWidth),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        child: Text(
-          'Clear',
-          style: TextStyle(
-            color: eventsCtrl.isLoading.value
-                ? AppColors.textSecondary
-                : AppColors.primary,
-          ),
-        ),
-      );
+  Widget _clearButton() => FilterActionButton(
+      label: 'Clear',
+      onTap: eventsCtrl.isLoading.value ? null : _clearFilters,
+      width: _buttonWidth,
+      isLoading: eventsCtrl.isLoading.value);
 
   void _clearFilters() {
     DsAnalytics.componentTap('button', 'events_clear_filters');
