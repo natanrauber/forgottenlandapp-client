@@ -18,68 +18,85 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
     settingsCtrl: Get.find<SettingsController>(),
   );
 
-  List<GridButtonModel> get _allButtons => <GridButtonModel>[
-        _featureButtons.home,
-        ..._featureButtons.highscores,
-        ..._featureButtons.other,
-        ..._featureButtons.library,
+  // Same categories as the mobile home grid.
+  List<(String?, List<GridButtonModel>)> get _sections =>
+      <(String?, List<GridButtonModel>)>[
+        (null, <GridButtonModel>[_featureButtons.home]),
+        ('Highscores', _featureButtons.highscores),
+        ('Other', _featureButtons.other),
+        ('Library', _featureButtons.library),
       ];
 
   @override
   Widget build(BuildContext context) => Obx(() => Container(
-        height: (_allButtons.length * 55) - 10 + 24,
         width: 225,
         padding: EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: AppColors.bgDefault,
           borderRadius: BorderRadius.circular(6),
         ),
-        child: ListView.builder(
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemCount: _allButtons.length,
-          itemBuilder: _itemBuilder,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            for (int i = 0; i < _sections.length; i++) ...<Widget>[
+              if (i != 0) SizedBox(height: 16),
+              _section(_sections[i]),
+            ],
+          ],
         ),
       ));
 
-  Widget _itemBuilder(_, int index) {
-    GridButtonModel item = _allButtons[index];
-
-    return Column(
-      children: <Widget>[
-        if (index != 0) SizedBox(height: 10, width: 10),
-        ClickableContainer(
-          height: 45,
-          enabled: item.enabled,
-          onTap: item.onTap,
-          color: AppColors.bgPaper,
-          hoverColor: AppColors.bgHover,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
-          ),
-          padding: EdgeInsets.symmetric(horizontal: 12),
-          child: Row(
-            children: <Widget>[
-              Icon(
-                item.icon,
-                size: 26 + item.resizeBy,
-                color: item.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
+  Widget _section((String?, List<GridButtonModel>) section) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (section.$1 != null) ...<Widget>[
+            Padding(
+              padding: const EdgeInsets.only(left: 3),
+              child: SelectableText(
+                section.$1!,
+                style: TextStyle(fontSize: 13, height: 22 / 13),
               ),
-              SizedBox(width: 12),
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  item.shortName ?? item.name,
-                  style: TextStyle(
-                    height: 1,
-                    fontSize: 13,
-                  ),
+            ),
+            const SizedBox(height: 3),
+          ],
+          for (int i = 0; i < section.$2.length; i++) ...<Widget>[
+            if (i != 0) SizedBox(height: 10),
+            _button(section.$2[i]),
+          ],
+        ],
+      );
+
+  Widget _button(GridButtonModel item) => ClickableContainer(
+        height: 45,
+        enabled: item.enabled,
+        onTap: item.onTap,
+        color: AppColors.bgPaper,
+        hoverColor: AppColors.bgHover,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(5),
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 12),
+        child: Row(
+          children: <Widget>[
+            Icon(
+              item.icon,
+              size: 26 + item.resizeBy,
+              color: item.enabled
+                  ? AppColors.primary
+                  : AppColors.textSecondary.withValues(alpha: 0.5),
+            ),
+            SizedBox(width: 12),
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                item.shortName ?? item.name,
+                style: TextStyle(
+                  height: 1,
+                  fontSize: 13,
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
-    );
-  }
+      );
 }
