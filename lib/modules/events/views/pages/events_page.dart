@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
 import '../../../character/controllers/character_controller.dart';
 import '../../../shared/views/widgets/other/app_page.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import '../../controllers/events_controller.dart';
 import '../widgets/event_item_card.dart';
 import '../widgets/events_filter_bar.dart';
@@ -40,7 +40,8 @@ class _EventsPageState extends State<EventsPage> {
       postFrameCallback: _postFrameCallback,
       onRefresh: _loadEvents,
       onNotification: _onScrollNotification,
-      padding: wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      padding:
+          wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
       topWidget: wide ? EventsFilterBar() : null,
       body: Column(
         children: <Widget>[
@@ -49,7 +50,9 @@ class _EventsPageState extends State<EventsPage> {
           if (!wide) const SizedBox(height: 5),
 
           Padding(
-            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 16),
+            padding: wide
+                ? EdgeInsets.zero
+                : const EdgeInsets.symmetric(horizontal: 16),
             child: _body(),
           ),
         ],
@@ -89,7 +92,8 @@ class _EventsPageState extends State<EventsPage> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: listLength + 1,
-      itemBuilder: (BuildContext context, int index) => _itemBuilder(context, index, listLength),
+      itemBuilder: (BuildContext context, int index) =>
+          _itemBuilder(context, index, listLength),
     );
   }
 
@@ -111,30 +115,12 @@ class _EventsPageState extends State<EventsPage> {
     );
   }
 
-  Widget _loading() => Center(
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(37.5),
-          child: Center(
-            child: LoadingIndicator(),
-          ),
-        ),
-      );
+  Widget _loading() => const PageLoading();
 
   Widget _reloadButton() {
-    if (eventsCtrl.pageCtrl.value >= 20) return Container(height: 100);
-    if (eventsCtrl.loadedAll.value) return Container(height: 100);
-
-    return IconButton(
-        tooltip: 'Reload',
-        constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
-        onPressed: () => _loadEvents(newPage: true),
-        icon: Icon(
-          Icons.refresh,
-          size: 40,
-          color: context.colors.textSecondary,
-        ),
-      );
+    if (eventsCtrl.pageCtrl.value >= 20 || eventsCtrl.loadedAll.value) {
+      return Container(height: 100);
+    }
+    return PageReloadButton(onPressed: () => _loadEvents(newPage: true));
   }
 }
