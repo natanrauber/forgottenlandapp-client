@@ -17,7 +17,7 @@ dependencies:
   forgottenlandapp_designsystem:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-designsystem"
-      ref: master
+      ref: redesign
   forgottenlandapp_models:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-models"
