@@ -3,6 +3,7 @@ set -euo pipefail
 
 # Vercel restores node_modules between builds of a branch, so the Flutter SDK
 # and pub cache live there instead of being downloaded on every build.
+# Cache is per branch: each branch warms on its first build with this script.
 version=3.27.0
 cache="$PWD/node_modules/.cache"
 flutter="$cache/flutter-$version"
