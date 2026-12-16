@@ -57,7 +57,7 @@ class _OverviewEventsState extends State<OverviewEvents> {
       leading: Icon(style.icon, size: 14, color: style.color),
       name: item.character ?? '',
       world: item.world,
-      value: item.type == 'death' ? 'Death' : item.compactAmountText,
+      value: item.type == 'death' ? 'Death' : item.levelAmountText,
       valueColor: style.color,
       trailing: item.isProvisional
           ? const Icon(Icons.schedule, size: 11, color: AppColors.blue)
