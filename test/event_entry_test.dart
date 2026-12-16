@@ -5,22 +5,29 @@ import 'package:forgottenlandapp_utils/utils.dart';
 void main() {
   final String today = DT.tibia.today();
 
-  test('enriched death today is not provisional (no in-progress clock)', () {
-    final EventEntry death = EventEntry(
+  test('deaths today are never provisional (no in-progress clock)', () {
+    // Enriched death (real death_time).
+    final EventEntry enriched = EventEntry(
       type: 'death',
       date: today,
       deathTime: '${today}T19:35:09.000Z',
     );
-    expect(death.isProvisional, isFalse);
-    expect(death.displayDate, 'Today');
+    expect(enriched.isProvisional, isFalse);
+    expect(enriched.displayDate, 'Today');
+
+    // Placeholder death (sentinel death_time, enrichment pending): the
+    // detected death already persists, so no clock either.
+    final EventEntry placeholder = EventEntry(
+      type: 'death',
+      date: today,
+      deathTime: '${today}T00:00:00Z',
+    );
+    expect(placeholder.isProvisional, isFalse);
+    expect(placeholder.displayDate, 'Today');
   });
 
-  test('placeholder death and level rows today stay provisional', () {
-    expect(
-      EventEntry(type: 'death', date: today, deathTime: '${today}T00:00:00Z')
-          .isProvisional,
-      isTrue,
-    );
+  test('level rows today stay provisional (in-progress clock)', () {
+    expect(EventEntry(type: 'advancement', date: today).isProvisional, isTrue);
     expect(EventEntry(type: 'regression', date: today).isProvisional, isTrue);
   });
 }

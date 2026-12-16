@@ -39,10 +39,12 @@ class EventsInfoButton extends StatelessWidget {
             style: TextStyle(color: AppColors.bgDefault)),
         content: const SingleChildScrollView(
           child: SelectableText(
-            "Today's events update hourly. They show the net movement so "
-            'far today and are provisional — marked "Today" with a clock '
-            '— so they can still change or disappear until server save '
-            'finalizes the day. Previous days are final.\n\n'
+            "Today's level events update hourly. They show the net "
+            'movement so far today and are provisional — marked "Today" '
+            'with a clock — so they can still change or disappear until '
+            'server save finalizes the day. Deaths are final once '
+            'detected, so they show "Today" without a clock. Previous '
+            'days are final.\n\n'
             'Events are the net movement of level 30+ Rookgaard '
             'characters, computed by comparing experience snapshots. '
             'A level up entry (at most one per character per day) shows '
@@ -51,9 +53,8 @@ class EventsInfoButton extends StatelessWidget {
             'experience lost.\n\n'
             'Below the level down entries come the deaths, with their '
             'details but no level or experience amounts. Each death '
-            'in a day gets its own entry. Dying and advancing back on the same day may show '
-            'as a death or as nothing at all, depending on the current '
-            'experience.\n\n'
+            'in a day gets its own entry. Dying and advancing back on '
+            'the same day still shows as a death.\n\n'
             'Death entries show the killer, assists and reason from the '
             'character page when available; that can lag behind the event '
             'itself, and older deaths may not have them.',

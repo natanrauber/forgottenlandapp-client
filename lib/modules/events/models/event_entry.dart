@@ -118,16 +118,15 @@ class EventEntry {
 
   /// Provisional while the Tibia day is still in progress: today's level
   /// rows are recomputed hourly from the net movement so far and only
-  /// become final at server save. An enriched death (real death_time,
-  /// not the sentinel placeholder) is irreversible, so it is never
-  /// provisional. There is no provisional flag in the API, so it is
+  /// become final at server save, so they carry the in-progress clock.
+  /// A detected death is never lost — the row persists even if the
+  /// player recovers the level (only killer/reason enrichment may still
+  /// be pending on a placeholder) — so deaths are never provisional and
+  /// never show the clock, though today's still read "Today" via
+  /// displayDate. There is no provisional flag in the API, so it is
   /// inferred from the date — the current Tibia day (Germany time minus
   /// 10h, the same DT.tibia the ETL dates rows with).
-  bool get isProvisional =>
-      date == DT.tibia.today() &&
-      !(type == 'death' &&
-          deathTime != null &&
-          !deathTime!.startsWith('${date}T00:00:00'));
+  bool get isProvisional => date == DT.tibia.today() && type != 'death';
 
   /// "Today" for today's rows, the raw date for older ones.
   String get displayDate => date == DT.tibia.today() ? 'Today' : date ?? '';
