@@ -103,7 +103,15 @@ class EventItemCard extends StatelessWidget {
                     fontSize: 13, height: 20 / 13, color: AppColors.primary)),
           ),
           _row(
-            _secondary('${item.world ?? ''} · ${item.displayDate}'),
+            Row(children: <Widget>[
+              Flexible(
+                  child:
+                      _secondary('${item.world ?? ''} · ${item.displayDate}')),
+              if (item.isProvisional) ...<Widget>[
+                const SizedBox(width: 4),
+                const Icon(Icons.schedule, size: 12, color: AppColors.blue),
+              ],
+            ]),
             _amount(item.levelAmountText),
           ),
           _row(
@@ -113,13 +121,6 @@ class EventItemCard extends StatelessWidget {
                       fontSize: 12, height: 18 / 12, color: _style.color)),
               if (!_isDeath && item.levelChange.trim() != '→')
                 _secondary('  ${item.levelChange}'),
-              if (item.isProvisional) ...<Widget>[
-                const SizedBox(width: 6),
-                const Icon(Icons.schedule, size: 12, color: AppColors.blue),
-                const Text(' In progress',
-                    style: TextStyle(
-                        fontSize: 11, height: 18 / 11, color: AppColors.blue)),
-              ],
             ]),
             _amount(item.expAmountText),
           ),
