@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
@@ -282,51 +283,17 @@ class _OnlineFiltersState extends State<OnlineFilters> {
     onlineCtrl.filterList();
   }
 
-  Widget _searchButton() => ClickableContainer(
-        onTap: _search,
-        semanticLabel: 'Search',
-        analyticsLabel: 'online_search',
-        height: 48,
-        constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        color: context.colors.bgPaper,
-        hoverColor: context.colors.bgDefault,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.iosCard),
-        ),
-        child: Text(
-          'Search',
-          style: TextStyle(
-            color: onlineCtrl.isLoading.value
-                ? context.colors.textSecondary
-                : context.colors.primary,
-          ),
-        ),
-      );
+  Widget _searchButton() => FilterActionButton(
+      label: 'Search',
+      onTap: _search,
+      width: (_dropdownWidth - 10) / 2,
+      isLoading: onlineCtrl.isLoading.value);
 
-  Widget _clearButton() => ClickableContainer(
-        semanticLabel: 'Clear filters',
-        analyticsLabel: 'online_clear_filters',
-        onTap: onlineCtrl.isLoading.value ? null : _clearFilters,
-        height: 48,
-        constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        color: context.colors.bgPaper,
-        hoverColor: context.colors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.iosCard),
-        ),
-        child: Text(
-          'Clear',
-          style: TextStyle(
-            color: onlineCtrl.isLoading.value
-                ? context.colors.textSecondary
-                : context.colors.primary,
-          ),
-        ),
-      );
+  Widget _clearButton() => FilterActionButton(
+      label: 'Clear',
+      onTap: onlineCtrl.isLoading.value ? null : _clearFilters,
+      width: (_dropdownWidth - 10) / 2,
+      isLoading: onlineCtrl.isLoading.value);
 
   void _clearFilters() {
     onlineCtrl.world.value = World(name: 'All');
