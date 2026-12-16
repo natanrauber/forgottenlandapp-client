@@ -28,12 +28,8 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   Widget build(BuildContext context) => Obx(
         () => FilterBar(
           useThemedBackground: true,
-          // Category is the primary switch: a scrollable segmented
-          // control (11 categories, intrinsic widths). Timeframe and
-          // the world filters stay dropdowns (long/many options, icons
-          // in the popup). Shell/widths: DS FilterBar/FilterBarMetrics.
-          header: _categorySegmented(),
           fields: <Widget>[
+            _category(),
             _timeframe(),
             _world(),
             _battleyeType(),
@@ -76,21 +72,13 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         ),
       );
 
-  Widget _categorySegmented() => AppSegmentedControl<String>(
-        semanticLabel: 'Highscore category',
-        analyticsLabel: 'highscores_category',
-        isScrollable: true,
-        enabled: !highscoresCtrl.isLoading.value,
-        selected: highscoresCtrl.category.value,
-        onChanged: _selectCategory,
-        segments: LIST.category
-            .map(
-              (String category) => AppSegment<String>(
-                value: category,
-                label: category,
-              ),
-            )
-            .toList(),
+  Widget _category() => _dropdown<String>(
+        labelText: 'Category',
+        selectedItem: highscoresCtrl.category.value,
+        itemList: LIST.category,
+        onChanged: (String? value) {
+          if (value is String) _selectCategory(value);
+        },
       );
 
   bool get _hasActiveSecondaryFilters =>

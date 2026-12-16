@@ -8,10 +8,8 @@ import '../../../shared/controllers/worlds_controller.dart';
 import '../../controllers/events_controller.dart';
 import 'events_info_button.dart';
 
-/// Events filters (Phase D): the type switch is a segmented control
-/// (All/Level up/Level down/Death — few, short, mutually exclusive),
-/// while world stays a searchable dropdown (many options). Shell and
-/// field width come from the DS [FilterBar]/[FilterBarMetrics].
+/// Events filters: type + world searchable dropdowns in the DS
+/// [FilterBar] shell, as on highscores/online.
 class EventsFilterBar extends StatefulWidget {
   @override
   State<EventsFilterBar> createState() => _EventsFilterBarState();
@@ -29,39 +27,7 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
   Widget build(BuildContext context) => Obx(
         () => FilterBar(
           useThemedBackground: true,
-          header: AppSegmentedControl<String>(
-            semanticLabel: 'Event type',
-            analyticsLabel: 'events_type',
-            enabled: !eventsCtrl.isLoading.value,
-            selected: eventsCtrl.type.value,
-            onChanged: (String type) async {
-              eventsCtrl.type.value = type;
-              await _loadEvents();
-            },
-            segments: const <AppSegment<String>>[
-              AppSegment<String>(
-                value: 'all',
-                label: 'All',
-                semanticLabel: 'All events',
-              ),
-              AppSegment<String>(
-                value: 'advancement',
-                label: 'Level up',
-                semanticLabel: 'Level up events',
-              ),
-              AppSegment<String>(
-                value: 'regression',
-                label: 'Level down',
-                semanticLabel: 'Level down events',
-              ),
-              AppSegment<String>(
-                value: 'death',
-                label: 'Death',
-                semanticLabel: 'Death events',
-              ),
-            ],
-          ),
-          fields: <Widget>[_world()],
+          fields: <Widget>[_type(), _world()],
           trailing: const Padding(
             padding: EdgeInsets.only(right: 14, top: 5),
             child: EventsInfoButton(size: 18),
@@ -83,6 +49,47 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
             ),
             const SizedBox(height: 10),
           ],
+        ),
+      );
+
+  static const Map<String, String> _types = <String, String>{
+    'All': 'all',
+    'Level up': 'advancement',
+    'Level down': 'regression',
+    'Death': 'death',
+  };
+
+  String get _typeLabel => _types.entries
+      .firstWhere(
+          (MapEntry<String, String> e) => e.value == eventsCtrl.type.value)
+      .key;
+
+  Widget _type() => Container(
+        width: FilterBarMetrics.fieldWidth(MediaQuery.of(context).size.width),
+        margin: const EdgeInsets.only(right: 10),
+        child: CustomDropdown<String>(
+          loading: eventsCtrl.isLoading.value,
+          labelText: 'Type',
+          selectedItem: _typeLabel,
+          itemList: _types.keys.toList(),
+          popupItemBuilder: (_, String? value, __) => Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 25),
+            child: Text(
+              value ?? '',
+              style: TextStyle(
+                fontSize: AppTypography.bodyLarge,
+                color: value == _typeLabel
+                    ? context.colors.primary
+                    : context.colors.textPrimary,
+              ),
+            ),
+          ),
+          onChanged: (String? value) async {
+            if (value == null || value == _typeLabel) return;
+            DsAnalytics.componentSelect('dropdown', 'events_type');
+            eventsCtrl.type.value = _types[value]!;
+            await _loadEvents();
+          },
         ),
       );
 

@@ -1,11 +1,10 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
 import '../../shared/views/widgets/other/app_page.dart';
+import 'widgets/npcs_filter_bar.dart';
 import '../controllers/npcs_controller.dart';
 import 'components/npc_widget.dart';
 
@@ -17,23 +16,36 @@ class NpcsPage extends StatefulWidget {
 class _NpcsPageState extends State<NpcsPage> {
   NpcsController npcsCtrl = Get.find<NpcsController>();
 
-  Timer searchTimer = Timer(Duration.zero, () {});
-
   @override
-  Widget build(BuildContext context) => AppPage(
-        screenName: 'npcs',
-        postFrameCallback: npcsCtrl.getAll,
-        onRefresh: npcsCtrl.getAll,
-        body: Column(
-          children: <Widget>[
-            _title(),
-            _divider(),
-            _searchBar(),
-            const SizedBox(height: 10),
-            _body(),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final bool wide = MediaQuery.of(context).size.width >= 800;
+    return AppPage(
+      screenName: 'npcs',
+      postFrameCallback: npcsCtrl.getAll,
+      onRefresh: npcsCtrl.getAll,
+      padding:
+          wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      topWidget: wide ? NpcsFilterBar() : null,
+      body: Column(
+        children: <Widget>[
+          if (!wide) NpcsFilterBar(),
+          if (!wide) const SizedBox(height: 5),
+          Padding(
+            padding: wide
+                ? EdgeInsets.zero
+                : const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: <Widget>[
+                _title(),
+                _divider(),
+                _body(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   // Library scaffold: same section-header hierarchy as home/sidebar.
   Widget _title() => Semantics(
@@ -51,20 +63,6 @@ class _NpcsPageState extends State<NpcsPage> {
   Widget _divider() => Container(
         margin: const EdgeInsets.only(top: 10, bottom: 20),
         child: Divider(height: 1, color: context.colors.separator),
-      );
-
-  Widget _searchBar() => CustomTextField(
-        loading: npcsCtrl.isLoading.isTrue,
-        label: 'Search',
-        controller: npcsCtrl.searchController,
-        onChanged: (_) {
-          if (searchTimer.isActive) searchTimer.cancel();
-
-          searchTimer = Timer(
-            const Duration(milliseconds: 250),
-            () => npcsCtrl.filterList(),
-          );
-        },
       );
 
   Widget _body() => Obx(
