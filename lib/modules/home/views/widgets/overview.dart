@@ -251,11 +251,15 @@ class _OverviewWidgetState extends State<OverviewWidget> {
     );
   }
 
-  Color _valueColor(HighscoresEntry item) {
-    final int top = widget.topValue ?? widget.list.first.value ?? 0;
-    final int current = item.value ?? 0;
-
-    final double t = top <= 0 ? 0 : (current / top).clamp(0.0, 1.0);
-    return Color.lerp(widget.barColorLast, widget.barColorFirst, t)!;
-  }
+  Color _valueColor(HighscoresEntry item) => valueGradientColor(
+      widget.barColorLast, widget.barColorFirst, item.value ?? 0,
+      widget.topValue ?? widget.list.first.value ?? 0);
 }
+
+/// Value gradient shared by the overview previews and the highscores
+/// page: [last] at 0, [first] at [top], lerped by value fraction.
+Color valueGradientColor(Color last, Color first, int current, int top) {
+  final double t = top <= 0 ? 0 : (current / top).clamp(0.0, 1.0);
+  return Color.lerp(last, first, t)!;
+}
+
