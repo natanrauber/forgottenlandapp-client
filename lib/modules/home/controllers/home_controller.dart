@@ -76,6 +76,18 @@ class HomeController extends Controller {
       overviewOnline.value = overview.online
           .map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e))
           .toList();
+      // Latest events ride along with the overview (top 5); the full
+      // list is only fetched when the Events page opens. Fallback to the
+      // separate endpoint only against an older API without `events`.
+      final Map<String, dynamic> data =
+          (response.dataAsMap['data'] as Map<String, dynamic>?) ??
+              <String, dynamic>{};
+      if (data.containsKey('events')) {
+        latestEvents.value =
+            overview.events.map(EventEntry.fromJson).take(5).toList();
+      } else {
+        getLatestEvents();
+      }
     }
 
     return response;
@@ -109,8 +121,7 @@ class HomeController extends Controller {
       timerOverview = Timer.periodic(
         const Duration(minutes: 5),
         (_) {
-          // Today's events are provisional and update hourly.
-          getLatestEvents();
+          // Latest events refresh with the overview.
           if (isLoadingOverview.value) return;
           getOverview();
         },
