@@ -10,8 +10,8 @@ import '../../../settings/controllers/settings_controller.dart';
 import '../../controllers/home_controller.dart';
 import 'overview.dart';
 
-/// "Latest events" via the shared OverviewWidget base (customRows:
-/// event rows are not HighscoresEntry). Hidden when Events flag is off.
+/// "Latest events" via the shared OverviewWidget item builder; only
+/// the leading icon is dedicated. Hidden when Events flag is off.
 class OverviewEvents extends StatefulWidget {
   @override
   State<OverviewEvents> createState() => _OverviewEventsState();
@@ -44,41 +44,24 @@ class _OverviewEventsState extends State<OverviewEvents> {
           titleTrailing: const EventsInfoButton(size: 15),
           onTap: _onTap,
           list: const <HighscoresEntry>[],
-          customRows: <Widget>[
-            for (int i = 0; i < homeCtrl.latestEvents.take(5).length; i++)
-              _item(i, homeCtrl.latestEvents[i]),
+          customRows: <OverviewRow>[
+            for (final EventEntry item in homeCtrl.latestEvents.take(5))
+              _row(item),
           ],
         );
       });
 
-  Widget _item(int index, EventEntry item) {
+  OverviewRow _row(EventEntry item) {
     final EventStyle style = EventStyle.of(item.type);
-    return Container(
-      height: 30,
-      padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-      color: index.isOdd
-          ? AppColors.bgPaper
-          : AppColors.bgPaper.withValues(alpha: 0.5),
-      child: Row(
-        children: <Widget>[
-          Icon(style.icon, size: 14, color: style.color),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(item.character ?? '',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11, height: 17 / 11)),
-          ),
-          if (item.isProvisional) ...<Widget>[
-            const Icon(Icons.schedule, size: 11, color: AppColors.blue),
-            const SizedBox(width: 6),
-          ],
-          Text(
-            item.type == 'death' ? 'Death' : item.compactAmountText,
-            style: TextStyle(fontSize: 11, height: 17 / 11, color: style.color),
-          ),
-        ],
-      ),
+    return OverviewRow(
+      leading: Icon(style.icon, size: 14, color: style.color),
+      name: item.character ?? '',
+      world: item.world,
+      value: item.type == 'death' ? 'Death' : item.compactAmountText,
+      valueColor: style.color,
+      trailing: item.isProvisional
+          ? const Icon(Icons.schedule, size: 11, color: AppColors.blue)
+          : null,
     );
   }
 
