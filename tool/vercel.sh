@@ -35,6 +35,7 @@ git -C "$flutter" tag -f "$version" HEAD 2>/dev/null || true
 if [ -f "$flutter/bin/cache/flutter_tools.snapshot" ]; then
   printf '%s:' "$(git -C "$flutter" rev-parse HEAD)" > "$flutter/bin/cache/flutter_tools.stamp"
 fi
+echo "Flutter .git: $(ls -a "$flutter/.git" 2>/dev/null | tr '\n' ' ') HEAD file: $(cat "$flutter/.git/HEAD" 2>/dev/null) git-dir: $(git -C "$flutter" rev-parse --git-dir 2>/dev/null) toplevel: $(git -C "$flutter" rev-parse --show-toplevel 2>/dev/null)"
 echo "Flutter SDK HEAD $(git -C "$flutter" rev-parse --short HEAD 2>/dev/null) tags: $(git -C "$flutter" tag --points-at HEAD 2>/dev/null | tr '\n' ' ')"
 
 case "${1:-}" in
