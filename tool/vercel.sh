@@ -7,7 +7,7 @@ set -euo pipefail
 version=3.27.0
 cache="$PWD/node_modules/.cache"
 flutter="$cache/flutter-$version"
-export PUB_CACHE="$cache/pub-cache"
+export PUB_CACHE="$cache/pub-cache" BOT=true
 mkdir -p "$cache" "$PUB_CACHE"
 
 for old in "$cache"/flutter-*; do
@@ -23,6 +23,8 @@ else
   echo "Flutter $version cache hit"
 fi
 git config --global --add safe.directory "$flutter" || true
+# Vercel cache restore drops the SDK .git, so pin the version file Flutter reads instead.
+printf '%s' "$version" > "$flutter/version"
 
 case "${1:-}" in
   install) "$flutter/bin/flutter" pub get ;;
