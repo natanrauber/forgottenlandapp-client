@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
 import '../../../character/controllers/character_controller.dart';
+import '../../../home/views/widgets/overview.dart';
 import '../../../user/controllers/user_controller.dart';
 import '../../controllers/highscores_controller.dart';
 
@@ -73,7 +74,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
               const SizedBox(width: 8),
               Expanded(child: _name()),
               if (wide) const SizedBox(width: 10),
-              if (wide) _amount(_value),
+              if (wide) _amount(_value, valueColor: _onlineTimeColor),
             ],
           ),
         ),
@@ -81,7 +82,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         if (!wide)
           Align(
             alignment: Alignment.centerRight,
-            child: _amount(_value),
+            child: _amount(_value, valueColor: _onlineTimeColor),
           ),
         if (widget.highscoresCtrl.category.value == 'Rook Master' && expand)
           _skillsPosition(widget.item),
@@ -175,22 +176,45 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         ),
       );
 
-  Widget _amount(String text) => ConstrainedBox(
+  Widget _amount(String text, {Color? valueColor}) => ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 18),
-        child: BetterText(
-          text,
-          selectable: false,
-          maxLines: 1,
-          textAlign: TextAlign.end,
-          style: TextStyle(
-            fontSize: AppTypography.body,
-            height: 18 / 13,
-            fontWeight: FontWeight.w600,
-            fontFeatures: const <FontFeature>[FontFeature.tabularFigures()],
-            color: context.colors.textSecondary,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
+        child: valueColor == null
+            ? BetterText(
+                text,
+                selectable: false,
+                maxLines: 1,
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                  fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  fontWeight: FontWeight.w600,
+                  fontFeatures: const <FontFeature>[
+                    FontFeature.tabularFigures()
+                  ],
+                  color: context.colors.textSecondary,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              )
+            : Text.rich(
+                TextSpan(children: <InlineSpan>[
+                  TextSpan(text: text.substring(0, text.lastIndexOf(' ') + 1)),
+                  TextSpan(
+                      text: text.substring(text.lastIndexOf(' ') + 1),
+                      style: TextStyle(color: valueColor)),
+                ]),
+                maxLines: 1,
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                  fontSize: AppTypography.body,
+                  height: 18 / 13,
+                  fontWeight: FontWeight.w600,
+                  fontFeatures: const <FontFeature>[
+                    FontFeature.tabularFigures()
+                  ],
+                  color: context.colors.textSecondary,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
       );
 
   String get _value {
@@ -211,42 +235,32 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
     return name;
   }
 
-  String get _onlineTimeValue {
-    final String timeframe = widget.highscoresCtrl.timeframe.value;
-    final int hours =
-        int.tryParse(widget.item.onlineTime?.split('h').first ?? '') ?? 0;
-    int days = 0;
-    if (widget.item.onlineTime?.split('d').length != 1) {
-      days = int.tryParse(widget.item.onlineTime?.split('d').first ?? '') ?? 0;
-    }
+  String get _onlineTimeValue => '$_rankName ${widget.item.onlineTime ?? ''}';
 
-    if (timeframe.contains('7')) {
-      if (days >= 3)
-        return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
-      if (days >= 2)
-        return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
-      // Low band: success, not warning brown/orange (audit).
-      return '$_rankName <green>${widget.item.onlineTime ?? ''}<green>';
-    }
-    if (timeframe.contains('30')) {
-      if (days >= 12)
-        return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
-      if (days >= 8)
-        return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
-      return '$_rankName <green>${widget.item.onlineTime ?? ''}<green>';
-    }
-    if (timeframe.contains('365')) {
-      if (days >= 135)
-        return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
-      if (days >= 90)
-        return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
-      return '$_rankName <green>${widget.item.onlineTime ?? ''}<green>';
-    }
-    if (hours >= 9)
-      return '$_rankName <red>${widget.item.onlineTime ?? ''}<red>';
-    if (hours >= 6)
-      return '$_rankName <orange>${widget.item.onlineTime ?? ''}<orange>';
-    return '$_rankName <green>${widget.item.onlineTime ?? ''}<green>';
+  /// Same yellow-to-red heat gradient as the Online time preview
+  /// widget, scaled by the timeframe (today: minutes since server
+  /// save, like the preview's topValue).
+  Color? get _onlineTimeColor {
+    if (_rankName != 'Online time') return null;
+    final RegExpMatch? m = RegExp(r'(?:(\d+)d)?(\d+)h(\d+)m')
+        .firstMatch(widget.item.onlineTime ?? '');
+    if (m == null) return null;
+    final int minutes = int.parse(m.group(1) ?? '0') * 1440 +
+        int.parse(m.group(2)!) * 60 +
+        int.parse(m.group(3)!);
+    final String timeframe = widget.highscoresCtrl.timeframe.value;
+    final int days = timeframe.contains('365')
+        ? 365
+        : timeframe.contains('30')
+            ? 30
+            : timeframe.contains('7')
+                ? 7
+                : 1;
+    final int top = timeframe == 'Today'
+        ? DT.tibia.now().hour * 60 + DT.tibia.now().minute
+        : days * 1440;
+    return valueGradientColor(
+        context.colors.heatLow, context.colors.heatHigh, minutes, top);
   }
 
   Widget _skillsPosition(HighscoresEntry entry) => Column(
