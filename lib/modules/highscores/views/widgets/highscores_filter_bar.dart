@@ -41,6 +41,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
                 padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
                 child: _category(),
               ),
+              const SizedBox(height: 10),
               SizedBox(
                 height: 53,
                 child: ListView(
