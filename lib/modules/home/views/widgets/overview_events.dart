@@ -12,12 +12,12 @@ import 'overview.dart';
 
 /// "Latest events" via the shared OverviewWidget base (customRows:
 /// event rows are not HighscoresEntry). Hidden when Events flag is off.
-class LatestEvents extends StatefulWidget {
+class OverviewEvents extends StatefulWidget {
   @override
-  State<LatestEvents> createState() => _LatestEventsState();
+  State<OverviewEvents> createState() => _OverviewEventsState();
 }
 
-class _LatestEventsState extends State<LatestEvents> {
+class _OverviewEventsState extends State<OverviewEvents> {
   final HomeController homeCtrl = Get.find<HomeController>();
   final SettingsController settingsCtrl = Get.find<SettingsController>();
 
