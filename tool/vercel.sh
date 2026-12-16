@@ -41,6 +41,19 @@ if [ -f "$flutter/bin/cache/flutter_tools.snapshot" ]; then
 fi
 echo "Flutter SDK HEAD $(git -C "$flutter" rev-parse --short HEAD) tags: $(git -C "$flutter" tag --points-at HEAD | tr '\n' ' ')"
 
+# Prune SDK parts a release web build never invokes (analyze/debug/wasm
+# snapshots, examples/dev/docs) so the cached node_modules is smaller to
+# create, upload and restore. Runs before flutter, so a wrong prune fails
+# this build without uploading cache; reverting this script recovers.
+snapshots="$flutter/bin/cache/dart-sdk/bin/snapshots"
+rm -rf "$flutter/examples" "$flutter/dev" "$flutter/docs" \
+  "$snapshots/analysis_server.dart.snapshot" \
+  "$snapshots/dartdevc.dart.snapshot" \
+  "$snapshots/dart2wasm_product.snapshot" \
+  "$snapshots/dds.dart.snapshot" \
+  "$snapshots/dart_tooling_daemon.dart.snapshot"
+echo "Cache size after prune: $(du -sh "$cache" | cut -f1)"
+
 case "${1:-}" in
   install) "$flutter/bin/flutter" pub get ;;
   build) "$flutter/bin/flutter" build web --release ;;
