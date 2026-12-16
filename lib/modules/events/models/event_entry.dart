@@ -64,12 +64,11 @@ class EventEntry {
   /// and pre-expansion rows carry the post-death level, so for those
   /// the level at death is previousLevel (39 -> died -> 38 shows 39;
   /// the paired level-down row shows 38).
-  int? get displayLevel =>
-      type == 'death' &&
-              (deathTime?.startsWith('${date}T00:00:00') ?? true) &&
-              (previousLevel ?? 0) > (level ?? 0)
-          ? previousLevel
-          : level;
+  int? get displayLevel => type == 'death' &&
+          (deathTime?.startsWith('${date}T00:00:00') ?? true) &&
+          (previousLevel ?? 0) > (level ?? 0)
+      ? previousLevel
+      : level;
 
   String get levelChange => '${previousLevel ?? ''} → ${level ?? ''}';
 
