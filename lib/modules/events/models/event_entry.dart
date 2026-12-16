@@ -12,7 +12,9 @@ class EventEntry {
     this.expAfter,
     this.date,
     this.killer,
+    this.assists,
     this.reason,
+    this.deathTime,
   });
 
   EventEntry.fromJson(Map<String, dynamic> json) {
@@ -25,7 +27,9 @@ class EventEntry {
     expAfter = (json['exp_after'] as num?)?.toInt();
     date = json['date'] as String?;
     killer = json['killer'] as String?;
+    assists = json['assists'] as String?;
     reason = json['reason'] as String?;
+    deathTime = json['death_time'] as String?;
   }
 
   String? character;
@@ -37,7 +41,9 @@ class EventEntry {
   int? expAfter;
   String? date;
   String? killer;
+  String? assists;
   String? reason;
+  String? deathTime;
 
   String get label {
     switch (type) {

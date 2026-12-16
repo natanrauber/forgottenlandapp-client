@@ -32,7 +32,12 @@ class EventItemCard extends StatelessWidget {
 
   String get _deathReason {
     final String reason = item.reason?.trim() ?? '';
-    if (reason.isNotEmpty) return reason;
+    if (reason.isNotEmpty) {
+      final String assists = item.assists?.trim() ?? '';
+      return assists.isEmpty || reason.contains(assists)
+          ? reason
+          : '$reason Assisted by $assists.';
+    }
     final String killer = item.killer?.trim() ?? '';
     return killer.isEmpty ? '' : 'Killed by $killer';
   }
