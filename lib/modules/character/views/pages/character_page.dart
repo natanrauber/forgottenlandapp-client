@@ -82,9 +82,50 @@ class _CharacterPageState extends State<CharacterPage> {
 
   Widget _body() {
     if (characterCtrl.isLoading.value) return _loading();
+    if (!characterCtrl.hasSearched.value) return _initialState();
     if (characterCtrl.response.error) return _errorBuilder();
     return _characterData();
   }
+
+  Widget _initialState() => Container(
+        margin: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+        decoration: BoxDecoration(
+          color: context.colors.bgPaper,
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
+          border: Border.all(color: context.colors.separator),
+        ),
+        child: Column(
+          children: <Widget>[
+            Icon(
+              CupertinoIcons.search,
+              size: 36,
+              color: context.colors.primary,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Search for a character',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: AppTypography.bodyLarge,
+                height: 20 / 15,
+                fontWeight: FontWeight.w600,
+                color: context.colors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Type a character name above to see their Rookgaard information.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: AppTypography.body,
+                height: 18 / 13,
+                color: context.colors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      );
 
   Widget _loading() => Center(
         child: Container(
