@@ -40,7 +40,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             for (int i = 0; i < _sections.length; i++) ...<Widget>[
-              if (i != 0) SizedBox(height: 16),
+              if (i != 0) SizedBox(height: 24),
               _section(_sections[i]),
             ],
           ],
@@ -55,7 +55,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
               padding: const EdgeInsets.only(left: 3),
               child: SelectableText(
                 section.$1!,
-                style: TextStyle(fontSize: 13, height: 22 / 13),
+                style: TextStyle(fontSize: 12, height: 22 / 12),
               ),
             ),
             const SizedBox(height: 3),
@@ -75,13 +75,17 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
+          border: Border.all(
+            width: 2,
+            color: AppColors.textSecondary.withValues(alpha: 0.25),
+          ),
         ),
         padding: EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: <Widget>[
             Icon(
               item.icon,
-              size: 26 + item.resizeBy,
+              size: 22 + item.resizeBy,
               color: item.enabled
                   ? AppColors.primary
                   : AppColors.textSecondary.withValues(alpha: 0.5),
@@ -93,7 +97,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
                 item.shortName ?? item.name,
                 style: TextStyle(
                   height: 1,
-                  fontSize: 13,
+                  fontSize: 12,
                 ),
               ),
             ),
