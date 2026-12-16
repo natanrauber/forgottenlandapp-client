@@ -14,7 +14,12 @@ for old in "$cache"/flutter-*; do
   [ "$old" = "$flutter" ] || rm -rf "$old"
 done
 
-if [ "$(cat "$flutter/.vercel-flutter-version" 2>/dev/null)" != "$version" ]; then
+# Vercel cache restore drops .git, so it is stashed beside the SDK (see build).
+if [ ! -e "$flutter/.git" ] && [ -d "$cache/flutter-git" ]; then
+  ln -s "$cache/flutter-git" "$flutter/.git"
+fi
+
+if [ "$(cat "$flutter/.vercel-flutter-version" 2>/dev/null)" != "$version" ] || [ ! -e "$flutter/.git" ]; then
   echo "Flutter $version cache miss, cloning SDK"
   rm -rf "$flutter"
   git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$flutter"
@@ -23,11 +28,13 @@ else
   echo "Flutter $version cache hit"
 fi
 git config --global --add safe.directory "$flutter" || true
-# Vercel cache restore drops the SDK .git, so pin the version file Flutter reads instead.
-printf '%s' "$version" > "$flutter/version"
 
 case "${1:-}" in
   install) "$flutter/bin/flutter" pub get ;;
-  build) "$flutter/bin/flutter" build web --release ;;
+  build)
+    "$flutter/bin/flutter" build web --release
+    rm -rf "$cache/flutter-git"
+    mv "$flutter/.git" "$cache/flutter-git"
+    ;;
   *) echo "usage: $0 install|build" >&2; exit 2 ;;
 esac
