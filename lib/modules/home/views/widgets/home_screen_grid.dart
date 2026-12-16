@@ -25,13 +25,19 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   final double crossAxisSpacing = 12;
 
   @override
-  Widget build(BuildContext context) => Obx(() => Builder(
-        builder: (_) {
-          if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
-          if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
-          return _gridNarrow();
-        },
-      ));
+  Widget build(BuildContext context) => Obx(() {
+        // Read the reactive features list here, inside Obx: the nested
+        // Builder runs outside Obx's tracking scope, and GetX throws
+        // (grey ErrorWidget on mobile) if no observable is read.
+        _featureButtons.settingsCtrl.features.length;
+        return Builder(
+          builder: (_) {
+            if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
+            if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
+            return _gridNarrow();
+          },
+        );
+      });
 
   Widget _gridWide() => _grid(
         list: _highscoresButtons + _otherButtons + _libraryButtons,
@@ -66,13 +72,15 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         ],
       );
 
-  Widget _grid({String? name, required List<GridButtonModel> list, bool asRow = false}) {
+  Widget _grid(
+      {String? name, required List<GridButtonModel> list, bool asRow = false}) {
     final int crossAxisCount = asRow ? list.length : 4;
     double screenWidth = MediaQuery.of(context).size.width;
     screenWidth = screenWidth > 436 && !asRow ? 436 : screenWidth;
     if (screenWidth > 1280) screenWidth = 1280;
     final double spacing = (crossAxisCount - 1) * crossAxisSpacing;
-    final double buttonWidth = (screenWidth - spacing - 32 - 24) / crossAxisCount;
+    final double buttonWidth =
+        (screenWidth - spacing - 32 - 24) / crossAxisCount;
     final double buttonHeight = buttonWidth + (asRow ? 23 : 36);
 
     return Column(
@@ -84,7 +92,9 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
           constraints: asRow ? null : const BoxConstraints(maxWidth: 404),
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
           decoration: BoxDecoration(
-            color: asRow && MediaQuery.of(context).size.width >= 1280 ? AppColors.bgDefault : AppColors.bgPaper,
+            color: asRow && MediaQuery.of(context).size.width >= 1280
+                ? AppColors.bgDefault
+                : AppColors.bgPaper,
             borderRadius: BorderRadius.circular(8),
           ),
           child: GridView.builder(
@@ -93,10 +103,14 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: crossAxisCount,
               crossAxisSpacing: crossAxisSpacing,
-              childAspectRatio: buttonWidth / (buttonHeight < (asRow ? 109 : 122) ? buttonHeight : (asRow ? 109 : 122)),
+              childAspectRatio: buttonWidth /
+                  (buttonHeight < (asRow ? 109 : 122)
+                      ? buttonHeight
+                      : (asRow ? 109 : 122)),
             ),
             itemCount: list.length,
-            itemBuilder: (_, int index) => _gridItemBuilder(list, index, crossAxisCount, asRow),
+            itemBuilder: (_, int index) =>
+                _gridItemBuilder(list, index, crossAxisCount, asRow),
           ),
         ),
       ],
@@ -108,7 +122,8 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         child: SelectableText(text),
       );
 
-  Widget _gridItemBuilder(List<GridButtonModel> list, int index, int crossAxisCount, bool asRow) {
+  Widget _gridItemBuilder(
+      List<GridButtonModel> list, int index, int crossAxisCount, bool asRow) {
     final GridButtonModel item = list[index];
 
     return Column(
@@ -125,7 +140,8 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
     screenWidth = screenWidth > 436 && !asRow ? 436 : screenWidth;
     if (screenWidth > 1280) screenWidth = 1280;
     final double spacing = (crossAxisCount - 1) * crossAxisSpacing;
-    final double buttonSize = (screenWidth - spacing - 32 - 24) / crossAxisCount;
+    final double buttonSize =
+        (screenWidth - spacing - 32 - 24) / crossAxisCount;
 
     return ClickableContainer(
       enabled: item.enabled,
@@ -143,7 +159,9 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
       child: Icon(
         item.icon,
         size: 30 + item.resizeBy,
-        color: item.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
+        color: item.enabled
+            ? AppColors.primary
+            : AppColors.textSecondary.withValues(alpha: 0.5),
       ),
     );
   }
@@ -155,7 +173,9 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         style: TextStyle(
           fontSize: asRow ? 10 : 11,
           height: asRow ? 15 / 10 : 15 / 11,
-          color: item.enabled ? AppColors.textPrimary : AppColors.textSecondary.withValues(alpha: 0.5),
+          color: item.enabled
+              ? AppColors.textPrimary
+              : AppColors.textSecondary.withValues(alpha: 0.5),
           overflow: TextOverflow.ellipsis,
         ),
       );
