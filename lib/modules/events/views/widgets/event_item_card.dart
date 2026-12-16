@@ -214,7 +214,12 @@ class EventItemCard extends StatelessWidget {
   /// Verbatim death reason from the character page (includes killer and
   /// assists), falling back to the killer alone for older rows.
   String get _deathReason {
-    if (item.reason?.isNotEmpty ?? false) return item.reason!;
+    if (item.reason?.isNotEmpty ?? false) {
+      final String assists = item.assists?.trim() ?? '';
+      return assists.isEmpty || item.reason!.contains(assists)
+          ? item.reason!
+          : '${item.reason} Assisted by $assists.';
+    }
     if (item.killer?.isNotEmpty ?? false) return 'Killed by ${item.killer}';
     return '';
   }
