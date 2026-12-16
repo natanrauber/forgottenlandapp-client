@@ -36,12 +36,13 @@ class FeatureButtons {
         _onlineTime(),
       ];
 
+  // Live streams hidden for now (route kept for direct links), same
+  // as development.
   List<GridButtonModel> get other => <GridButtonModel>[
         _events(),
         _onlineCharacters(),
         _characters(),
         _bazaar(),
-        _liveStreams(),
       ];
 
   List<GridButtonModel> get library => <GridButtonModel>[
@@ -131,13 +132,6 @@ class FeatureButtons {
         onTap: () => Get.toNamed<dynamic>(Routes.bazaar.name),
       );
 
-  GridButtonModel _liveStreams() => GridButtonModel(
-        enabled: _isEnabled('Streams'),
-        name: 'Live\nstreams',
-        shortName: 'Streaming',
-        icon: CupertinoIcons.dot_radiowaves_left_right,
-        onTap: () => Get.toNamed<dynamic>(Routes.livestreams.name),
-      );
 
   GridButtonModel _books() => GridButtonModel(
         enabled: _isEnabled('Books'),
