@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import '../../../../core/routes.dart';
 import '../../../character/controllers/character_controller.dart';
 import '../../../shared/views/widgets/other/app_page.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import '../../../user/controllers/user_controller.dart';
 import '../../controllers/highscores_controller.dart';
 import '../widgets/highscores_filter_bar.dart';
@@ -61,7 +62,8 @@ class _HighscoresPageState extends State<HighscoresPage> {
       postFrameCallback: _postFrameCallback,
       onRefresh: _loadHighscores,
       onNotification: _onScrollNotification,
-      padding: wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      padding:
+          wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
       topWidget: wide ? HighscoresFilterBar() : null,
       body: Column(
         children: <Widget>[
@@ -70,7 +72,9 @@ class _HighscoresPageState extends State<HighscoresPage> {
           if (!wide) const SizedBox(height: 5),
 
           Padding(
-            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 16),
+            padding: wide
+                ? EdgeInsets.zero
+                : const EdgeInsets.symmetric(horizontal: 16),
             child: _body(),
           ),
         ],
@@ -107,7 +111,8 @@ class _HighscoresPageState extends State<HighscoresPage> {
 
   Widget _listBuilder() {
     final bool hideData =
-        LIST.premiumCategories.contains(highscoresCtrl.category.value) && userCtrl.isLoggedIn.value != true;
+        LIST.premiumCategories.contains(highscoresCtrl.category.value) &&
+            userCtrl.isLoggedIn.value != true;
     final int listLength = highscoresCtrl.filteredList.length;
     int itemCount = hideData ? 3 : listLength;
     if (itemCount > listLength) itemCount = listLength;
@@ -121,7 +126,8 @@ class _HighscoresPageState extends State<HighscoresPage> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: itemCount + 1,
-          itemBuilder: (BuildContext context, int index) => _itemBuilder(context, index, itemCount),
+          itemBuilder: (BuildContext context, int index) =>
+              _itemBuilder(context, index, itemCount),
         ),
       ],
     );
@@ -148,35 +154,17 @@ class _HighscoresPageState extends State<HighscoresPage> {
     );
   }
 
-  Widget _loading() => Center(
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(37.5),
-          child: Center(
-            child: LoadingIndicator(),
-          ),
-        ),
-      );
+  Widget _loading() => const PageLoading();
 
   Widget _reloadButton() {
     final bool hideData =
-        LIST.premiumCategories.contains(highscoresCtrl.category.value) && userCtrl.isLoggedIn.value != true;
-
+        LIST.premiumCategories.contains(highscoresCtrl.category.value) &&
+            userCtrl.isLoggedIn.value != true;
     if (highscoresCtrl.pageCtrl.value >= 20) return Container(height: 100);
-    if (hideData && highscoresCtrl.filteredList.length > 3) return Container(height: 100);
+    if (hideData && highscoresCtrl.filteredList.length > 3)
+      return Container(height: 100);
     if (highscoresCtrl.loadedAll.value) return Container(height: 100);
-
-    return IconButton(
-      tooltip: 'Reload',
-      constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
-      onPressed: () => _loadHighscores(newPage: true),
-      icon: Icon(
-        Icons.refresh,
-        size: 40,
-        color: context.colors.textSecondary,
-      ),
-    );
+    return PageReloadButton(onPressed: () => _loadHighscores(newPage: true));
   }
 
   Widget _loginText() => Container(

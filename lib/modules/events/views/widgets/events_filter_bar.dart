@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
@@ -142,51 +143,19 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
   double get _buttonWidth =>
       (FilterBarMetrics.fieldWidth(MediaQuery.of(context).size.width) - 10) / 2;
 
-  Widget _searchButton() => ClickableContainer(
-        onTap: _search,
-        semanticLabel: 'Search',
-        analyticsLabel: 'events_search',
-        height: 48,
-        constraints: BoxConstraints(minWidth: _buttonWidth),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        color: context.colors.bgPaper,
-        hoverColor: context.colors.bgDefault,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.iosCard),
-        ),
-        child: Text(
-          'Search',
-          style: TextStyle(
-            color: eventsCtrl.isLoading.value
-                ? context.colors.textSecondary
-                : context.colors.primary,
-          ),
-        ),
-      );
+  Widget _searchButton() => FilterActionButton(
+      label: 'Search',
+      onTap: _search,
+      width: _buttonWidth,
+      isLoading: eventsCtrl.isLoading.value,
+      analyticsLabel: 'events_search');
 
-  Widget _clearButton() => ClickableContainer(
-        semanticLabel: 'Clear filters',
-        analyticsLabel: 'events_clear_filters',
-        onTap: eventsCtrl.isLoading.value ? null : _clearFilters,
-        height: 48,
-        constraints: BoxConstraints(minWidth: _buttonWidth),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        color: context.colors.bgPaper,
-        hoverColor: context.colors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.iosCard),
-        ),
-        child: Text(
-          'Clear',
-          style: TextStyle(
-            color: eventsCtrl.isLoading.value
-                ? context.colors.textSecondary
-                : context.colors.primary,
-          ),
-        ),
-      );
+  Widget _clearButton() => FilterActionButton(
+      label: 'Clear',
+      onTap: eventsCtrl.isLoading.value ? null : _clearFilters,
+      width: _buttonWidth,
+      isLoading: eventsCtrl.isLoading.value,
+      analyticsLabel: 'events_clear_filters');
 
   void _clearFilters() {
     eventsCtrl.type.value = 'all';
