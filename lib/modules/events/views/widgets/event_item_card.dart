@@ -109,7 +109,7 @@ class EventItemCard extends StatelessWidget {
                       _secondary('${item.world ?? ''} · ${item.displayDate}')),
               if (item.isProvisional) ...<Widget>[
                 const SizedBox(width: 4),
-                const Icon(Icons.schedule, size: 12, color: AppColors.blue),
+                const Icon(Icons.schedule, size: 12, color: Colors.orange),
               ],
             ]),
             _amount(item.levelAmountText),

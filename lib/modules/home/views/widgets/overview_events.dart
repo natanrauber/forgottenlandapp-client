@@ -60,7 +60,7 @@ class _OverviewEventsState extends State<OverviewEvents> {
       value: item.type == 'death' ? 'Death' : item.levelAmountText,
       valueColor: style.color,
       trailing: item.isProvisional
-          ? const Icon(Icons.schedule, size: 11, color: AppColors.blue)
+          ? const Icon(Icons.schedule, size: 11, color: Colors.orange)
           : null,
     );
   }
