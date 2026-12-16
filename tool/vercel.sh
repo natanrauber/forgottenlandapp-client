@@ -15,11 +15,12 @@ for old in "$cache"/flutter-[0-9]*; do
 done
 
 # Vercel cache restore drops .git, so it is stashed beside the SDK (see build).
-if [ ! -e "$flutter/.git" ] && [ -d "$cache/flutter-git" ]; then
+if [ ! -f "$flutter/.git/HEAD" ] && [ -d "$cache/flutter-git" ]; then
+  rm -rf "$flutter/.git"
   ln -s "$cache/flutter-git" "$flutter/.git"
 fi
 
-if [ "$(cat "$flutter/.vercel-flutter-version" 2>/dev/null)" != "$version" ] || [ ! -e "$flutter/.git" ]; then
+if [ "$(cat "$flutter/.vercel-flutter-version" 2>/dev/null)" != "$version" ] || [ ! -f "$flutter/.git/HEAD" ]; then
   echo "Flutter $version cache miss, cloning SDK"
   rm -rf "$flutter"
   git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$flutter"
