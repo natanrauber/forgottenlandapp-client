@@ -1,4 +1,5 @@
 import 'package:forgottenlandapp_adapters/adapters.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
@@ -21,6 +22,7 @@ class EventsController extends Controller {
   Rx<World> world = World(name: 'All').obs;
   RxString type = 'all'.obs;
   RxBool loadedAll = false.obs;
+  TextController searchController = TextController();
 
   Future<void> loadEvents({bool newPage = false}) async {
     // Re-entrancy guard: pull-to-refresh during an in-flight load would run
@@ -47,8 +49,11 @@ class EventsController extends Controller {
       // Lowercasing the whole URL made the world filter never match (#21).
       final String worldSegment =
           world.value.name == 'All' ? 'all' : (world.value.name ?? 'all');
+      final String search = searchController.text.trim();
+      final String searchQuery =
+          search.isEmpty ? '' : '?search=${Uri.encodeQueryComponent(search)}';
       final MyHttpResponse response = await httpClient.get(
-        '${env[EnvVar.pathForgottenLandApi]}/events/${Uri.encodeComponent(worldSegment)}/${type.value}/$pageCtrl',
+        '${env[EnvVar.pathForgottenLandApi]}/events/${Uri.encodeComponent(worldSegment)}/${type.value}/$pageCtrl$searchQuery',
       );
 
       if (response.statusCode == 204 || response.statusCode == 404) {

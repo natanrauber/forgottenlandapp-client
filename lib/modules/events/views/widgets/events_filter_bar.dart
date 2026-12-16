@@ -38,15 +38,32 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
             borderRadius: BorderRadius.circular(AppRadius.card),
           ),
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Column(
             children: <Widget>[
-              Expanded(child: _type()),
-              const SizedBox(width: 10),
-              Expanded(child: _world()),
-              const Padding(
-                  padding: EdgeInsets.only(top: 14),
-                  child: EventsInfoButton(size: 18)),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Expanded(child: _type()),
+                  const SizedBox(width: 10),
+                  Expanded(child: _world()),
+                  const Padding(
+                      padding: EdgeInsets.only(top: 14),
+                      child: EventsInfoButton(size: 18)),
+                ],
+              ),
+              const SizedBox(height: 5),
+              SizedBox(
+                height: 53,
+                child: Row(
+                  children: <Widget>[
+                    Expanded(child: _searchBar()),
+                    const SizedBox(width: 10),
+                    _searchButton(),
+                    if (_anyFilterSelected) const SizedBox(width: 10),
+                    if (_anyFilterSelected) _clearButton(),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -93,4 +110,82 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
           ),
         ),
       );
+}
+
+extension _EventsSearch on _EventsFilterBarState {
+  bool get _anyFilterSelected =>
+      eventsCtrl.type.value != 'all' ||
+      eventsCtrl.world.value.name != 'All' ||
+      eventsCtrl.searchController.text.trim().isNotEmpty;
+
+  Widget _searchBar() => CustomTextField(
+        loading: eventsCtrl.isLoading.isTrue,
+        label: 'Search',
+        controller: eventsCtrl.searchController,
+        onEditingComplete: _search,
+      );
+
+  void _search() {
+    DsAnalytics.componentTap('button', 'events_search');
+    dismissKeyboard(context);
+    eventsCtrl.searchController.text = eventsCtrl.searchController.text.trim();
+    eventsCtrl.loadEvents();
+  }
+
+  double get _buttonWidth {
+    final double width = MediaQuery.of(context).size.width;
+    if (width < 460) return (width - 42) / 4;
+    if (width < 630) return (width - 52) / 6;
+    return 80;
+  }
+
+  Widget _searchButton() => ClickableContainer(
+        onTap: _search,
+        height: 48,
+        constraints: BoxConstraints(minWidth: _buttonWidth),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        color: AppColors.bgPaper,
+        hoverColor: AppColors.bgDefault,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
+        child: Text(
+          'Search',
+          style: TextStyle(
+            color: eventsCtrl.isLoading.value
+                ? AppColors.textSecondary
+                : AppColors.primary,
+          ),
+        ),
+      );
+
+  Widget _clearButton() => ClickableContainer(
+        onTap: eventsCtrl.isLoading.value ? null : _clearFilters,
+        height: 48,
+        constraints: BoxConstraints(minWidth: _buttonWidth),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        color: AppColors.bgPaper,
+        hoverColor: AppColors.bgHover,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
+        child: Text(
+          'Clear',
+          style: TextStyle(
+            color: eventsCtrl.isLoading.value
+                ? AppColors.textSecondary
+                : AppColors.primary,
+          ),
+        ),
+      );
+
+  void _clearFilters() {
+    DsAnalytics.componentTap('button', 'events_clear_filters');
+    eventsCtrl.type.value = 'all';
+    eventsCtrl.world.value = World(name: 'All');
+    eventsCtrl.searchController.clear();
+    eventsCtrl.loadEvents();
+  }
 }
