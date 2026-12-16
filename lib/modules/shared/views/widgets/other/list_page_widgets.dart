@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 
@@ -61,5 +62,57 @@ class FilterActionButton extends StatelessWidget {
                 : context.colors.primary,
           ),
         ),
+      );
+}
+
+/// Search-only top filter bar (books / npcs / creatures) in the DS
+/// [FilterBar] shell, same as highscores/online. Debounces typing like
+/// the library pages did inline; [header] sits above the search field
+/// (creatures category selector).
+class SearchFilterBar extends StatefulWidget {
+  const SearchFilterBar({
+    super.key,
+    required this.controller,
+    required this.loading,
+    required this.onSearch,
+    this.header,
+  });
+  final TextEditingController controller;
+  final bool loading;
+  final VoidCallback onSearch;
+  final Widget? header;
+  @override
+  State<SearchFilterBar> createState() => _SearchFilterBarState();
+}
+
+class _SearchFilterBarState extends State<SearchFilterBar> {
+  Timer? _timer;
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FilterBar(
+        useThemedBackground: true,
+        header: widget.header,
+        below: <Widget>[
+          Container(
+            height: 53,
+            padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+            child: CustomTextField(
+              loading: widget.loading,
+              label: 'Search',
+              controller: widget.controller,
+              onChanged: (_) {
+                _timer?.cancel();
+                _timer =
+                    Timer(const Duration(milliseconds: 250), widget.onSearch);
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
       );
 }
