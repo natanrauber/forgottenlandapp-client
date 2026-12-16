@@ -17,6 +17,8 @@ class OverviewWidget extends StatefulWidget {
     this.barColorFirst = AppColors.blue,
     this.barColorLast = AppColors.blue,
     this.topValue,
+    this.titleTrailing,
+    this.customRows,
   });
 
   final bool isEnabled;
@@ -29,6 +31,11 @@ class OverviewWidget extends StatefulWidget {
   final Color barColorFirst;
   final Color barColorLast;
   final int? topValue;
+  final Widget? titleTrailing;
+  // Rows that are not HighscoresEntry (e.g. Latest events) reuse this
+  // shell/loading/empty/title instead of a parallel implementation.
+  final List<Widget>? customRows;
+  bool get isEmpty => customRows?.isEmpty ?? list.isEmpty;
 
   @override
   State<OverviewWidget> createState() => _OverviewWidgetState();
@@ -48,12 +55,16 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _title() => Container(
         height: 22,
         padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(
-          widget.title,
-          style: TextStyle(
-            fontSize: 13,
-            height: 22 / 13,
-          ),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: SelectableText(
+                widget.title,
+                style: TextStyle(fontSize: 13, height: 22 / 13),
+              ),
+            ),
+            if (widget.titleTrailing != null) widget.titleTrailing!,
+          ],
         ),
       );
 
@@ -66,14 +77,15 @@ class _OverviewWidgetState extends State<OverviewWidget> {
             height: 150,
             onTap: widget.onTap,
             alignment: Alignment.centerLeft,
-            color: widget.isLoading || widget.list.isEmpty ? AppColors.bgPaper : Colors.transparent,
+            color: widget.isLoading || widget.isEmpty
+                ? AppColors.bgPaper
+                : Colors.transparent,
             hoverColor: AppColors.bgHover,
             child: Builder(
               builder: (_) {
                 if (widget.isLoading) return _loading();
-                if (widget.list.isEmpty) return _emptyBuilder();
-                if (widget.list.isNotEmpty) return _listBuilder();
-                return Container();
+                if (widget.isEmpty) return _emptyBuilder();
+                return _listBuilder();
               },
             ),
           ),
@@ -110,13 +122,14 @@ class _OverviewWidgetState extends State<OverviewWidget> {
 
   Widget _listBuilder() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          if (widget.list.isNotEmpty) _item(0),
-          if (widget.list.length >= 2) _item(1),
-          if (widget.list.length >= 3) _item(2),
-          if (widget.list.length >= 4) _item(3),
-          if (widget.list.length >= 5) _item(4),
-        ],
+        children: widget.customRows?.take(5).toList() ??
+            <Widget>[
+              if (widget.list.isNotEmpty) _item(0),
+              if (widget.list.length >= 2) _item(1),
+              if (widget.list.length >= 3) _item(2),
+              if (widget.list.length >= 4) _item(3),
+              if (widget.list.length >= 5) _item(4),
+            ],
       );
 
   Widget _item(int index) {
@@ -124,7 +137,9 @@ class _OverviewWidgetState extends State<OverviewWidget> {
     return Container(
       height: 30,
       padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-      color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+      color: index.isOdd
+          ? AppColors.bgPaper
+          : AppColors.bgPaper.withValues(alpha: 0.5),
       child: Column(
         children: <Widget>[
           Expanded(
@@ -141,7 +156,8 @@ class _OverviewWidgetState extends State<OverviewWidget> {
                 _itemName(item),
                 const SizedBox(width: 2),
                 if (MediaQuery.of(context).size.width >= 1280) _itemWorld(item),
-                if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
+                if (MediaQuery.of(context).size.width >= 1280)
+                  const SizedBox(width: 10),
                 _itemValue(item),
               ],
             ),
@@ -158,7 +174,9 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         style: TextStyle(
           fontSize: 11,
           height: 17 / 11,
-          color: item.isOnline ? Colors.transparent : AppColors.textSecondary.withValues(alpha: 0.5),
+          color: item.isOnline
+              ? Colors.transparent
+              : AppColors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 
