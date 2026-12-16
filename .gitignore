@@ -149,3 +149,6 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+
+# Vercel build cache (Flutter SDK + pub cache)
+node_modules/
