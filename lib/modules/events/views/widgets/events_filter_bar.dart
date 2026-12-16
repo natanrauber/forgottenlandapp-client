@@ -8,8 +8,9 @@ import '../../../shared/controllers/worlds_controller.dart';
 import '../../controllers/events_controller.dart';
 import 'events_info_button.dart';
 
-/// Events filters in the master highscores filter-bar idiom: bgDefault
-/// rounded bar with searchable dropdowns (type + world).
+/// Events filters in the master highscores filter-bar idiom: type is
+/// a button-like segmented selector above the world dropdown, as in
+/// the redesign.
 class EventsFilterBar extends StatefulWidget {
   @override
   State<EventsFilterBar> createState() => _EventsFilterBarState();
@@ -26,11 +27,6 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
     'Death': 'death',
   };
 
-  String get _typeLabel => _types.entries
-      .firstWhere(
-          (MapEntry<String, String> e) => e.value == eventsCtrl.type.value)
-      .key;
-
   @override
   Widget build(BuildContext context) => Obx(
         () => Container(
@@ -41,11 +37,11 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
           child: Column(
             children: <Widget>[
+              _type(),
+              const SizedBox(height: 10),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Expanded(child: _type()),
-                  const SizedBox(width: 10),
                   Expanded(child: _world()),
                   const Padding(
                       padding: EdgeInsets.only(top: 14),
@@ -70,19 +66,19 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
         ),
       );
 
-  Widget _type() => CustomDropdown<String>(
-        loading: eventsCtrl.isLoading.value,
-        labelText: 'Type',
-        selectedItem: _typeLabel,
-        itemList: _types.keys.toList(),
-        popupItemBuilder: (_, String? value, __) =>
-            _popupItem(value, _typeLabel),
-        onChanged: (String? value) async {
-          if (value == null || value == _typeLabel) return;
-          DsAnalytics.componentSelect('dropdown', 'events_type');
-          eventsCtrl.type.value = _types[value]!;
+  Widget _type() => AppSegmentedControl<String>(
+        semanticLabel: 'Event type',
+        analyticsLabel: 'events_type',
+        enabled: !eventsCtrl.isLoading.value,
+        selected: eventsCtrl.type.value,
+        onChanged: (String type) async {
+          eventsCtrl.type.value = type;
           await eventsCtrl.loadEvents();
         },
+        segments: _types.entries
+            .map((MapEntry<String, String> e) => AppSegment<String>(
+                value: e.value, label: e.key, semanticLabel: '${e.key} events'))
+            .toList(),
       );
 
   Widget _world() => CustomDropdown<World>(

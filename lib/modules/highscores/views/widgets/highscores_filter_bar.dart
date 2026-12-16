@@ -37,7 +37,10 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
             children: <Widget>[
               //
               const SizedBox(height: 11),
-
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+                child: _category(),
+              ),
               SizedBox(
                 height: 53,
                 child: ListView(
@@ -46,7 +49,6 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
                   shrinkWrap: true,
                   physics: const BouncingScrollPhysics(),
                   children: <Widget>[
-                    _category(),
                     _timeframe(),
                     _world(),
                     _battleyeType(),
@@ -309,22 +311,29 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         ),
       );
 
-  Widget _category() => _dropdown<String>(
-        labelText: 'Category',
-        selectedItem: highscoresCtrl.category.value,
-        itemList: LIST.category,
-        onChanged: (String? value) async {
-          if (value is! String) return;
+  // Category is the primary switch: button-like segmented selector
+  // above the dropdowns, as in the redesign.
+  Widget _category() => AppSegmentedControl<String>(
+        semanticLabel: 'Highscore category',
+        analyticsLabel: 'highscores_category',
+        isScrollable: true,
+        enabled: !highscoresCtrl.isLoading.value,
+        selected: highscoresCtrl.category.value,
+        onChanged: (String value) {
           if (value == 'Experience gained' || value == 'Online time') {
             final String category = value.toLowerCase().replaceAll(' ', '');
             final String timeframe = highscoresCtrl.timeframe.value
                 .toLowerCase()
                 .replaceAll(' ', '');
-            return Get.toNamed('/highscores/$category/$timeframe');
+            Get.toNamed('/highscores/$category/$timeframe');
+            return;
           }
-          return Get.toNamed(
-              '/highscores/${value.toLowerCase().replaceAll(' ', '')}');
+          Get.toNamed('/highscores/${value.toLowerCase().replaceAll(' ', '')}');
         },
+        segments: LIST.category
+            .map((String category) =>
+                AppSegment<String>(value: category, label: category))
+            .toList(),
       );
 
   Widget _timeframe() => Obx(
