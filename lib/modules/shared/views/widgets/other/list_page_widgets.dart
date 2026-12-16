@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 
@@ -55,6 +56,62 @@ class FilterActionButton extends StatelessWidget {
           style: TextStyle(
             color: isLoading ? AppColors.textSecondary : AppColors.primary,
           ),
+        ),
+      );
+}
+
+/// Search-only top filter bar (books / npcs / creatures), same bgDefault
+/// rounded container as the highscores/online filter bars. Debounces
+/// typing like the library pages did inline; [header] sits above the
+/// search field (creatures category selector).
+class SearchFilterBar extends StatefulWidget {
+  const SearchFilterBar({
+    super.key,
+    required this.controller,
+    required this.loading,
+    required this.onSearch,
+    this.header,
+  });
+  final TextEditingController controller;
+  final bool loading;
+  final VoidCallback onSearch;
+  final Widget? header;
+  @override
+  State<SearchFilterBar> createState() => _SearchFilterBarState();
+}
+
+class _SearchFilterBarState extends State<SearchFilterBar> {
+  Timer? _timer;
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Container(
+        decoration: BoxDecoration(
+          color: AppColors.bgDefault,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+        ),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+        child: Column(
+          children: <Widget>[
+            if (widget.header != null) ...<Widget>[
+              widget.header!,
+              const SizedBox(height: 10),
+            ],
+            CustomTextField(
+              loading: widget.loading,
+              label: 'Search',
+              controller: widget.controller,
+              onChanged: (_) {
+                _timer?.cancel();
+                _timer =
+                    Timer(const Duration(milliseconds: 250), widget.onSearch);
+              },
+            ),
+          ],
         ),
       );
 }

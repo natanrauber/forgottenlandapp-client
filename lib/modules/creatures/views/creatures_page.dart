@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
 import '../../shared/views/widgets/other/app_page.dart';
+import 'widgets/creatures_filter_bar.dart';
 import '../controllers/creature_controller.dart';
 import '../models/creature_entry.dart';
 import 'components/creature_entry_widget.dart';
@@ -17,25 +16,36 @@ class CreaturesPage extends StatefulWidget {
 class _CreaturesPageState extends State<CreaturesPage> {
   CreatureController creatureCtrl = Get.find<CreatureController>();
 
-  Timer searchTimer = Timer(Duration.zero, () {});
-
   @override
-  Widget build(BuildContext context) => AppPage(
-        screenName: 'creatures',
-        postFrameCallback: creatureCtrl.getAll,
-        onRefresh: creatureCtrl.getAll,
-        body: Column(
-          children: <Widget>[
-            _title(),
-            _divider(),
-            _categoryTabs(),
-            const SizedBox(height: 10),
-            _searchBar(),
-            const SizedBox(height: 10),
-            _body(),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final bool wide = MediaQuery.of(context).size.width >= 800;
+    return AppPage(
+      screenName: 'creatures',
+      postFrameCallback: creatureCtrl.getAll,
+      onRefresh: creatureCtrl.getAll,
+      padding:
+          wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      topWidget: wide ? CreaturesFilterBar() : null,
+      body: Column(
+        children: <Widget>[
+          if (!wide) CreaturesFilterBar(),
+          if (!wide) const SizedBox(height: 5),
+          Padding(
+            padding: wide
+                ? EdgeInsets.zero
+                : const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: <Widget>[
+                _title(),
+                _divider(),
+                _body(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _title() => SelectableText(
         'Creatures',
@@ -45,35 +55,6 @@ class _CreaturesPageState extends State<CreaturesPage> {
   Widget _divider() => Container(
         margin: const EdgeInsets.only(top: 10, bottom: 20),
         child: const Divider(height: 1),
-      );
-
-  Widget _searchBar() => CustomTextField(
-        loading: creatureCtrl.isLoading.isTrue,
-        label: 'Search',
-        controller: creatureCtrl.searchController,
-        onChanged: (_) {
-          if (searchTimer.isActive) searchTimer.cancel();
-
-          searchTimer = Timer(
-            const Duration(milliseconds: 250),
-            () => creatureCtrl.filterList(),
-          );
-        },
-      );
-
-  // Category switch: button-like segmented selector, as in the redesign.
-  Widget _categoryTabs() => Obx(
-        () => AppSegmentedControl<String>(
-          semanticLabel: 'Creature category',
-          analyticsLabel: 'creatures_category',
-          isScrollable: true,
-          selected: creatureCtrl.selectedCategory.value,
-          onChanged: creatureCtrl.selectCategory,
-          segments: CreatureController.categories
-              .map((String category) =>
-                  AppSegment<String>(value: category, label: category))
-              .toList(),
-        ),
       );
 
   Widget _body() => Obx(
