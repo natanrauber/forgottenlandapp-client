@@ -51,7 +51,11 @@ class _SplashPageState extends State<SplashPage> {
 
   void _redirect() {
     appCtrl.visitedSplash = true;
-    Get.offNamed<dynamic>(args?.redirectRoute ?? Routes.home.name);
+    final String route = args?.redirectRoute ?? Routes.home.name;
+    // Keep home under a deep-linked page so back returns there
+    // instead of leaving the app (single-entry history).
+    Get.offNamed<dynamic>(Routes.home.name);
+    if (route != Routes.home.name) Get.toNamed<dynamic>(route);
   }
 
   @override
