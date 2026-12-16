@@ -81,7 +81,17 @@ class _AppPageState extends State<AppPage> {
     final double width = MediaQuery.of(context).size.width;
 
     return PopScope(
-      canPop: widget.canPop,
+      // Intercept back so a single-entry stack (deep link) falls
+      // back to home instead of exiting the app.
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (didPop || !widget.canPop) return;
+        if (Navigator.of(context).canPop()) {
+          Get.back<dynamic>();
+        } else if (Get.currentRoute != Routes.home.name) {
+          Get.offNamed<dynamic>(Routes.home.name);
+        }
+      },
       child: Screenshot(
         controller: screenshotCtrl,
         child: GestureDetector(
