@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
 import '../../../character/controllers/character_controller.dart';
 import '../../../shared/views/widgets/other/app_page.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import '../../controllers/events_controller.dart';
 import '../../models/event_entry.dart';
 import '../widgets/event_item_card.dart';
@@ -95,20 +95,13 @@ class _EventsPageState extends State<EventsPage> {
     );
   }
 
-  Widget _loading() => const Center(
-        child: SizedBox(
-            height: 100, width: 100, child: Center(child: LoadingIndicator())),
-      );
+  Widget _loading() => const PageLoading();
 
   Widget _reloadButton() {
     if (eventsCtrl.pageCtrl.value >= 20 || eventsCtrl.loadedAll.value) {
       return Container(height: 100);
     }
-    return IconButton(
-      tooltip: 'Reload',
-      constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
-      onPressed: () => eventsCtrl.loadEvents(newPage: true),
-      icon: const Icon(Icons.refresh, size: 40, color: AppColors.textSecondary),
-    );
+    return PageReloadButton(
+        onPressed: () => eventsCtrl.loadEvents(newPage: true));
   }
 }
