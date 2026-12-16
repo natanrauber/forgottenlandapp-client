@@ -70,6 +70,7 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
         child: CustomDropdown<String>(
           loading: eventsCtrl.isLoading.value,
           labelText: 'Type',
+          analyticsLabel: 'events_type',
           selectedItem: _typeLabel,
           itemList: _types.keys.toList(),
           popupItemBuilder: (_, String? value, __) => Padding(
@@ -86,7 +87,6 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
           ),
           onChanged: (String? value) async {
             if (value == null || value == _typeLabel) return;
-            DsAnalytics.componentSelect('dropdown', 'events_type');
             eventsCtrl.type.value = _types[value]!;
             await _loadEvents();
           },
