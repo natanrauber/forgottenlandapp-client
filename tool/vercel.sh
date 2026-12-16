@@ -28,6 +28,13 @@ else
   echo "Flutter $version cache hit"
 fi
 git config --global --add safe.directory "$flutter" || true
+# Cache restore can lose the version tag / tool stamp, which makes Flutter
+# report 0.0.0-unknown and rebuild the tool. Restore both from HEAD.
+git -C "$flutter" tag -f "$version" HEAD 2>/dev/null || true
+if [ -f "$flutter/bin/cache/flutter_tools.snapshot" ]; then
+  printf '%s:' "$(git -C "$flutter" rev-parse HEAD)" > "$flutter/bin/cache/flutter_tools.stamp"
+fi
+echo "Flutter SDK HEAD $(git -C "$flutter" rev-parse --short HEAD 2>/dev/null) tags: $(git -C "$flutter" tag --points-at HEAD 2>/dev/null | tr '\n' ' ')"
 
 case "${1:-}" in
   install) "$flutter/bin/flutter" pub get ;;
