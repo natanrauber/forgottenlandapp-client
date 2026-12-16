@@ -139,12 +139,17 @@ class OverviewWidget extends StatelessWidget {
     return fraction.clamp(0.0, 1.0);
   }
 
-  Color _valueColor(BuildContext context, HighscoresEntry item) {
-    final int top = topValue ?? list.first.value ?? 0;
-    final int current = item.value ?? 0;
+  Color _valueColor(BuildContext context, HighscoresEntry item) =>
+      valueGradientColor(
+          barColorLast ?? context.colors.link,
+          barColorFirst ?? context.colors.link,
+          item.value ?? 0,
+          topValue ?? list.first.value ?? 0);
+}
 
-    final double t = top <= 0 ? 0 : (current / top).clamp(0.0, 1.0);
-    return Color.lerp(barColorLast ?? context.colors.link,
-        barColorFirst ?? context.colors.link, t)!;
-  }
+/// Value gradient shared by the overview previews and the highscores
+/// page: [last] at 0, [first] at [top], lerped by value fraction.
+Color valueGradientColor(Color last, Color first, int current, int top) {
+  final double t = top <= 0 ? 0 : (current / top).clamp(0.0, 1.0);
+  return Color.lerp(last, first, t)!;
 }
