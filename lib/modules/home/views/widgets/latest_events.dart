@@ -27,7 +27,7 @@ class _LatestEventsState extends State<LatestEvents> {
     super.initState();
     if (homeCtrl.latestEvents.isEmpty) {
       WidgetsBinding.instance
-          .addPostFrameCallback((_) => homeCtrl.getLatestEvents());
+          .addPostFrameCallback((_) => homeCtrl.getOverview());
     }
   }
 
@@ -55,7 +55,7 @@ class _LatestEventsState extends State<LatestEvents> {
 
   Widget _body() {
     final bool loading =
-        homeCtrl.isLoadingLatestEvents.value && homeCtrl.latestEvents.isEmpty;
+        homeCtrl.isLoadingOverview.value && homeCtrl.latestEvents.isEmpty;
     return ShimmerLoading(
       isLoading: loading,
       child: ClipRRect(
@@ -124,7 +124,7 @@ class _LatestEventsState extends State<LatestEvents> {
   void _onTap() {
     DsAnalytics.componentTap('sidebar_preview', 'sidebar_latest_events');
     if (homeCtrl.latestEvents.isEmpty) {
-      homeCtrl.getLatestEvents();
+      homeCtrl.getOverview();
       return;
     }
     Get.toNamed<dynamic>(Routes.events.name);
