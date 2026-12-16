@@ -10,7 +10,7 @@ flutter="$cache/flutter-$version"
 export PUB_CACHE="$cache/pub-cache" BOT=true
 mkdir -p "$cache" "$PUB_CACHE"
 
-for old in "$cache"/flutter-*; do
+for old in "$cache"/flutter-[0-9]*; do
   [ "$old" = "$flutter" ] || rm -rf "$old"
 done
 
