@@ -28,9 +28,9 @@ class _CreaturesPageState extends State<CreaturesPage> {
           children: <Widget>[
             _title(),
             _divider(),
-            _searchBar(),
-            const SizedBox(height: 10),
             _categoryTabs(),
+            const SizedBox(height: 10),
+            _searchBar(),
             const SizedBox(height: 10),
             _body(),
           ],
