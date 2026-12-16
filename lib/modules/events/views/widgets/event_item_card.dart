@@ -44,7 +44,7 @@ class EventItemCard extends StatelessWidget {
 
   String get _semanticLabel => <String>[
         item.character ?? '',
-        'level ${item.level ?? ''}',
+        'level ${item.displayLevel ?? ''}',
         item.label,
         if (!_isDeath) item.levelChange,
         if (item.levelAmountText.isNotEmpty) item.levelAmountText,
@@ -98,7 +98,7 @@ class EventItemCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 13, height: 20 / 13)),
-            Text('Lv ${item.level ?? ''}',
+            Text('Lv ${item.displayLevel ?? ''}',
                 style: const TextStyle(
                     fontSize: 13, height: 20 / 13, color: AppColors.primary)),
           ),

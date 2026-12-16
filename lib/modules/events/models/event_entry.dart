@@ -58,6 +58,19 @@ class EventEntry {
     }
   }
 
+  /// Level shown on the row: the player's level at the time of the
+  /// event. Enriched death rows already carry the level at death, but
+  /// placeholder deaths (sentinel death_time, killer not enriched yet)
+  /// and pre-expansion rows carry the post-death level, so for those
+  /// the level at death is previousLevel (39 -> died -> 38 shows 39;
+  /// the paired level-down row shows 38).
+  int? get displayLevel =>
+      type == 'death' &&
+              (deathTime?.startsWith('${date}T00:00:00') ?? true) &&
+              (previousLevel ?? 0) > (level ?? 0)
+          ? previousLevel
+          : level;
+
   String get levelChange => '${previousLevel ?? ''} → ${level ?? ''}';
 
   /// Signed level change: +1/+2 for advancements, -1/-2 for level
