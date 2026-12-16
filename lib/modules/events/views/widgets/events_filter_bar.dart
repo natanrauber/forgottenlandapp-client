@@ -65,6 +65,23 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
             padding: EdgeInsets.only(right: 14, top: 5),
             child: EventsInfoButton(size: 18),
           ),
+          below: <Widget>[
+            const SizedBox(height: 5),
+            Container(
+              height: 53,
+              padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+              child: Row(
+                children: <Widget>[
+                  Expanded(child: _searchBar()),
+                  const SizedBox(width: 10),
+                  _searchButton(),
+                  if (_anyFilterSelected) const SizedBox(width: 10),
+                  if (_anyFilterSelected) _clearButton(),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
         ),
       );
 
@@ -103,4 +120,78 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
           ),
         ),
       );
+
+  bool get _anyFilterSelected =>
+      eventsCtrl.type.value != 'all' ||
+      eventsCtrl.world.value.name != 'All' ||
+      eventsCtrl.searchController.text.trim().isNotEmpty;
+
+  Widget _searchBar() => CustomTextField(
+        loading: eventsCtrl.isLoading.isTrue,
+        label: 'Search',
+        controller: eventsCtrl.searchController,
+        onEditingComplete: _search,
+      );
+
+  void _search() {
+    dismissKeyboard(context);
+    eventsCtrl.searchController.text = eventsCtrl.searchController.text.trim();
+    _loadEvents();
+  }
+
+  double get _buttonWidth =>
+      (FilterBarMetrics.fieldWidth(MediaQuery.of(context).size.width) - 10) / 2;
+
+  Widget _searchButton() => ClickableContainer(
+        onTap: _search,
+        semanticLabel: 'Search',
+        analyticsLabel: 'events_search',
+        height: 48,
+        constraints: BoxConstraints(minWidth: _buttonWidth),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgDefault,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
+        ),
+        child: Text(
+          'Search',
+          style: TextStyle(
+            color: eventsCtrl.isLoading.value
+                ? context.colors.textSecondary
+                : context.colors.primary,
+          ),
+        ),
+      );
+
+  Widget _clearButton() => ClickableContainer(
+        semanticLabel: 'Clear filters',
+        analyticsLabel: 'events_clear_filters',
+        onTap: eventsCtrl.isLoading.value ? null : _clearFilters,
+        height: 48,
+        constraints: BoxConstraints(minWidth: _buttonWidth),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        alignment: Alignment.center,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.iosCard),
+        ),
+        child: Text(
+          'Clear',
+          style: TextStyle(
+            color: eventsCtrl.isLoading.value
+                ? context.colors.textSecondary
+                : context.colors.primary,
+          ),
+        ),
+      );
+
+  void _clearFilters() {
+    eventsCtrl.type.value = 'all';
+    eventsCtrl.world.value = World(name: 'All');
+    eventsCtrl.searchController.clear();
+    _loadEvents();
+  }
 }
