@@ -37,16 +37,22 @@ class _AppHeaderState extends State<AppHeader> {
         leading: const AccountButton(),
         actions: <Widget>[
           Obx(
-            () => Switch(
-              value: appCtrl.isLightTheme.value,
-              onChanged: appCtrl.setLightTheme,
-              thumbColor: const WidgetStatePropertyAll(AppColors.primary),
-              trackColor: const WidgetStatePropertyAll(AppColors.bgDefault),
-              trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
-              thumbIcon: WidgetStateProperty.resolveWith(
-                (states) => Icon(
-                  states.contains(WidgetState.selected) ? CupertinoIcons.sun_max_fill : CupertinoIcons.moon_fill,
-                  color: AppColors.bgDefault,
+            () => SizedBox(
+              width: 44,
+              child: Transform.scale(
+                scale: 0.85,
+                child: Switch(
+                  value: appCtrl.isLightTheme.value,
+                  onChanged: appCtrl.setLightTheme,
+                  thumbColor: const WidgetStatePropertyAll(AppColors.primary),
+                  trackColor: const WidgetStatePropertyAll(AppColors.bgDefault),
+                  trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+                  thumbIcon: WidgetStateProperty.resolveWith(
+                    (states) => Icon(
+                      states.contains(WidgetState.selected) ? CupertinoIcons.sun_max_fill : CupertinoIcons.moon_fill,
+                      color: AppColors.bgDefault,
+                    ),
+                  ),
                 ),
               ),
             ),
