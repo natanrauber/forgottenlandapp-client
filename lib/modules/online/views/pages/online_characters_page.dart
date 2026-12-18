@@ -3,9 +3,9 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
 import '../../../character/controllers/character_controller.dart';
-import '../../controllers/online_controller.dart';
-import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import '../../../shared/views/widgets/other/app_page.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
+import '../../controllers/online_controller.dart';
 import '../widgets/online_entry_widget.dart';
 import '../widgets/online_filters_widget.dart';
 
@@ -37,16 +37,16 @@ class _OnlineCharactersPageState extends State<OnlineCharactersPage> {
       screenName: 'online',
       postFrameCallback: _loadOnlineData,
       onRefresh: _loadOnlineData,
-      padding: wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
       topWidget: wide ? OnlineFilters() : null,
       body: Column(
         children: <Widget>[
           //
           if (!wide) OnlineFilters(),
-          if (!wide) const SizedBox(height: 16),
+          if (!wide) const SizedBox(height: 5),
 
           Padding(
-            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 16),
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
             child: _body(),
           ),
         ],
@@ -56,24 +56,11 @@ class _OnlineCharactersPageState extends State<OnlineCharactersPage> {
 
   Widget _body() => Obx(
         () {
-          if (onlineCtrl.isLoading.value) return _loading();
+          if (onlineCtrl.isLoading.value) return const PageLoading();
           if (onlineCtrl.filteredList.isNotEmpty) return _listBuilder();
           if (!onlineCtrl.isLoading.value) return _reloadButton();
           return Container();
         },
-      );
-
-  Widget _loading() => Center(
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(37.5),
-          child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
-          ),
-        ),
       );
 
   Widget _listBuilder() => ListView.builder(
@@ -94,17 +81,5 @@ class _OnlineCharactersPageState extends State<OnlineCharactersPage> {
     );
   }
 
-  Widget _reloadButton() => GestureDetector(
-        onTap: onlineCtrl.getOnlineCharacters,
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(30),
-          child: Icon(
-            Icons.refresh,
-            size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
-          ),
-        ),
-      );
+  Widget _reloadButton() => PageReloadButton(onPressed: onlineCtrl.getOnlineCharacters);
 }

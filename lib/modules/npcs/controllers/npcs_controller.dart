@@ -11,7 +11,9 @@ import '../../../core/controller.dart';
 class NpcsController extends Controller {
   final List<NPC> _rawList = <NPC>[];
   RxList<NPC> npcs = <NPC>[].obs;
-  MyHttpResponse response = MyHttpResponse();
+  // MyHttpResponse.error is true unless statusCode is 2xx, so the
+  // idle/success state must carry 200 or the page always shows error.
+  MyHttpResponse response = MyHttpResponse(statusCode: 200);
   RxBool isLoadingNpc = false.obs;
 
   TextController searchController = TextController();
@@ -23,7 +25,7 @@ class NpcsController extends Controller {
     isLoading.value = true;
     // Clear a stale error (e.g. from a failed transcript load) so the
     // page's "Try again" action can actually recover the list.
-    response = MyHttpResponse();
+    response = MyHttpResponse(statusCode: 200);
 
     try {
       final String raw = await rootBundle.loadString('assets/npcs/npc_list.json');
@@ -33,6 +35,7 @@ class NpcsController extends Controller {
       }
 
       filterList();
+      response = MyHttpResponse(statusCode: 200);
     } catch (_) {
       response = MyHttpResponse(statusCode: 500);
     } finally {
@@ -50,9 +53,9 @@ class NpcsController extends Controller {
       final String raw = await rootBundle.loadString('assets/npcs/text/Rookgaard/$name.txt');
       npc.updateFromJson(<String, dynamic>{'data': raw});
     } catch (_) {
-      // A missing asset must never leave the row stuck on a spinner with
-      // retries disabled: report the failure and always reset the flag.
-      response = MyHttpResponse(statusCode: 500);
+      // A missing transcript must not poison the list response (the
+      // page would swap the whole list for the error state); the row
+      // simply stays without transcript text.
     } finally {
       isLoadingNpc.value = false;
     }

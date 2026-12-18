@@ -4,6 +4,7 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
 import '../../shared/views/widgets/other/app_page.dart';
+import '../../shared/views/widgets/other/list_page_widgets.dart';
 import '../controllers/bazaar_controller.dart';
 import 'components/auction_widget.dart';
 import 'components/bazaar_filter_widget.dart';
@@ -17,43 +18,37 @@ class _BazaarPageState extends State<BazaarPage> {
   final BazaarController bazaarCtrl = Get.find<BazaarController>();
 
   @override
-  Widget build(BuildContext context) => AppPage(
-        screenName: 'bazaar',
-        postFrameCallback: bazaarCtrl.getAuctions,
-        onRefresh: bazaarCtrl.getAuctions,
-        padding: const EdgeInsets.symmetric(vertical: 20),
-        body: Column(
-          children: <Widget>[
-            BazaarFilters(),
-            const SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: _body(),
-            ),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final bool wide = MediaQuery.of(context).size.width >= 800;
+
+    return AppPage(
+      screenName: 'bazaar',
+      postFrameCallback: bazaarCtrl.getAuctions,
+      onRefresh: bazaarCtrl.getAuctions,
+      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
+      topWidget: wide ? BazaarFilters() : null,
+      body: Column(
+        children: <Widget>[
+          //
+          if (!wide) BazaarFilters(),
+          if (!wide) const SizedBox(height: 5),
+
+          Padding(
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
+            child: _body(),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _body() => Obx(
         () {
-          if (bazaarCtrl.isLoading.value) return _loading();
+          if (bazaarCtrl.isLoading.value) return const PageLoading();
           if (bazaarCtrl.filteredList.isNotEmpty) return _listBuilder();
           if (!bazaarCtrl.isLoading.value) return _reloadButton();
           return Container();
         },
-      );
-
-  Widget _loading() => Center(
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(37.5),
-          child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
-          ),
-        ),
       );
 
   Widget _listBuilder() => ListView.builder(

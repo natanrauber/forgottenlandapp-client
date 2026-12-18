@@ -33,8 +33,8 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         child: SelectableText(
           'Online now',
           style: TextStyle(
-            fontSize: 13,
-            height: 22 / 13,
+            fontSize: 11,
+            height: 22 / 11,
           ),
         ),
       );
@@ -42,7 +42,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
   Widget _body() => ShimmerLoading(
         isLoading: homeCtrl.overviewOnline.isEmpty && homeCtrl.isLoadingOverview.value,
         child: ClickableContainer(
-          height: 695,
+          height: 450,
           enabled: !homeCtrl.isLoadingOverview.value && homeCtrl.overviewOnline.isEmpty,
           onTap: homeCtrl.getOverview,
           alignment: Alignment.centerLeft,
@@ -50,7 +50,11 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           color: AppColors.bgPaper,
           hoverColor: AppColors.bgHover,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(AppRadius.panel),
+            border: Border.all(
+              width: 2,
+              color: AppColors.textSecondary.withValues(alpha: 0.25),
+            ),
           ),
           child: Builder(
             builder: (_) {
@@ -94,7 +98,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: homeCtrl.overviewOnline.length > 25 ? 25 : homeCtrl.overviewOnline.length,
+            itemCount: homeCtrl.overviewOnline.length > 15 ? 15 : homeCtrl.overviewOnline.length,
             itemBuilder: (_, int index) => _item(homeCtrl.overviewOnline[index]),
           ),
           Expanded(child: Container()),
@@ -153,11 +157,15 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),
+          border: Border.all(
+            width: 2,
+            color: AppColors.textSecondary.withValues(alpha: 0.25),
+          ),
         ),
         child: const Text(
           'See all',
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 11,
             color: AppColors.primary,
           ),
         ),

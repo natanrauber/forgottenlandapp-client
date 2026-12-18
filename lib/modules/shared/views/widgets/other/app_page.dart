@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:screenshot/screenshot.dart';
 
 import '../../../../../core/routes.dart';
-import '../../../../../utils/utils.dart';
 import '../../../../home/home.dart';
 import '../../../../home/views/widgets/features_menu.dart';
 import '../../../../main/app_controller.dart';
@@ -24,7 +23,7 @@ class AppPage extends StatefulWidget {
     this.postFrameCallback,
     this.onRefresh,
     this.onNotification,
-    this.padding = const EdgeInsets.fromLTRB(12, 12, 12, 60),
+    this.padding = const EdgeInsets.fromLTRB(8, 8, 8, 64),
     this.canPop = true,
     this.maxWidth = 800,
     this.fullScreen = false,
@@ -82,7 +81,17 @@ class _AppPageState extends State<AppPage> {
     final double width = MediaQuery.of(context).size.width;
 
     return PopScope(
-      canPop: widget.canPop,
+      // Intercept back so a single-entry stack (deep link) falls
+      // back to home instead of exiting the app.
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (didPop || !widget.canPop) return;
+        if (Navigator.of(context).canPop()) {
+          Get.back<dynamic>();
+        } else if (Get.currentRoute != Routes.home.name) {
+          Get.offNamed<dynamic>(Routes.home.name);
+        }
+      },
       child: Screenshot(
         controller: screenshotCtrl,
         child: GestureDetector(
@@ -99,13 +108,13 @@ class _AppPageState extends State<AppPage> {
                   onNotification: widget.onNotification,
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: width >= 600 ? EdgeInsets.fromLTRB(16, 16, 16, 0) : EdgeInsets.zero,
+                    padding: width >= 600 ? EdgeInsets.fromLTRB(12, 12, 12, 0) : EdgeInsets.zero,
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         if (MediaQuery.of(context).size.width >= 800) ...<Widget>[
                           FeaturesMenu(),
-                          const SizedBox(width: 16),
+                          const SizedBox(width: 12),
                         ],
                         Expanded(
                           flex: 5,
@@ -135,7 +144,7 @@ class _AppPageState extends State<AppPage> {
                           ),
                         ),
                         if (MediaQuery.of(context).size.width >= 1000) ...<Widget>[
-                          const SizedBox(width: 16),
+                          const SizedBox(width: 12),
                           Expanded(
                             flex: 3,
                             child: OverviewAll(),
@@ -207,7 +216,7 @@ class _AppPageState extends State<AppPage> {
 
   BoxDecoration get _bodyDecoration {
     final double width = MediaQuery.of(context).size.width;
-    final double borderRadius = (width >= widget.maxWidth) ? 6 : 0;
+    final double borderRadius = (width >= widget.maxWidth) ? 14 : 0;
 
     return BoxDecoration(
       borderRadius: BorderRadius.only(
@@ -224,7 +233,7 @@ class _AppPageState extends State<AppPage> {
     final double verticalPadding = widget.padding?.along(Axis.vertical) ?? 0;
 
     return BoxConstraints(
-      minHeight: height - appBarHeight - verticalPadding,
+      minHeight: MediaQuery.of(context).size.width >= 800 ? 1500 : height - appBarHeight - verticalPadding,
     );
   }
 }

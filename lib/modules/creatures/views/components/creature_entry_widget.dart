@@ -30,7 +30,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
         color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
         border: Border.all(color: AppColors.bgPaper),
       );
 
@@ -40,7 +40,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: Row(
           children: <Widget>[
@@ -77,8 +77,6 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
       return Text(
         widget.entry.name ?? '',
         style: const TextStyle(
-          fontSize: 13,
-          height: 16 / 13,
           color: AppColors.primary,
         ),
         textAlign: TextAlign.left,
@@ -88,8 +86,6 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
     return Text(
       widget.entry.name ?? '',
       style: const TextStyle(
-        fontSize: 13,
-        height: 32 / 13,
         color: AppColors.primary,
       ),
       maxLines: 1,
@@ -107,8 +103,6 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         child: BetterText(
           _resultText,
           style: const TextStyle(
-            fontSize: 12,
-            height: 18 / 12,
             color: AppColors.textSecondary,
           ),
           textAlign: TextAlign.left,
@@ -138,7 +132,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: Icon(
           expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,

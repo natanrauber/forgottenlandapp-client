@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import '../../../core/controller.dart';
 import '../../../core/routes.dart';
 import '../../../main.dart';
+import '../../events/models/event_entry.dart';
 
 class HomeController extends Controller {
   HomeController(this.httpClient);
@@ -21,6 +22,8 @@ class HomeController extends Controller {
   RxList<HighscoresEntry> overviewRookmaster = <HighscoresEntry>[].obs;
   RxList<HighscoresEntry> overviewExperience = <HighscoresEntry>[].obs;
   RxList<HighscoresEntry> overviewOnline = <HighscoresEntry>[].obs;
+  RxList<EventEntry> latestEvents = <EventEntry>[].obs;
+  RxBool isLoadingLatestEvents = false.obs;
 
   Timer? timerOverview;
   Timer? timerNews;
@@ -28,10 +31,13 @@ class HomeController extends Controller {
 
   Future<MyHttpResponse> getNews({bool showLoading = true}) async {
     if (showLoading) isLoading.value = true;
-    final MyHttpResponse response = await httpClient.get('${env[EnvVar.pathTibiaDataApi]}/news/latest');
+    final MyHttpResponse response =
+        await httpClient.get('${env[EnvVar.pathTibiaDataApi]}/news/latest');
 
     if (response.success) {
-      news.value = (response.dataAsMap['news'] as List<dynamic>).map((dynamic e) => News.fromJson(e)).toList();
+      news.value = (response.dataAsMap['news'] as List<dynamic>)
+          .map((dynamic e) => News.fromJson(e))
+          .toList();
     }
 
     isLoading.value = false;
@@ -53,21 +59,61 @@ class HomeController extends Controller {
   }
 
   Future<MyHttpResponse> _fetchOverview() async {
-    final MyHttpResponse response = await httpClient.get('${env[EnvVar.pathForgottenLandApi]}/highscores/overview');
+    final MyHttpResponse response = await httpClient
+        .get('${env[EnvVar.pathForgottenLandApi]}/highscores/overview');
 
     if (response.success) {
       final Overview overview = Overview.fromJson(
-        (response.dataAsMap['data'] as Map<String, dynamic>?) ?? <String, dynamic>{},
+        (response.dataAsMap['data'] as Map<String, dynamic>?) ??
+            <String, dynamic>{},
       );
       overviewExpgain.value = overview.experiencegained.toList();
-      overviewOnlinetime.value =
-          overview.onlinetime.map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e)).toList();
+      overviewOnlinetime.value = overview.onlinetime
+          .map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e))
+          .toList();
       overviewRookmaster.value = overview.rookmaster.toList();
       overviewExperience.value = overview.experience.toList();
-      overviewOnline.value = overview.online.map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e)).toList();
+      overviewOnline.value = overview.online
+          .map((OnlineEntry e) => HighscoresEntry.fromOnlineEntry(e))
+          .toList();
+      // Latest events ride along with the overview (top 5); the full
+      // list is only fetched when the Events page opens. Fallback to the
+      // separate endpoint only against an older API without `events`.
+      final Map<String, dynamic> data =
+          (response.dataAsMap['data'] as Map<String, dynamic>?) ??
+              <String, dynamic>{};
+      if (data.containsKey('events')) {
+        latestEvents.value =
+            overview.events.map(EventEntry.fromJson).take(5).toList();
+      } else {
+        getLatestEvents();
+      }
     }
 
     return response;
+  }
+
+  /// Latest 5 events for the "Latest events" widget, from the same
+  /// endpoint as the Events page (first page, all worlds/types).
+  Future<void> getLatestEvents() async {
+    if (isLoadingLatestEvents.value) return;
+    isLoadingLatestEvents.value = true;
+    try {
+      final MyHttpResponse response = await httpClient.get(
+        '${env[EnvVar.pathForgottenLandApi]}/events/all/all/1',
+      );
+      if (response.success && response.dataAsMap['data'] is List<dynamic>) {
+        final List<dynamic> rows = response.dataAsMap['data'] as List<dynamic>;
+        latestEvents.value = rows
+            .whereType<Map<String, dynamic>>()
+            .map(EventEntry.fromJson)
+            .take(5)
+            .toList();
+      }
+    } catch (e) {
+      customPrint(e, color: PrintColor.red);
+    }
+    isLoadingLatestEvents.value = false;
   }
 
   void runTimer() {
@@ -75,6 +121,7 @@ class HomeController extends Controller {
       timerOverview = Timer.periodic(
         const Duration(minutes: 5),
         (_) {
+          // Latest events refresh with the overview.
           if (isLoadingOverview.value) return;
           getOverview();
         },

@@ -4,6 +4,28 @@ import 'package:forgottenlandapp_models/models.dart';
 
 import '../../../shared/views/widgets/other/blinking_circle.dart';
 
+/// One overview row: shared layout in OverviewWidget, dedicated
+/// leading widget (rank for highscores, icon for events).
+class OverviewRow {
+  const OverviewRow({
+    required this.leading,
+    required this.name,
+    this.world,
+    required this.value,
+    this.valueColor,
+    this.trailing,
+    this.bar,
+  });
+
+  final Widget leading;
+  final String name;
+  final String? world;
+  final String value;
+  final Color? valueColor;
+  final Widget? trailing;
+  final Widget? bar;
+}
+
 class OverviewWidget extends StatefulWidget {
   const OverviewWidget({
     super.key,
@@ -17,6 +39,8 @@ class OverviewWidget extends StatefulWidget {
     this.barColorFirst = AppColors.blue,
     this.barColorLast = AppColors.blue,
     this.topValue,
+    this.titleTrailing,
+    this.customRows,
   });
 
   final bool isEnabled;
@@ -29,6 +53,11 @@ class OverviewWidget extends StatefulWidget {
   final Color barColorFirst;
   final Color barColorLast;
   final int? topValue;
+  final Widget? titleTrailing;
+  // Rows that are not HighscoresEntry (e.g. Latest events) reuse the
+  // same item builder/spacing; only the leading widget is dedicated.
+  final List<OverviewRow>? customRows;
+  bool get isEmpty => customRows?.isEmpty ?? list.isEmpty;
 
   @override
   State<OverviewWidget> createState() => _OverviewWidgetState();
@@ -48,32 +77,42 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _title() => Container(
         height: 22,
         padding: const EdgeInsets.only(left: 3),
-        child: SelectableText(
-          widget.title,
-          style: TextStyle(
-            fontSize: 13,
-            height: 22 / 13,
-          ),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: SelectableText(
+                widget.title,
+                style: TextStyle(fontSize: 11, height: 22 / 11),
+              ),
+            ),
+            if (widget.titleTrailing != null) widget.titleTrailing!,
+          ],
         ),
       );
 
   Widget _body() => ShimmerLoading(
         isLoading: widget.isLoading,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(5),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
           child: ClickableContainer(
             enabled: widget.isEnabled,
-            height: 150,
+            height: 154,
             onTap: widget.onTap,
             alignment: Alignment.centerLeft,
-            color: widget.isLoading || widget.list.isEmpty ? AppColors.bgPaper : Colors.transparent,
+            color: widget.isLoading || widget.isEmpty ? AppColors.bgPaper : Colors.transparent,
             hoverColor: AppColors.bgHover,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(9),
+              border: Border.all(
+                width: 2,
+                color: AppColors.textSecondary.withValues(alpha: 0.25),
+              ),
+            ),
             child: Builder(
               builder: (_) {
                 if (widget.isLoading) return _loading();
-                if (widget.list.isEmpty) return _emptyBuilder();
-                if (widget.list.isNotEmpty) return _listBuilder();
-                return Container();
+                if (widget.isEmpty) return _emptyBuilder();
+                return _listBuilder();
               },
             ),
           ),
@@ -108,50 +147,67 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ),
       );
 
-  Widget _listBuilder() => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          if (widget.list.isNotEmpty) _item(0),
-          if (widget.list.length >= 2) _item(1),
-          if (widget.list.length >= 3) _item(2),
-          if (widget.list.length >= 4) _item(3),
-          if (widget.list.length >= 5) _item(4),
-        ],
-      );
-
-  Widget _item(int index) {
-    HighscoresEntry item = widget.list[index];
-    return Container(
-      height: 30,
-      padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-      color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-      child: Column(
-        children: <Widget>[
-          Expanded(
-            child: Row(
-              children: <Widget>[
-                Stack(
-                  alignment: Alignment.centerLeft,
-                  children: <Widget>[
-                    _itemRank(item),
-                    if (item.isOnline) _onlineIndicator(),
-                  ],
-                ),
-                const SizedBox(width: 2),
-                _itemName(item),
-                const SizedBox(width: 2),
-                if (MediaQuery.of(context).size.width >= 1280) _itemWorld(item),
-                if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
-                _itemValue(item),
-              ],
-            ),
-          ),
-          if (widget.showBar) const SizedBox(height: 3),
-          if (widget.showBar) _bar(item),
-        ],
-      ),
+  Widget _listBuilder() {
+    final List<OverviewRow> rows = _rows;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        for (int i = 0; i < 5 && i < rows.length; i++) _item(i, rows[i]),
+      ],
     );
   }
+
+  List<OverviewRow> get _rows =>
+      widget.customRows ??
+      <OverviewRow>[
+        for (final HighscoresEntry item in widget.list)
+          OverviewRow(
+            leading: Stack(
+              alignment: Alignment.centerLeft,
+              children: <Widget>[
+                _itemRank(item),
+                if (item.isOnline) _onlineIndicator(),
+              ],
+            ),
+            name: item.name ?? '',
+            world: item.world?.name,
+            value: widget.customValueText?.call(item) ?? item.stringValue ?? '',
+            valueColor: _valueColor(item),
+            bar: widget.showBar ? _bar(item) : null,
+          ),
+      ];
+
+  Widget _item(int index, OverviewRow row) => Container(
+        height: 30,
+        padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
+        color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+        child: Column(
+          children: <Widget>[
+            Expanded(
+              child: Row(
+                children: <Widget>[
+                  Container(
+                    width: 18,
+                    child: row.leading,
+                  ),
+                  const SizedBox(width: 2),
+                  _itemName(row),
+                  const SizedBox(width: 2),
+                  if (MediaQuery.of(context).size.width >= 1280) _itemWorld(row),
+                  if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
+                  if (row.trailing != null) ...<Widget>[
+                    row.trailing!,
+                    const SizedBox(width: 6),
+                  ],
+                  _itemValue(row),
+                ],
+              ),
+            ),
+            if (row.bar != null) const SizedBox(height: 3),
+            if (row.bar != null) row.bar!,
+          ],
+        ),
+      );
 
   Widget _itemRank(HighscoresEntry item) => Text(
         '${item.rank}.',
@@ -167,8 +223,8 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         child: BlinkingCircle(),
       );
 
-  Widget _itemWorld(HighscoresEntry item) => Text(
-        item.world?.name ?? '',
+  Widget _itemWorld(OverviewRow row) => Text(
+        row.world ?? '',
         style: TextStyle(
           fontSize: 11,
           height: 17 / 11,
@@ -176,9 +232,9 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ),
       );
 
-  Widget _itemName(HighscoresEntry item) => Expanded(
+  Widget _itemName(OverviewRow row) => Expanded(
         child: Text(
-          item.name ?? '',
+          row.name,
           maxLines: 1,
           style: const TextStyle(
             fontSize: 11,
@@ -188,13 +244,13 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ),
       );
 
-  Widget _itemValue(HighscoresEntry item) => BetterText(
-        widget.customValueText?.call(item) ?? item.stringValue ?? '',
+  Widget _itemValue(OverviewRow row) => BetterText(
+        row.value,
         selectable: false,
         style: TextStyle(
           fontSize: 11,
           height: 17 / 11,
-          color: _valueColor(item),
+          color: row.valueColor,
           overflow: TextOverflow.ellipsis,
         ),
       );
@@ -233,11 +289,13 @@ class _OverviewWidgetState extends State<OverviewWidget> {
     );
   }
 
-  Color _valueColor(HighscoresEntry item) {
-    final int top = widget.topValue ?? widget.list.first.value ?? 0;
-    final int current = item.value ?? 0;
+  Color _valueColor(HighscoresEntry item) => valueGradientColor(
+      widget.barColorLast, widget.barColorFirst, item.value ?? 0, widget.topValue ?? widget.list.first.value ?? 0);
+}
 
-    final double t = top <= 0 ? 0 : (current / top).clamp(0.0, 1.0);
-    return Color.lerp(widget.barColorLast, widget.barColorFirst, t)!;
-  }
+/// Value gradient shared by the overview previews and the highscores
+/// page: [last] at 0, [first] at [top], lerped by value fraction.
+Color valueGradientColor(Color last, Color first, int current, int top) {
+  final double t = top <= 0 ? 0 : (current / top).clamp(0.0, 1.0);
+  return Color.lerp(last, first, t)!;
 }

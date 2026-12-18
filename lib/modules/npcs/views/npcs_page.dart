@@ -1,13 +1,13 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
 import '../../shared/views/widgets/other/app_page.dart';
+import '../../shared/views/widgets/other/list_page_widgets.dart';
 import '../controllers/npcs_controller.dart';
 import 'components/npc_widget.dart';
+import 'widgets/npcs_filter_bar.dart';
 
 class NpcsPage extends StatefulWidget {
   @override
@@ -17,23 +17,33 @@ class NpcsPage extends StatefulWidget {
 class _NpcsPageState extends State<NpcsPage> {
   NpcsController npcsCtrl = Get.find<NpcsController>();
 
-  Timer searchTimer = Timer(Duration.zero, () {});
-
   @override
-  Widget build(BuildContext context) => AppPage(
-        screenName: 'npcs',
-        postFrameCallback: npcsCtrl.getAll,
-        onRefresh: npcsCtrl.getAll,
-        body: Column(
-          children: <Widget>[
-            _title(),
-            _divider(),
-            _searchBar(),
-            const SizedBox(height: 10),
-            _body(),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final bool wide = MediaQuery.of(context).size.width >= 800;
+    return AppPage(
+      screenName: 'npcs',
+      postFrameCallback: npcsCtrl.getAll,
+      onRefresh: npcsCtrl.getAll,
+      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
+      topWidget: wide ? NpcsFilterBar() : null,
+      body: Column(
+        children: <Widget>[
+          if (!wide) NpcsFilterBar(),
+          if (!wide) const SizedBox(height: 5),
+          Padding(
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
+            child: Column(
+              children: <Widget>[
+                _title(),
+                _divider(),
+                _body(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _title() => SelectableText(
         'Rookgaard NPCs transcripts',
@@ -45,45 +55,12 @@ class _NpcsPageState extends State<NpcsPage> {
         child: const Divider(height: 1),
       );
 
-  Widget _searchBar() => CustomTextField(
-        loading: npcsCtrl.isLoading.isTrue,
-        label: 'Search',
-        controller: npcsCtrl.searchController,
-        onChanged: (_) {
-          if (searchTimer.isActive) searchTimer.cancel();
-
-          searchTimer = Timer(
-            const Duration(milliseconds: 250),
-            () => npcsCtrl.filterList(),
-          );
-        },
-      );
-
   Widget _body() => Obx(
         () {
-          if (npcsCtrl.isLoading.value) return _loading();
-          if (npcsCtrl.response.error) {
-            return ErrorBuilder(
-              'Internal server error',
-              reloadButtonText: 'Try again',
-              onTapReload: npcsCtrl.getAll,
-            );
-          }
+          if (npcsCtrl.isLoading.value) return const PageLoading();
+          if (npcsCtrl.response.error) PageReloadButton(onPressed: npcsCtrl.getAll);
           return _listBuilder();
         },
-      );
-
-  Widget _loading() => Center(
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(37.5),
-          child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
-          ),
-        ),
       );
 
   Widget _listBuilder() => ListView.builder(
@@ -97,7 +74,7 @@ class _NpcsPageState extends State<NpcsPage> {
     final NPC npc = npcsCtrl.npcs[index];
 
     return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
+      padding: EdgeInsets.only(top: index == 0 ? 0 : 8),
       child: NpcWidget(npc),
     );
   }

@@ -4,9 +4,8 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
 import '../../../../core/routes.dart';
-import '../../../../utils/utils.dart';
-import '../../../shared/views/widgets/other/blinking_circle.dart';
 import '../../../character/controllers/character_controller.dart';
+import '../../../shared/views/widgets/other/blinking_circle.dart';
 import '../../controllers/online_controller.dart';
 
 class OnlineEntryWidget extends StatefulWidget {
@@ -79,7 +78,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
   Widget _name() => Text(
         widget.item.name ?? '',
         style: const TextStyle(
-          height: 20 / 14,
+          height: 20 / 11,
           overflow: TextOverflow.ellipsis,
         ),
       );
@@ -91,35 +90,8 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
           selectable: false,
           maxLines: 1,
           style: TextStyle(
-            fontSize: 12,
             color: AppColors.textSecondary.withValues(alpha: 0.5),
           ),
         ),
       );
-
-  // Widget _infoIcons(BuildContext context) => Column(
-  //       crossAxisAlignment: CrossAxisAlignment.end,
-  //       children: <Widget>[
-  //         _battleyeTypeIcon(),
-  //         _pvpType(),
-  //       ],
-  //     );
-
-  // Widget _infoIcon({required Widget child}) => Container(
-  //       height: 20,
-  //       margin: const EdgeInsets.only(bottom: 4),
-  //       child: child,
-  //     );
-
-  // Widget _battleyeTypeIcon() => _infoIcon(
-  //       child: Image.asset(
-  //         'assets/icons/battleye_type/${widget.item.world?.battleyeType?.toLowerCase()}.png',
-  //       ),
-  //     );
-
-  // Widget _pvpType() => _infoIcon(
-  //       child: Image.asset(
-  //         'assets/icons/pvp_type/${widget.item.world?.pvpType?.toLowerCase().replaceAll(' ', '_')}.png',
-  //       ),
-  //     );
 }

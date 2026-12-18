@@ -14,9 +14,12 @@ class CharacterController extends Controller {
 
   final TextController searchCtrl = TextController();
   Rx<Character> character = Character().obs;
+  final RxBool hasSearched = false.obs;
   MyHttpResponse response = MyHttpResponse();
 
   Future<void> searchCharacter() async {
+    if (searchCtrl.text.trim().isEmpty) return;
+    hasSearched.value = true;
     isLoading.value = true;
     character.value = Character();
 

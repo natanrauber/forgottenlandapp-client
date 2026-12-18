@@ -5,7 +5,7 @@ import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../shared/controllers/worlds_controller.dart';
-import '../../../../utils/utils.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import '../../controllers/online_controller.dart';
 
 class OnlineFilters extends StatefulWidget {
@@ -22,18 +22,18 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         () => Container(
           decoration: BoxDecoration(
             color: AppColors.bgDefault,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.panel),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               //
-              const SizedBox(height: 11),
+              const SizedBox(height: 8),
 
               SizedBox(
                 height: 53,
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(8, 5, 8, 0),
                   scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
                   physics: const BouncingScrollPhysics(),
@@ -47,23 +47,23 @@ class _OnlineFiltersState extends State<OnlineFilters> {
                 ),
               ),
 
-              const SizedBox(height: 5),
+              const SizedBox(height: 3),
 
               Container(
                 height: 53,
-                padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+                padding: const EdgeInsets.fromLTRB(8, 5, 8, 0),
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchBar()),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
                     _searchButton(),
-                    if (anyFilterSelected) const SizedBox(width: 10),
+                    if (anyFilterSelected) const SizedBox(width: 8),
                     if (anyFilterSelected) _clearButton(),
                   ],
                 ),
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,7 +87,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
     required List<T>? itemList,
     void Function(T?)? onChanged,
     bool bigger = false,
-    EdgeInsets margin = const EdgeInsets.only(right: 10),
+    EdgeInsets margin = const EdgeInsets.only(right: 8),
   }) =>
       Container(
         width: _dropdownWidth,
@@ -158,7 +158,6 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Widget _worldOnlineAmount(World value, dynamic selectedItem) => Text(
         ' [${_onlineAmount(value)}]',
         style: TextStyle(
-          fontSize: 14,
           color: _worldOnlineAmountTextColor(value, selectedItem),
         ),
       );
@@ -233,43 +232,14 @@ class _OnlineFiltersState extends State<OnlineFilters> {
     onlineCtrl.filterList();
   }
 
-  Widget _searchButton() => ClickableContainer(
-        onTap: _search,
-        height: 48,
-        constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgDefault,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          'Search',
-          style: TextStyle(
-            color: onlineCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
-          ),
-        ),
-      );
+  Widget _searchButton() => FilterActionButton(
+      label: 'Search', onTap: _search, width: (_dropdownWidth - 10) / 2, isLoading: onlineCtrl.isLoading.value);
 
-  Widget _clearButton() => ClickableContainer(
-        onTap: onlineCtrl.isLoading.value ? null : _clearFilters,
-        height: 48,
-        constraints: BoxConstraints(minWidth: (_dropdownWidth - 10) / 2),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          'Clear',
-          style: TextStyle(
-            color: onlineCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
-          ),
-        ),
-      );
+  Widget _clearButton() => FilterActionButton(
+      label: 'Clear',
+      onTap: onlineCtrl.isLoading.value ? null : _clearFilters,
+      width: (_dropdownWidth - 10) / 2,
+      isLoading: onlineCtrl.isLoading.value);
 
   void _clearFilters() {
     onlineCtrl.world.value = World(name: 'All');
@@ -289,11 +259,10 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
   Widget _selectedFilters() => Expanded(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 19),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             _selectedFiltersText,
             style: const TextStyle(
-              fontSize: 11,
               color: AppColors.textSecondary,
             ),
           ),
@@ -316,11 +285,10 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   bool get anyFilterSelected => _selectedFiltersText.contains(',');
 
   Widget _amount() => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 19),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Text(
           _amountText,
           style: const TextStyle(
-            fontSize: 11,
             color: AppColors.textSecondary,
           ),
         ),

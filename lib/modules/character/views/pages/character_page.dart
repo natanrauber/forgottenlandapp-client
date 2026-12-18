@@ -1,15 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../controllers/character_controller.dart';
-import 'package:forgottenlandapp_designsystem/designsystem.dart';
-import '../../../../utils/src/dismiss_keyboard.dart';
 import '../../../shared/views/widgets/other/app_page.dart';
-
 import '../../../shared/views/widgets/widgets.dart';
+import '../../controllers/character_controller.dart';
 
 class CharacterPage extends StatefulWidget {
   @override
@@ -64,7 +62,7 @@ class _CharacterPageState extends State<CharacterPage> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: Text(
           'Search',
@@ -76,9 +74,43 @@ class _CharacterPageState extends State<CharacterPage> {
 
   Widget _body() {
     if (characterCtrl.isLoading.value) return _loading();
+    if (!characterCtrl.hasSearched.value) return _initialState();
     if (characterCtrl.response.error) return _errorBuilder();
     return _characterData();
   }
+
+  Widget _initialState() => Container(
+        margin: const EdgeInsets.only(top: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+        decoration: BoxDecoration(
+          color: AppColors.bgPaper,
+          borderRadius: BorderRadius.circular(AppRadius.panel),
+        ),
+        alignment: Alignment.center,
+        child: Column(
+          children: <Widget>[
+            const Icon(
+              CupertinoIcons.search,
+              size: 32,
+              color: AppColors.primary,
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Search for a character',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Type a character name above to see their information.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ],
+        ),
+      );
 
   Widget _loading() => Center(
         child: Container(
@@ -125,7 +157,7 @@ class _CharacterPageState extends State<CharacterPage> {
           _title(title),
           const SizedBox(height: 3),
           ClipRRect(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.panel),
             child: ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -356,7 +388,7 @@ class _CharacterPageState extends State<CharacterPage> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: const Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

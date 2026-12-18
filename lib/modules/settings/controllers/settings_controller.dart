@@ -1,5 +1,6 @@
 import 'package:forgottenlandapp_adapters/adapters.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
+import 'package:get/get.dart';
 
 import '../../../core/controller.dart';
 import '../../../main.dart';
@@ -10,7 +11,15 @@ class SettingsController extends Controller {
 
   final IHttpClient httpClient;
 
-  List<Feature> features = <Feature>[];
+  // Reactive so menu/grid/widget rebuild when flags arrive or change.
+  RxList<Feature> features = <Feature>[].obs;
+
+  bool isFeatureEnabled(String name, {bool enabledWhenMissing = false}) {
+    for (final Feature e in features) {
+      if (e.name == name) return e.enabled;
+    }
+    return enabledWhenMissing;
+  }
 
   Future<MyHttpResponse?> getFeatures({bool force = false}) async {
     if (isLoading.value) return null;
@@ -19,7 +28,8 @@ class SettingsController extends Controller {
     isLoading.value = true;
     if (force) features.clear();
 
-    final MyHttpResponse response = await httpClient.get('${env[EnvVar.pathForgottenLandApi]}/settings/features');
+    final MyHttpResponse response = await httpClient
+        .get('${env[EnvVar.pathForgottenLandApi]}/settings/features');
 
     if (response.success && response.dataAsMap['data'] is List) {
       for (final dynamic e in response.dataAsMap['data'] as List<dynamic>) {

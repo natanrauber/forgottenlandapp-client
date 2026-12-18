@@ -25,13 +25,19 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   final double crossAxisSpacing = 12;
 
   @override
-  Widget build(BuildContext context) => Builder(
-        builder: (_) {
-          if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
-          if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
-          return _gridNarrow();
-        },
-      );
+  Widget build(BuildContext context) => Obx(() {
+        // Read the reactive features list here, inside Obx: the nested
+        // Builder runs outside Obx's tracking scope, and GetX throws
+        // (grey ErrorWidget on mobile) if no observable is read.
+        _featureButtons.settingsCtrl.features.length;
+        return Builder(
+          builder: (_) {
+            if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
+            if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
+            return _gridNarrow();
+          },
+        );
+      });
 
   Widget _gridWide() => _grid(
         list: _highscoresButtons + _otherButtons + _libraryButtons,
@@ -85,7 +91,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
           decoration: BoxDecoration(
             color: asRow && MediaQuery.of(context).size.width >= 1280 ? AppColors.bgDefault : AppColors.bgPaper,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.panel),
           ),
           child: GridView.builder(
             shrinkWrap: true,
@@ -138,7 +144,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
           : AppColors.bgDefault.withValues(alpha: 0.75),
       hoverColor: AppColors.bgHover,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
       ),
       child: Icon(
         item.icon,

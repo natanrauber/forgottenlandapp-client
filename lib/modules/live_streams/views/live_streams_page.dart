@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
-import 'package:forgottenlandapp_designsystem/designsystem.dart';
-
 import '../../shared/views/widgets/other/app_page.dart';
-
 import '../controllers/live_streams_controller.dart';
 import 'components/stream_widget.dart';
 
@@ -30,7 +28,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
             _description(),
             const SizedBox(height: 10),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
               child: _body(),
             ),
           ],
@@ -52,7 +50,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
         decoration: BoxDecoration(
           color: AppColors.bgPaper,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: const SelectableText(
           'Live streams on Twitch containing the word "Rookgaard" in their title or tags will be shown here.',

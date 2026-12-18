@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import '../../../../core/routes.dart';
 import '../../../highscores/highscores.dart';
 import '../../../settings/controllers/settings_controller.dart';
-import '../../../settings/models/feature_model.dart';
 import 'grid_button_model.dart';
 
 class FeatureButtons {
@@ -17,8 +16,11 @@ class FeatureButtons {
   final HighscoresController highscoresCtrl;
   final SettingsController settingsCtrl;
 
-  bool _isEnabled(String name) =>
-      settingsCtrl.features.firstWhereOrNull((Feature e) => e.name == name)?.enabled ?? false;
+  bool _isEnabled(String name) => settingsCtrl.isFeatureEnabled(name);
+
+  // Events ships enabled until its flag row is inserted; flipping the
+  // row to false disables menu, page and widget.
+  bool get _eventsEnabled => settingsCtrl.isFeatureEnabled('Events', enabledWhenMissing: true);
 
   GridButtonModel get home => GridButtonModel(
         enabled: true,
@@ -34,11 +36,13 @@ class FeatureButtons {
         _onlineTime(),
       ];
 
+  // Live streams hidden for now (route kept for direct links), same
+  // as development.
   List<GridButtonModel> get other => <GridButtonModel>[
+        _events(),
         _onlineCharacters(),
         _characters(),
         _bazaar(),
-        _liveStreams(),
       ];
 
   List<GridButtonModel> get library => <GridButtonModel>[
@@ -98,6 +102,13 @@ class FeatureButtons {
         },
       );
 
+  GridButtonModel _events() => GridButtonModel(
+        enabled: _eventsEnabled,
+        name: 'Events',
+        icon: CupertinoIcons.bell_fill,
+        onTap: () => Get.toNamed<dynamic>(Routes.events.name),
+      );
+
   GridButtonModel _onlineCharacters() => GridButtonModel(
         enabled: _isEnabled('Online'),
         name: 'Who is\nonline',
@@ -119,14 +130,6 @@ class FeatureButtons {
         shortName: 'Bazaar',
         icon: CupertinoIcons.money_dollar_circle_fill,
         onTap: () => Get.toNamed<dynamic>(Routes.bazaar.name),
-      );
-
-  GridButtonModel _liveStreams() => GridButtonModel(
-        enabled: _isEnabled('Streams'),
-        name: 'Live\nstreams',
-        shortName: 'Streaming',
-        icon: CupertinoIcons.dot_radiowaves_left_right,
-        onTap: () => Get.toNamed<dynamic>(Routes.livestreams.name),
       );
 
   GridButtonModel _books() => GridButtonModel(

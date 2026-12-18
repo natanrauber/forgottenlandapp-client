@@ -68,7 +68,7 @@ class _BookWidgetState extends State<BookWidget> {
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
         color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
         border: Border.all(color: AppColors.bgPaper),
       );
 
@@ -78,7 +78,7 @@ class _BookWidgetState extends State<BookWidget> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: Row(
           children: <Widget>[
@@ -112,8 +112,6 @@ class _BookWidgetState extends State<BookWidget> {
       return Text(
         widget.book.name ?? '',
         style: const TextStyle(
-          fontSize: 13,
-          height: 16 / 13,
           color: AppColors.primary,
         ),
         textAlign: TextAlign.left,
@@ -123,8 +121,6 @@ class _BookWidgetState extends State<BookWidget> {
     return Text(
       widget.book.name ?? '',
       style: const TextStyle(
-        fontSize: 13,
-        height: 32 / 13,
         color: AppColors.primary,
       ),
       maxLines: 1,
@@ -135,8 +131,6 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _author() => BetterText(
         _authorText ?? '',
         style: const TextStyle(
-          fontSize: 12,
-          height: 18 / 12,
           color: AppColors.textSecondary,
         ),
         textAlign: TextAlign.left,
@@ -152,8 +146,6 @@ class _BookWidgetState extends State<BookWidget> {
         _descriptionText ?? '',
         selectable: false,
         style: const TextStyle(
-          fontSize: 12,
-          height: 18 / 12,
           color: AppColors.textSecondary,
           overflow: TextOverflow.ellipsis,
         ),
@@ -190,8 +182,6 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _text() => BetterText(
         _resultText,
         style: const TextStyle(
-          fontSize: 12,
-          height: 18 / 12,
           color: AppColors.textSecondary,
         ),
         textAlign: TextAlign.left,
@@ -219,8 +209,6 @@ class _BookWidgetState extends State<BookWidget> {
           const SelectableText(
             'Locations:',
             style: TextStyle(
-              fontSize: 12,
-              height: 18 / 12,
               color: AppColors.textSecondary,
             ),
           ),
@@ -235,8 +223,6 @@ class _BookWidgetState extends State<BookWidget> {
                 const Text(
                   ' - ',
                   style: TextStyle(
-                    fontSize: 12,
-                    height: 18 / 12,
                     color: AppColors.textSecondary,
                   ),
                 ),
@@ -244,8 +230,6 @@ class _BookWidgetState extends State<BookWidget> {
                   child: SelectableText(
                     '${widget.book.locations[i].area ?? ''}: ${widget.book.locations[i].subArea ?? ''}',
                     style: const TextStyle(
-                      fontSize: 12,
-                      height: 18 / 12,
                       color: AppColors.textSecondary,
                     ),
                     textAlign: TextAlign.left,
@@ -266,7 +250,7 @@ class _BookWidgetState extends State<BookWidget> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: Icon(
           expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,

@@ -6,8 +6,8 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
-import '../../../../utils/utils.dart';
 import '../../../shared/controllers/worlds_controller.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import '../../controllers/bazaar_controller.dart';
 
 class BazaarFilters extends StatefulWidget {
@@ -23,58 +23,64 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
   @override
   Widget build(BuildContext context) => Obx(
-        () => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            //
-            SizedBox(
-              height: 53,
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 5, 20, 0),
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                physics: const BouncingScrollPhysics(),
+        () => Container(
+          decoration: BoxDecoration(
+            color: AppColors.bgDefault,
+            borderRadius: BorderRadius.circular(AppRadius.panel),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              //
+              const SizedBox(height: 8),
+
+              SizedBox(
+                height: 53,
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(8, 5, 8, 0),
+                  scrollDirection: Axis.horizontal,
+                  shrinkWrap: true,
+                  physics: const BouncingScrollPhysics(),
+                  children: <Widget>[
+                    _world(),
+                    _battleyeType(),
+                    _location(),
+                    _pvpType(),
+                    _worldType(),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 3),
+
+              Container(
+                height: 53,
+                padding: const EdgeInsets.fromLTRB(8, 5, 8, 0),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(child: _searchBar()),
+                    const SizedBox(width: 8),
+                    _searchButton(),
+                    if (anyFilterSelected) const SizedBox(width: 8),
+                    if (anyFilterSelected) _clearButton(),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  //
-                  _world(),
-
-                  const SizedBox(width: 10),
-
-                  _battleyeType(),
-
-                  const SizedBox(width: 10),
-
-                  _location(),
-
-                  const SizedBox(width: 10),
-
-                  _pvpType(),
-
-                  const SizedBox(width: 10),
-
-                  _worldType(),
+                  _selectedFilters(),
+                  const SizedBox(width: 20),
+                  _amount(),
                 ],
               ),
-            ),
 
-            const SizedBox(height: 5),
-
-            Container(
-              height: 53,
-              padding: const EdgeInsets.only(top: 5),
-              child: _searchBar(),
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                _selectedFilters(),
-                const SizedBox(width: 20),
-                _amount(),
-              ],
-            ),
-          ],
+              const SizedBox(height: 12),
+            ],
+          ),
         ),
       );
 
@@ -84,10 +90,11 @@ class _BazaarFiltersState extends State<BazaarFilters> {
     T? selectedItem,
     required List<T>? itemList,
     void Function(T?)? onChanged,
-    bool bigger = false,
+    EdgeInsets margin = const EdgeInsets.only(right: 8),
   }) =>
-      SizedBox(
-        width: _dropdownWidth(bigger),
+      Container(
+        width: _dropdownWidth,
+        margin: margin,
         child: CustomDropdown<T>(
           loading: bazaarCtrl.isLoading.value,
           enabled: enabled,
@@ -102,13 +109,12 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         ),
       );
 
-  double _dropdownWidth(bool bigger) {
+  double get _dropdownWidth {
     final double width = MediaQuery.of(context).size.width;
-
-    if (width < 460) return (bigger ? 1.5 : 1) * (width - 50) / 2;
-    if (width < 630) return (bigger ? 1.5 : 1) * (width - 60) / 3;
-    if (width < 800) return (bigger ? 1.5 : 1) * (width - 70) / 4;
-    return (bigger ? 1.5 : 1) * (800 - 70) / 4;
+    if (width < 460) return (width - 42) / 2;
+    if (width < 630) return (width - 52) / 3;
+    if (width < 800) return (width - 62) / 4;
+    return (800 - 62) / 4;
   }
 
   Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem, String labelText) => Padding(
@@ -217,21 +223,11 @@ class _BazaarFiltersState extends State<BazaarFilters> {
     );
   }
 
-  Widget _searchBar() => Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        child: CustomTextField(
-          loading: bazaarCtrl.isLoading.isTrue,
-          label: 'Search',
-          controller: bazaarCtrl.searchController,
-          onChanged: (_) {
-            if (timer.isActive) timer.cancel();
-
-            timer = Timer(
-              const Duration(seconds: 1),
-              () => _search(),
-            );
-          },
-        ),
+  Widget _searchBar() => CustomTextField(
+        loading: bazaarCtrl.isLoading.isTrue,
+        label: 'Search',
+        controller: bazaarCtrl.searchController,
+        onEditingComplete: _search,
       );
 
   void _search() {
@@ -240,13 +236,43 @@ class _BazaarFiltersState extends State<BazaarFilters> {
     bazaarCtrl.filterList();
   }
 
+  Widget _searchButton() => FilterActionButton(
+        label: 'Search',
+        onTap: _search,
+        width: (_dropdownWidth - 10) / 2,
+        isLoading: bazaarCtrl.isLoading.value,
+      );
+
+  Widget _clearButton() => FilterActionButton(
+        label: 'Clear',
+        onTap: bazaarCtrl.isLoading.value ? null : _clearFilters,
+        width: (_dropdownWidth - 10) / 2,
+        isLoading: bazaarCtrl.isLoading.value,
+      );
+
+  void _clearFilters() {
+    bazaarCtrl.world.value = World(name: 'All');
+    bazaarCtrl.battleyeType.value = 'All';
+    bazaarCtrl.location.value = 'All';
+    bazaarCtrl.pvpType.value = 'All';
+    bazaarCtrl.worldType.value = 'All';
+
+    bazaarCtrl.enableBattleyeType.value = true;
+    bazaarCtrl.enableLocation.value = true;
+    bazaarCtrl.enablePvpType.value = true;
+    bazaarCtrl.enableWorldType.value = true;
+
+    bazaarCtrl.searchController.clear();
+
+    bazaarCtrl.getAuctions();
+  }
+
   Widget _selectedFilters() => Expanded(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(25, 10, 25, 0),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             _selectedFiltersText,
             style: const TextStyle(
-              fontSize: 11,
               color: AppColors.textSecondary,
             ),
           ),
@@ -261,12 +287,15 @@ class _BazaarFiltersState extends State<BazaarFilters> {
     if (bazaarCtrl.location.value != 'All') text = '$text, ${bazaarCtrl.location.value}';
     if (bazaarCtrl.pvpType.value != 'All') text = '$text, ${bazaarCtrl.pvpType.value}';
     if (bazaarCtrl.worldType.value != 'All') text = '$text, ${bazaarCtrl.worldType.value} World';
+    if (bazaarCtrl.searchController.text.isNotEmpty) text = '$text, "${bazaarCtrl.searchController.text}"';
 
     return '$text.';
   }
 
+  bool get anyFilterSelected => _selectedFiltersText.contains(',');
+
   Widget _amount() => Padding(
-        padding: const EdgeInsets.fromLTRB(25, 10, 25, 0),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Text(
           _amountText,
           style: const TextStyle(

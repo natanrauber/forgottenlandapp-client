@@ -4,7 +4,6 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../../../../utils/utils.dart';
 import '../../../character/controllers/character_controller.dart';
 
 class StreamWidget extends StatefulWidget {
@@ -118,7 +117,7 @@ class _StreamWidgetState extends State<StreamWidget> {
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
         color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
         border: Border.all(color: AppColors.bgPaper),
       );
 

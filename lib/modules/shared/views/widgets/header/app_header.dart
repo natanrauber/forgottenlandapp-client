@@ -31,6 +31,7 @@ class _AppHeaderState extends State<AppHeader> {
   @override
   Widget build(BuildContext context) => AppBar(
         title: _logo(),
+      
         automaticallyImplyLeading: false,
         leading: const AccountButton(),
         actions: <Widget>[

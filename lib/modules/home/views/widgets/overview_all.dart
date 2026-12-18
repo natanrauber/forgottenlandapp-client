@@ -34,38 +34,48 @@ class _OverviewAllState extends State<OverviewAll> {
   Widget build(BuildContext context) => Shimmer(
         child: Container(
           // width: 400,
-          padding: EdgeInsets.all(12),
+          padding: EdgeInsets.all(8),
           decoration: BoxDecoration(
             color: AppColors.bgDefault,
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(AppRadius.card),
           ),
           child: Column(
             children: <Widget>[
               _sinceServerSave(),
               const SizedBox(height: 12),
               OverviewExpgain(),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               OverviewOnlinetime(),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
+              OverviewEvents(),
+              const SizedBox(height: 12),
               OverviewRookmaster(),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               OverviewExperience(),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               OverviewOnline(),
             ],
           ),
         ),
       );
 
-  Widget _sinceServerSave() => Text(
-        _sinceServerSaveValue,
-        maxLines: 1,
-        textAlign: TextAlign.right,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: 11,
-          height: 22 / 11,
-          color: AppColors.textSecondary.withValues(alpha: 0.8),
+  Widget _sinceServerSave() => Container(
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.bgPaper,
+          borderRadius: BorderRadius.circular(AppRadius.panel),
+        ),
+        alignment: Alignment.centerLeft,
+        child: Text(
+          _sinceServerSaveValue,
+          maxLines: 1,
+          textAlign: TextAlign.right,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 11,
+            height: 22 / 11,
+            color: AppColors.textSecondary.withValues(alpha: 0.8),
+          ),
         ),
       );
 
@@ -73,6 +83,6 @@ class _OverviewAllState extends State<OverviewAll> {
     final DateTime tibiaNow = DT.tibia.now();
     final String hours = tibiaNow.hour.toString().padLeft(2, '0');
     final String minutes = tibiaNow.minute.toString().padLeft(2, '0');
-    return '${hours}h${minutes}m since last server save';
+    return '${hours}h${minutes}m since last server save.';
   }
 }

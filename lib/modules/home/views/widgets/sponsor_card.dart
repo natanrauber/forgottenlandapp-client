@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../highscores/controllers/highscores_controller.dart';
-import '../../controllers/home_controller.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
-
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
+
+import '../../../highscores/controllers/highscores_controller.dart';
+import '../../controllers/home_controller.dart';
 
 class SponsorCard extends StatefulWidget {
   @override
@@ -48,11 +48,11 @@ class _SponsorCardState extends State<SponsorCard> {
         hoverColor: AppColors.bgHover,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.panel),
             image: const DecorationImage(
               image: AssetImage(
                 'assets/images/sponsor/sponsor.png',

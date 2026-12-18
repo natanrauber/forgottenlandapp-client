@@ -32,8 +32,8 @@ class _NewsWidgetState extends State<NewsWidget> {
         child: SelectableText(
           'Latest news',
           style: TextStyle(
-            fontSize: 13,
-            height: 22 / 13,
+            fontSize: 11,
+            height: 22 / 11,
           ),
         ),
       );
@@ -47,7 +47,7 @@ class _NewsWidgetState extends State<NewsWidget> {
             color: AppColors.bgDefault,
             hoverColor: AppColors.bgHover,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(5),
+              borderRadius: BorderRadius.circular(AppRadius.card),
             ),
             child: Builder(
               builder: (_) {
@@ -97,7 +97,7 @@ class _NewsWidgetState extends State<NewsWidget> {
       mainAxisAlignment: MainAxisAlignment.start,
       children: <Widget>[
         for (int i = 0; i < items.length; i++) ...<Widget>[
-          if (i > 0) const SizedBox(height: 10, width: 10),
+          if (i > 0) const SizedBox(height: 8, width: 8),
           _item(items[i]),
         ],
       ],
@@ -116,13 +116,8 @@ class _NewsWidgetState extends State<NewsWidget> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5),
-          border: item.date == DT.tibia.today()
-              ? Border.all(
-                  color: AppColors.primary,
-                  strokeAlign: BorderSide.strokeAlignOutside,
-                )
-              : null,
+          borderRadius: BorderRadius.circular(AppRadius.panel),
+          border: item.date == DT.tibia.today() ? Border.all(width: 2, color: AppColors.primary) : null,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,6 +127,7 @@ class _NewsWidgetState extends State<NewsWidget> {
               item.news ?? '',
               maxLines: 1,
               style: const TextStyle(
+                fontSize: 11,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -144,7 +140,6 @@ class _NewsWidgetState extends State<NewsWidget> {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-
           ],
         ),
       );

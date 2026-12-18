@@ -23,7 +23,7 @@ class AboutPage extends StatelessWidget {
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: Colors.black,
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(AppRadius.panel),
                     ),
                     child: Image.asset(
                       'assets/logo.jpg',
@@ -86,7 +86,7 @@ class AboutPage extends StatelessWidget {
   //       color: AppColors.bgPaper,
   //       hoverColor: AppColors.bgHover,
   //       decoration: BoxDecoration(
-  //         borderRadius: BorderRadius.circular(8),
+  //         borderRadius: BorderRadius.circular(AppRadius.panel),
   //       ),
   //       child: const Row(
   //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
