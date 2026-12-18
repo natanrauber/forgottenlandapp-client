@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
@@ -39,10 +40,15 @@ class _AppHeaderState extends State<AppHeader> {
             () => Switch(
               value: appCtrl.isLightTheme.value,
               onChanged: appCtrl.setLightTheme,
-              activeColor: AppColors.primary,
-              activeTrackColor: AppColors.bgDefault,
-              inactiveThumbColor: AppColors.primary,
-              inactiveTrackColor: AppColors.bgDefault.withValues(alpha: 0.35),
+              thumbColor: const WidgetStatePropertyAll(AppColors.primary),
+              trackColor: const WidgetStatePropertyAll(AppColors.bgDefault),
+              trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+              thumbIcon: WidgetStateProperty.resolveWith(
+                (states) => Icon(
+                  states.contains(WidgetState.selected) ? CupertinoIcons.sun_max_fill : CupertinoIcons.moon_fill,
+                  color: AppColors.bgDefault,
+                ),
+              ),
             ),
           ),
           ShareButton(
