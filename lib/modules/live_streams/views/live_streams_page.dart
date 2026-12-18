@@ -49,14 +49,14 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
         margin: const EdgeInsets.symmetric(horizontal: 20),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
         decoration: BoxDecoration(
-          color: AppColors.bgPaper,
+          color: context.colors.bgPaper,
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
-        child: const SelectableText(
+        child: SelectableText(
           'Live streams on Twitch containing the word "Rookgaard" in their title or tags will be shown here.',
           style: TextStyle(
             fontSize: 11,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -88,7 +88,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
           padding: const EdgeInsets.all(37.5),
           child: Center(
             child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
+              color: context.colors.textSecondary.withValues(alpha: 0.5),
             ),
           ),
         ),

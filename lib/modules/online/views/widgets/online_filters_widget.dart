@@ -21,7 +21,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Widget build(BuildContext context) => Obx(
         () => Container(
           decoration: BoxDecoration(
-            color: AppColors.bgDefault,
+            color: context.colors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.panel),
           ),
           child: Column(
@@ -151,8 +151,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
-    return a == b ? AppColors.primary : AppColors.textPrimary;
+    if (a is World && b is World) return a.name == b.name ? AppColors.primary : context.colors.textPrimary;
+    return a == b ? AppColors.primary : context.colors.textPrimary;
   }
 
   Widget _worldOnlineAmount(World value, dynamic selectedItem) => Text(
@@ -174,8 +174,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Color _worldOnlineAmountTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textSecondary;
-    return a == b ? AppColors.primary : AppColors.textSecondary;
+    if (a is World && b is World) return a.name == b.name ? AppColors.primary : context.colors.textSecondary;
+    return a == b ? AppColors.primary : context.colors.textSecondary;
   }
 
   Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
@@ -262,8 +262,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             _selectedFiltersText,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
+            style: TextStyle(
+              color: context.colors.textSecondary,
             ),
           ),
         ),
@@ -288,8 +288,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Text(
           _amountText,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            color: context.colors.textSecondary,
           ),
         ),
       );

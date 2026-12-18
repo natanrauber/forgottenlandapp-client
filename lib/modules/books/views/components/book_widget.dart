@@ -67,16 +67,16 @@ class _BookWidgetState extends State<BookWidget> {
       );
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
+        color: context.colors.bgPaper,
         borderRadius: BorderRadius.circular(AppRadius.panel),
-        border: Border.all(color: AppColors.bgPaper),
+        border: Border.all(color: context.colors.bgPaper),
       );
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
         padding: const EdgeInsets.all(12),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
@@ -130,8 +130,8 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _author() => BetterText(
         _authorText ?? '',
-        style: const TextStyle(
-          color: AppColors.textSecondary,
+        style: TextStyle(
+          color: context.colors.textSecondary,
         ),
         textAlign: TextAlign.left,
       );
@@ -145,8 +145,8 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _description() => BetterText(
         _descriptionText ?? '',
         selectable: false,
-        style: const TextStyle(
-          color: AppColors.textSecondary,
+        style: TextStyle(
+          color: context.colors.textSecondary,
           overflow: TextOverflow.ellipsis,
         ),
         textAlign: TextAlign.left,
@@ -176,13 +176,13 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.bgDefault),
+        child: Divider(height: 1, color: context.colors.bgDefault),
       );
 
   Widget _text() => BetterText(
         _resultText,
-        style: const TextStyle(
-          color: AppColors.textSecondary,
+        style: TextStyle(
+          color: context.colors.textSecondary,
         ),
         textAlign: TextAlign.left,
       );
@@ -206,10 +206,10 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _locations() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SelectableText(
+          SelectableText(
             'Locations:',
             style: TextStyle(
-              color: AppColors.textSecondary,
+              color: context.colors.textSecondary,
             ),
           ),
           const SizedBox(height: 5),
@@ -220,17 +220,17 @@ class _BookWidgetState extends State<BookWidget> {
             itemBuilder: (_, int i) => Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                const Text(
+                Text(
                   ' - ',
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: context.colors.textSecondary,
                   ),
                 ),
                 Expanded(
                   child: SelectableText(
                     '${widget.book.locations[i].area ?? ''}: ${widget.book.locations[i].subArea ?? ''}',
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
+                    style: TextStyle(
+                      color: context.colors.textSecondary,
                     ),
                     textAlign: TextAlign.left,
                     scrollPhysics: const NeverScrollableScrollPhysics(),
@@ -247,8 +247,8 @@ class _BookWidgetState extends State<BookWidget> {
         height: 32,
         width: 32,
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),

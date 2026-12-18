@@ -44,8 +44,8 @@ class _SponsorCardState extends State<SponsorCard> {
         ),
         height: 143,
         padding: const EdgeInsets.all(1),
-        color: AppColors.bgHover,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgHover,
+        hoverColor: context.colors.bgHover,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),

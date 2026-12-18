@@ -22,11 +22,11 @@ class _AuctionWidgetState extends State<AuctionWidget> {
   @override
   Widget build(BuildContext context) => ClickableContainer(
         onTap: _onTap,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
-          border: Border.all(color: AppColors.bgPaper),
+          border: Border.all(color: context.colors.bgPaper),
         ),
         child: Container(
           padding: const EdgeInsets.all(12),
@@ -88,8 +88,8 @@ class _AuctionWidgetState extends State<AuctionWidget> {
         margin: const EdgeInsets.only(top: 3),
         child: BetterText(
           text,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            color: context.colors.textSecondary,
           ),
         ),
       );

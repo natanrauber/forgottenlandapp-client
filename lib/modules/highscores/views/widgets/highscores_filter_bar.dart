@@ -29,7 +29,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   Widget build(BuildContext context) => Obx(
         () => Container(
           decoration: BoxDecoration(
-            color: AppColors.bgDefault,
+            color: context.colors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.card),
           ),
           child: Column(
@@ -153,8 +153,8 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
-    return a == b ? AppColors.primary : AppColors.textPrimary;
+    if (a is World && b is World) return a.name == b.name ? AppColors.primary : context.colors.textPrimary;
+    return a == b ? AppColors.primary : context.colors.textPrimary;
   }
 
   Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
@@ -246,9 +246,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Text(
           _selectedFiltersText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 10,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -278,9 +278,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Text(
           'Updated: ${highscoresCtrl.rankLastUpdate?.replaceAll('-', '.')}',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 10,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );

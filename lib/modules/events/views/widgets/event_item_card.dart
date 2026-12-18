@@ -62,8 +62,8 @@ class EventItemCard extends StatelessWidget {
           child: ClickableContainer(
             onTap: _onTap,
             padding: const EdgeInsets.all(12),
-            color: index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-            hoverColor: AppColors.bgHover,
+            color: index.isEven ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
+            hoverColor: context.colors.bgHover,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(index == 0 ? AppRadius.card : 0),
@@ -77,14 +77,14 @@ class EventItemCard extends StatelessWidget {
               children: <Widget>[
                 Icon(_style.icon, size: 18, color: _style.color),
                 const SizedBox(width: 8),
-                Expanded(child: _info()),
+                Expanded(child: _info(context)),
               ],
             ),
           ),
         ),
       );
 
-  Widget _info() => Column(
+  Widget _info(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _row(
@@ -93,7 +93,7 @@ class EventItemCard extends StatelessWidget {
           ),
           _row(
             Row(children: <Widget>[
-              Flexible(child: _secondary('${item.world ?? ''} · ${item.displayDate}')),
+              Flexible(child: _secondary(context, '${item.world ?? ''} · ${item.displayDate}')),
               if (item.isProvisional) ...<Widget>[
                 const SizedBox(width: 4),
                 const Icon(Icons.schedule, size: 12, color: Colors.orange),
@@ -104,13 +104,13 @@ class EventItemCard extends StatelessWidget {
           _row(
             Row(children: <Widget>[
               Text(item.label, style: TextStyle(color: _style.color)),
-              if (!_isDeath && item.levelChange.trim() != '→') _secondary('  ${item.levelChange}'),
+              if (!_isDeath && item.levelChange.trim() != '→') _secondary(context, '  ${item.levelChange}'),
             ]),
             _amount(item.expAmountText),
           ),
           if (_isDeath && _deathReason.isNotEmpty)
             Text(_deathReason,
-                maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.textSecondary)),
+                maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: context.colors.textSecondary)),
         ],
       );
 
@@ -118,10 +118,10 @@ class EventItemCard extends StatelessWidget {
         children: <Widget>[Expanded(child: left), const SizedBox(width: 10), right],
       );
 
-  Widget _secondary(String text) => Text(text,
+  Widget _secondary(BuildContext context, String text) => Text(text,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(color: AppColors.textSecondary.withValues(alpha: 0.8)));
+      style: TextStyle(color: context.colors.textSecondary.withValues(alpha: 0.8)));
 
   Widget _amount(String text) => Text(text, style: TextStyle(color: _style.color));
 

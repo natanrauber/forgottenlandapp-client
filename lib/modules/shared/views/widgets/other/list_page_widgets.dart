@@ -21,7 +21,7 @@ class PageReloadButton extends StatelessWidget {
         tooltip: 'Reload',
         constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
         onPressed: onPressed,
-        icon: Icon(Icons.refresh, size: 40, color: AppColors.textSecondary),
+        icon: Icon(Icons.refresh, size: 40, color: context.colors.textSecondary),
       );
 }
 
@@ -46,15 +46,15 @@ class FilterActionButton extends StatelessWidget {
         constraints: BoxConstraints(minWidth: width),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isLoading ? AppColors.textSecondary : AppColors.primary,
+            color: isLoading ? context.colors.textSecondary : AppColors.primary,
           ),
         ),
       );
@@ -91,7 +91,7 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
   @override
   Widget build(BuildContext context) => Container(
         decoration: BoxDecoration(
-          color: AppColors.bgDefault,
+          color: context.colors.bgDefault,
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),

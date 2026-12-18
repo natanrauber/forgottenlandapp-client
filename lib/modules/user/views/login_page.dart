@@ -154,10 +154,10 @@ class _LoginPageState extends State<LoginPage> {
         ],
       );
 
-  Widget _codeInfoText1() => const BetterText(
+  Widget _codeInfoText1() => BetterText(
         'Copy and paste the following code into your character comment on Tibia.com to verify your account.',
         style: TextStyle(
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
         ),
       );
 
@@ -183,7 +183,7 @@ class _LoginPageState extends State<LoginPage> {
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.bgPaper,
+                color: context.colors.bgPaper,
                 borderRadius: BorderRadius.circular(AppRadius.panel),
               ),
               child: BetterText(
@@ -222,10 +222,10 @@ class _LoginPageState extends State<LoginPage> {
         ),
       );
 
-  Widget _codeInfoText2() => const BetterText(
+  Widget _codeInfoText2() => BetterText(
         'It may take a while for the comment to update. You can remove the comment after the verification.',
         style: TextStyle(
-          color: AppColors.textSecondary,
+          color: context.colors.textSecondary,
         ),
       );
 

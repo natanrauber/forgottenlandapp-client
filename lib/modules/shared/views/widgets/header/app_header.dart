@@ -35,6 +35,16 @@ class _AppHeaderState extends State<AppHeader> {
         automaticallyImplyLeading: false,
         leading: const AccountButton(),
         actions: <Widget>[
+          Obx(
+            () => Switch(
+              value: appCtrl.isLightTheme.value,
+              onChanged: appCtrl.setLightTheme,
+              activeColor: AppColors.primary,
+              activeTrackColor: AppColors.bgDefault,
+              inactiveThumbColor: AppColors.primary,
+              inactiveTrackColor: AppColors.bgDefault.withValues(alpha: 0.35),
+            ),
+          ),
           ShareButton(
             screenshotCtrl: widget.screenshotCtrl,
           ),

@@ -30,8 +30,8 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
   Widget build(BuildContext context) => ClickableContainer(
         onTap: _onTap,
         padding: const EdgeInsets.all(12),
-        color: widget.index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
-        hoverColor: AppColors.bgHover,
+        color: widget.index.isEven ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
+        hoverColor: context.colors.bgHover,
         decoration: _decoration,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +90,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
           selectable: false,
           maxLines: 1,
           style: TextStyle(
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            color: context.colors.textSecondary.withValues(alpha: 0.5),
           ),
         ),
       );

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 import 'package:screenshot/screenshot.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/controller.dart';
@@ -15,6 +16,21 @@ import '../shared/views/pages/splash_page.dart';
 
 class AppController extends Controller {
   bool visitedSplash = false;
+
+  /// Light/dark only (no system option); dark is the master look
+  /// and the default until the header switch is flipped.
+  final RxBool isLightTheme = false.obs;
+
+  Future<void> loadTheme() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    isLightTheme.value = prefs.getBool('light_theme') ?? false;
+  }
+
+  Future<void> setLightTheme(bool value) async {
+    isLightTheme.value = value;
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('light_theme', value);
+  }
 
   void ensureSplashIsVisited() {
     if (visitedSplash == false) {
@@ -33,8 +49,8 @@ class AppController extends Controller {
     Get.snackbar(
       'Copied to clipboard',
       url,
-      backgroundColor: AppColors.bgPaper,
-      colorText: AppColors.textPrimary,
+      backgroundColor: Get.context!.colors.bgPaper,
+      colorText: Get.context!.colors.textPrimary,
       borderRadius: 8,
       duration: const Duration(seconds: 2),
       margin: const EdgeInsets.all(10),

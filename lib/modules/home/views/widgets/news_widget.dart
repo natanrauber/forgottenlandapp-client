@@ -44,8 +44,8 @@ class _NewsWidgetState extends State<NewsWidget> {
           child: ClickableContainer(
             enabled: homeCtrl.news.isEmpty,
             onTap: homeCtrl.getNews,
-            color: AppColors.bgDefault,
-            hoverColor: AppColors.bgHover,
+            color: context.colors.bgDefault,
+            hoverColor: context.colors.bgHover,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadius.card),
             ),
@@ -69,7 +69,7 @@ class _NewsWidgetState extends State<NewsWidget> {
           child: Icon(
             Icons.refresh,
             size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            color: context.colors.textSecondary.withValues(alpha: 0.5),
           ),
         ),
       );
@@ -81,7 +81,7 @@ class _NewsWidgetState extends State<NewsWidget> {
           padding: const EdgeInsets.all(37.5),
           child: Center(
             child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
+              color: context.colors.textSecondary.withValues(alpha: 0.5),
             ),
           ),
         ),
@@ -113,8 +113,8 @@ class _NewsWidgetState extends State<NewsWidget> {
         onTap: () => _openSelectedNews(item),
         padding: const EdgeInsets.all(12),
         alignment: Alignment.centerLeft,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
           border: item.date == DT.tibia.today() ? Border.all(width: 2, color: AppColors.primary) : null,
@@ -136,7 +136,7 @@ class _NewsWidgetState extends State<NewsWidget> {
               '${item.date ?? ''} - ${item.category?.capitalizeString() ?? ''}',
               style: TextStyle(
                 fontSize: 10,
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

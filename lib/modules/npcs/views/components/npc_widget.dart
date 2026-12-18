@@ -30,16 +30,16 @@ class _NpcWidgetState extends State<NpcWidget> {
       );
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
+        color: context.colors.bgPaper,
         borderRadius: BorderRadius.circular(AppRadius.panel),
-        border: Border.all(color: AppColors.bgPaper),
+        border: Border.all(color: context.colors.bgPaper),
       );
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
         padding: const EdgeInsets.all(12),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
@@ -92,15 +92,15 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   Widget _divider({EdgeInsetsGeometry? margin}) => Container(
         margin: margin,
-        child: const Divider(height: 1, color: AppColors.bgDefault),
+        child: Divider(height: 1, color: context.colors.bgDefault),
       );
 
   Widget _text() => Padding(
         padding: const EdgeInsets.all(12),
         child: BetterText(
           _resultText,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.left,
         ),
@@ -122,8 +122,8 @@ class _NpcWidgetState extends State<NpcWidget> {
         height: 32,
         width: 32,
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),

@@ -36,7 +36,7 @@ class _OverviewAllState extends State<OverviewAll> {
           // width: 400,
           padding: EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: AppColors.bgDefault,
+            color: context.colors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.card),
           ),
           child: Column(
@@ -62,7 +62,7 @@ class _OverviewAllState extends State<OverviewAll> {
   Widget _sinceServerSave() => Container(
         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: AppColors.bgPaper,
+          color: context.colors.bgPaper,
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         alignment: Alignment.centerLeft,
@@ -74,7 +74,7 @@ class _OverviewAllState extends State<OverviewAll> {
           style: TextStyle(
             fontSize: 11,
             height: 22 / 11,
-            color: AppColors.textSecondary.withValues(alpha: 0.8),
+            color: context.colors.textSecondary.withValues(alpha: 0.8),
           ),
         ),
       );

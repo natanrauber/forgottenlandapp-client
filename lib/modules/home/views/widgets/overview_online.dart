@@ -47,13 +47,13 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           onTap: homeCtrl.getOverview,
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.all(12),
-          color: AppColors.bgPaper,
-          hoverColor: AppColors.bgHover,
+          color: context.colors.bgPaper,
+          hoverColor: context.colors.bgHover,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.panel),
             border: Border.all(
               width: 2,
-              color: AppColors.textSecondary.withValues(alpha: 0.25),
+              color: context.colors.textSecondary.withValues(alpha: 0.25),
             ),
           ),
           child: Builder(
@@ -75,7 +75,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           child: Icon(
             Icons.refresh,
             size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
+            color: context.colors.textSecondary.withValues(alpha: 0.5),
           ),
         ),
       );
@@ -87,7 +87,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           padding: const EdgeInsets.all(50),
           child: Center(
             child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
+              color: context.colors.textSecondary.withValues(alpha: 0.5),
             ),
           ),
         ),
@@ -143,7 +143,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         style: TextStyle(
           fontSize: 11,
           height: 19 / 11,
-          color: AppColors.textSecondary.withValues(alpha: 0.5),
+          color: context.colors.textSecondary.withValues(alpha: 0.5),
           overflow: TextOverflow.ellipsis,
         ),
       );
@@ -152,14 +152,14 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         onTap: () => Get.toNamed<dynamic>(Routes.online.name),
         height: 38,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        color: AppColors.bgDefault,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgDefault,
+        hoverColor: context.colors.bgHover,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4),
           border: Border.all(
             width: 2,
-            color: AppColors.textSecondary.withValues(alpha: 0.25),
+            color: context.colors.textSecondary.withValues(alpha: 0.25),
           ),
         ),
         child: const Text(
