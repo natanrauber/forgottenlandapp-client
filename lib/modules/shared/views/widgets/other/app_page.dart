@@ -23,7 +23,7 @@ class AppPage extends StatefulWidget {
     this.postFrameCallback,
     this.onRefresh,
     this.onNotification,
-    this.padding = const EdgeInsets.fromLTRB(12, 12, 12, 60),
+    this.padding = const EdgeInsets.fromLTRB(8, 8, 8, 64),
     this.canPop = true,
     this.maxWidth = 800,
     this.fullScreen = false,
@@ -108,13 +108,13 @@ class _AppPageState extends State<AppPage> {
                   onNotification: widget.onNotification,
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: width >= 600 ? EdgeInsets.fromLTRB(16, 16, 16, 0) : EdgeInsets.zero,
+                    padding: width >= 600 ? EdgeInsets.fromLTRB(12, 12, 12, 0) : EdgeInsets.zero,
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         if (MediaQuery.of(context).size.width >= 800) ...<Widget>[
                           FeaturesMenu(),
-                          const SizedBox(width: 16),
+                          const SizedBox(width: 12),
                         ],
                         Expanded(
                           flex: 5,
@@ -144,7 +144,7 @@ class _AppPageState extends State<AppPage> {
                           ),
                         ),
                         if (MediaQuery.of(context).size.width >= 1000) ...<Widget>[
-                          const SizedBox(width: 16),
+                          const SizedBox(width: 12),
                           Expanded(
                             flex: 3,
                             child: OverviewAll(),
@@ -216,7 +216,7 @@ class _AppPageState extends State<AppPage> {
 
   BoxDecoration get _bodyDecoration {
     final double width = MediaQuery.of(context).size.width;
-    final double borderRadius = (width >= widget.maxWidth) ? 6 : 0;
+    final double borderRadius = (width >= widget.maxWidth) ? 14 : 0;
 
     return BoxDecoration(
       borderRadius: BorderRadius.only(
@@ -233,7 +233,7 @@ class _AppPageState extends State<AppPage> {
     final double verticalPadding = widget.padding?.along(Axis.vertical) ?? 0;
 
     return BoxConstraints(
-      minHeight: height - appBarHeight - verticalPadding,
+      minHeight: MediaQuery.of(context).size.width >= 800 ? 1500 : height - appBarHeight - verticalPadding,
     );
   }
 }

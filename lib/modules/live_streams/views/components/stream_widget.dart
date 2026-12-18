@@ -117,7 +117,7 @@ class _StreamWidgetState extends State<StreamWidget> {
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
         color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
         border: Border.all(color: AppColors.bgPaper),
       );
 

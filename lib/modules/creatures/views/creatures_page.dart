@@ -3,10 +3,11 @@ import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
 import '../../shared/views/widgets/other/app_page.dart';
-import 'widgets/creatures_filter_bar.dart';
+import '../../shared/views/widgets/other/list_page_widgets.dart';
 import '../controllers/creature_controller.dart';
 import '../models/creature_entry.dart';
 import 'components/creature_entry_widget.dart';
+import 'widgets/creatures_filter_bar.dart';
 
 class CreaturesPage extends StatefulWidget {
   @override
@@ -23,17 +24,14 @@ class _CreaturesPageState extends State<CreaturesPage> {
       screenName: 'creatures',
       postFrameCallback: creatureCtrl.getAll,
       onRefresh: creatureCtrl.getAll,
-      padding:
-          wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
       topWidget: wide ? CreaturesFilterBar() : null,
       body: Column(
         children: <Widget>[
           if (!wide) CreaturesFilterBar(),
           if (!wide) const SizedBox(height: 5),
           Padding(
-            padding: wide
-                ? EdgeInsets.zero
-                : const EdgeInsets.symmetric(horizontal: 16),
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
             child: Column(
               children: <Widget>[
                 _title(),
@@ -59,29 +57,10 @@ class _CreaturesPageState extends State<CreaturesPage> {
 
   Widget _body() => Obx(
         () {
-          if (creatureCtrl.isLoading.value) return _loading();
-          if (creatureCtrl.response.error) {
-            return ErrorBuilder(
-              'Internal server error',
-              reloadButtonText: 'Try again',
-              onTapReload: creatureCtrl.getAll,
-            );
-          }
+          if (creatureCtrl.isLoading.value) return const PageLoading();
+          if (creatureCtrl.response.error) PageReloadButton(onPressed: creatureCtrl.getAll);
           return _listBuilder();
         },
-      );
-
-  Widget _loading() => Center(
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(37.5),
-          child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
-          ),
-        ),
       );
 
   Widget _listBuilder() => ListView.builder(

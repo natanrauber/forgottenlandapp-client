@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
-import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../shared/controllers/worlds_controller.dart';
+import '../../../shared/views/widgets/other/list_page_widgets.dart';
 import '../../controllers/online_controller.dart';
 
 class OnlineFilters extends StatefulWidget {
@@ -22,18 +22,18 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         () => Container(
           decoration: BoxDecoration(
             color: AppColors.bgDefault,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppRadius.panel),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               //
-              const SizedBox(height: 11),
+              const SizedBox(height: 8),
 
               SizedBox(
                 height: 53,
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(8, 5, 8, 0),
                   scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
                   physics: const BouncingScrollPhysics(),
@@ -47,23 +47,23 @@ class _OnlineFiltersState extends State<OnlineFilters> {
                 ),
               ),
 
-              const SizedBox(height: 5),
+              const SizedBox(height: 3),
 
               Container(
                 height: 53,
-                padding: const EdgeInsets.fromLTRB(16, 5, 16, 0),
+                padding: const EdgeInsets.fromLTRB(8, 5, 8, 0),
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchBar()),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
                     _searchButton(),
-                    if (anyFilterSelected) const SizedBox(width: 10),
+                    if (anyFilterSelected) const SizedBox(width: 8),
                     if (anyFilterSelected) _clearButton(),
                   ],
                 ),
               ),
 
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,7 +87,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
     required List<T>? itemList,
     void Function(T?)? onChanged,
     bool bigger = false,
-    EdgeInsets margin = const EdgeInsets.only(right: 10),
+    EdgeInsets margin = const EdgeInsets.only(right: 8),
   }) =>
       Container(
         width: _dropdownWidth,
@@ -98,8 +98,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
           labelText: labelText,
           selectedItem: selectedItem,
           itemList: itemList,
-          popupItemBuilder: (_, T? value, __) =>
-              _popupItemBuilder(value, enabled, selectedItem, labelText),
+          popupItemBuilder: (_, T? value, __) => _popupItemBuilder(value, enabled, selectedItem, labelText),
           onChanged: (T? value) {
             if (value == selectedItem) return;
             onChanged?.call(value);
@@ -115,9 +114,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
     return (800 - 62) / 4;
   }
 
-  Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem,
-          String labelText) =>
-      Padding(
+  Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem, String labelText) => Padding(
         padding: const EdgeInsets.symmetric(
           vertical: 8,
           horizontal: 25,
@@ -134,13 +131,10 @@ class _OnlineFiltersState extends State<OnlineFilters> {
             if (value is World && value.pvpType != null) _pvpTypeIcon(value),
             if (labelText.toLowerCase().contains('pvp')) _pvpTypeIcon(value),
 
-            if (value is World && value.battleyeType != null)
-              _battleyeTypeIcon(value),
-            if (labelText.toLowerCase().contains('battleye'))
-              _battleyeTypeIcon(value),
+            if (value is World && value.battleyeType != null) _battleyeTypeIcon(value),
+            if (labelText.toLowerCase().contains('battleye')) _battleyeTypeIcon(value),
 
-            if (value is World && value.location != null)
-              _locationIcon(value.location),
+            if (value is World && value.location != null) _locationIcon(value.location),
             if (LIST.location.contains(value)) _locationIcon(value),
           ],
         ),
@@ -157,23 +151,20 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World)
-      return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
+    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
     return a == b ? AppColors.primary : AppColors.textPrimary;
   }
 
   Widget _worldOnlineAmount(World value, dynamic selectedItem) => Text(
         ' [${_onlineAmount(value)}]',
         style: TextStyle(
-          fontSize: 14,
           color: _worldOnlineAmountTextColor(value, selectedItem),
         ),
       );
 
   int _onlineAmount(World world) {
     int? amount = onlineCtrl.rawList
-        .where((HighscoresEntry e) =>
-            e.world?.name?.toLowerCase() == world.name?.toLowerCase())
+        .where((HighscoresEntry e) => e.world?.name?.toLowerCase() == world.name?.toLowerCase())
         .toList()
         .length;
     if (world.name == 'All') amount = onlineCtrl.rawList.length;
@@ -183,16 +174,11 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Color _worldOnlineAmountTextColor(dynamic value, dynamic selectedItem) {
     final dynamic a = value;
     final dynamic b = selectedItem;
-    if (a is World && b is World)
-      return a.name == b.name ? AppColors.primary : AppColors.textSecondary;
+    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textSecondary;
     return a == b ? AppColors.primary : AppColors.textSecondary;
   }
 
-  Widget _infoIcon(
-          {required Widget child,
-          Color? backgroundColor,
-          EdgeInsets? padding}) =>
-      Container(
+  Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
         height: 20,
         width: 20,
         margin: const EdgeInsets.only(left: 4),
@@ -206,19 +192,16 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
   Widget _pvpTypeIcon(dynamic value) {
     String image = '${value?.toString().toLowerCase().replaceAll(' ', '_')}';
-    if (value is World)
-      image = '${value.pvpType?.toLowerCase().replaceAll(' ', '_')}';
+    if (value is World) image = '${value.pvpType?.toLowerCase().replaceAll(' ', '_')}';
     if (image == 'all') return Container();
     return _infoIcon(child: Image.asset('assets/icons/pvp_type/$image.png'));
   }
 
   Widget _battleyeTypeIcon(dynamic value) {
     String image = '${value?.toString().toLowerCase().replaceAll(' ', '_')}';
-    if (value is World)
-      image = '${value.battleyeType?.toLowerCase().replaceAll(' ', '_')}';
+    if (value is World) image = '${value.battleyeType?.toLowerCase().replaceAll(' ', '_')}';
     if (image == 'all') return Container();
-    return _infoIcon(
-        child: Image.asset('assets/icons/battleye_type/$image.png'));
+    return _infoIcon(child: Image.asset('assets/icons/battleye_type/$image.png'));
   }
 
   Widget _locationIcon(dynamic value) {
@@ -250,10 +233,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   }
 
   Widget _searchButton() => FilterActionButton(
-      label: 'Search',
-      onTap: _search,
-      width: (_dropdownWidth - 10) / 2,
-      isLoading: onlineCtrl.isLoading.value);
+      label: 'Search', onTap: _search, width: (_dropdownWidth - 10) / 2, isLoading: onlineCtrl.isLoading.value);
 
   Widget _clearButton() => FilterActionButton(
       label: 'Clear',
@@ -279,11 +259,10 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
   Widget _selectedFilters() => Expanded(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 19),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             _selectedFiltersText,
             style: const TextStyle(
-              fontSize: 11,
               color: AppColors.textSecondary,
             ),
           ),
@@ -293,18 +272,12 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   String get _selectedFiltersText {
     String? text = 'Filter: Online';
 
-    if (onlineCtrl.world.value.name != 'All')
-      return '$text, ${onlineCtrl.world.value}.';
-    if (onlineCtrl.battleyeType.value != 'All')
-      text = '$text, Battleye ${onlineCtrl.battleyeType.value}';
-    if (onlineCtrl.location.value != 'All')
-      text = '$text, ${onlineCtrl.location.value}';
-    if (onlineCtrl.pvpType.value != 'All')
-      text = '$text, ${onlineCtrl.pvpType.value}';
-    if (onlineCtrl.worldType.value != 'All')
-      text = '$text, ${onlineCtrl.worldType.value} World';
-    if (onlineCtrl.searchController.text.isNotEmpty)
-      text = '$text, "${onlineCtrl.searchController.text}"';
+    if (onlineCtrl.world.value.name != 'All') return '$text, ${onlineCtrl.world.value}.';
+    if (onlineCtrl.battleyeType.value != 'All') text = '$text, Battleye ${onlineCtrl.battleyeType.value}';
+    if (onlineCtrl.location.value != 'All') text = '$text, ${onlineCtrl.location.value}';
+    if (onlineCtrl.pvpType.value != 'All') text = '$text, ${onlineCtrl.pvpType.value}';
+    if (onlineCtrl.worldType.value != 'All') text = '$text, ${onlineCtrl.worldType.value} World';
+    if (onlineCtrl.searchController.text.isNotEmpty) text = '$text, "${onlineCtrl.searchController.text}"';
 
     return '$text.';
   }
@@ -312,19 +285,16 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   bool get anyFilterSelected => _selectedFiltersText.contains(',');
 
   Widget _amount() => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 19),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Text(
           _amountText,
           style: const TextStyle(
-            fontSize: 11,
             color: AppColors.textSecondary,
           ),
         ),
       );
 
-  String get _amountText => onlineCtrl.filteredList.isEmpty
-      ? ''
-      : '[${onlineCtrl.filteredList.length}]';
+  String get _amountText => onlineCtrl.filteredList.isEmpty ? '' : '[${onlineCtrl.filteredList.length}]';
 
   Widget _world() => _dropdown<World>(
         labelText: 'World',
@@ -355,8 +325,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
     if (onlineCtrl.battleyeType.value != 'All') {
       for (final World world in worldsCtrl.list) {
-        if (onlineCtrl.battleyeType.value != world.battleyeType)
-          removalList.add(world);
+        if (onlineCtrl.battleyeType.value != world.battleyeType) removalList.add(world);
       }
     }
 
@@ -370,8 +339,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
     if (onlineCtrl.pvpType.value != 'All') {
       for (final World item in worldsCtrl.list) {
-        if (item.pvpType?.toLowerCase() !=
-            onlineCtrl.pvpType.value.toLowerCase()) {
+        if (item.pvpType?.toLowerCase() != onlineCtrl.pvpType.value.toLowerCase()) {
           removalList.add(item);
         }
       }
@@ -379,8 +347,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
     if (onlineCtrl.worldType.value != 'All') {
       for (final World item in worldsCtrl.list) {
-        if (item.worldType?.toLowerCase() !=
-            onlineCtrl.worldType.value.toLowerCase()) {
+        if (item.worldType?.toLowerCase() != onlineCtrl.worldType.value.toLowerCase()) {
           removalList.add(item);
         }
       }

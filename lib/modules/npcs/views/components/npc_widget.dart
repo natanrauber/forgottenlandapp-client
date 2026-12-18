@@ -1,12 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
 import 'package:get/get.dart';
 
 import '../../../../main.dart';
-import 'package:forgottenlandapp_designsystem/designsystem.dart';
-
 import '../../controllers/npcs_controller.dart';
 
 class NpcWidget extends StatefulWidget {
@@ -32,7 +31,7 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
         color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
         border: Border.all(color: AppColors.bgPaper),
       );
 
@@ -42,7 +41,7 @@ class _NpcWidgetState extends State<NpcWidget> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: Row(
           children: <Widget>[
@@ -75,8 +74,6 @@ class _NpcWidgetState extends State<NpcWidget> {
       return Text(
         widget.npc.name ?? '',
         style: const TextStyle(
-          fontSize: 13,
-          height: 16 / 13,
           color: AppColors.primary,
         ),
         textAlign: TextAlign.left,
@@ -86,8 +83,6 @@ class _NpcWidgetState extends State<NpcWidget> {
     return Text(
       widget.npc.name ?? '',
       style: const TextStyle(
-        fontSize: 13,
-        height: 32 / 13,
         color: AppColors.primary,
       ),
       maxLines: 1,
@@ -105,8 +100,6 @@ class _NpcWidgetState extends State<NpcWidget> {
         child: BetterText(
           _resultText,
           style: const TextStyle(
-            fontSize: 12,
-            height: 18 / 12,
             color: AppColors.textSecondary,
           ),
           textAlign: TextAlign.left,
@@ -132,7 +125,7 @@ class _NpcWidgetState extends State<NpcWidget> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: isLoading
             ? _loading()

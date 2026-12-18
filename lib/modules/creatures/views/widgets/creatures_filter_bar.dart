@@ -19,8 +19,7 @@ class CreaturesFilterBar extends StatelessWidget {
           selected: creatureCtrl.selectedCategory.value,
           onChanged: creatureCtrl.selectCategory,
           segments: CreatureController.categories
-              .map((String category) =>
-                  AppSegment<String>(value: category, label: category))
+              .map((String category) => AppSegment<String>(value: category, label: category))
               .toList(),
         ),
       ));

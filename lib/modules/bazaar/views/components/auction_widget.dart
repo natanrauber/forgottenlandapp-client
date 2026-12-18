@@ -25,7 +25,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
         child: GestureDetector(
           onTap: _onTap,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(25, 20, 25, 20),
+            padding: const EdgeInsets.all(12),
             decoration: _decoration(context),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,24 +77,22 @@ class _AuctionWidgetState extends State<AuctionWidget> {
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
         color: AppColors.bgPaper,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
         border: Border.all(color: AppColors.bgPaper),
       );
 
   Widget _name() => Text(
         widget.item.name ?? '',
         style: const TextStyle(
-          height: 1,
           overflow: TextOverflow.ellipsis,
         ),
       );
 
   Widget _info(String text) => Container(
-        margin: const EdgeInsets.only(top: 5),
+        margin: const EdgeInsets.only(top: 3),
         child: BetterText(
           text,
           style: const TextStyle(
-            fontSize: 12,
             color: AppColors.textSecondary,
           ),
         ),

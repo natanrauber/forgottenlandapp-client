@@ -36,17 +36,14 @@ class _EventsPageState extends State<EventsPage> {
       postFrameCallback: _postFrameCallback,
       onRefresh: () => eventsCtrl.loadEvents(),
       onNotification: _onScrollNotification,
-      padding:
-          wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
       topWidget: wide ? EventsFilterBar() : null,
       body: Column(
         children: <Widget>[
           if (!wide) EventsFilterBar(),
           if (!wide) const SizedBox(height: 5),
           Padding(
-            padding: wide
-                ? EdgeInsets.zero
-                : const EdgeInsets.symmetric(horizontal: 16),
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
             child: _body(),
           ),
         ],
@@ -56,8 +53,7 @@ class _EventsPageState extends State<EventsPage> {
 
   bool _onScrollNotification(ScrollNotification scrollInfo) {
     if (scrollInfo.metrics.axis == Axis.horizontal) return true;
-    if (scrollInfo.metrics.pixels != scrollInfo.metrics.maxScrollExtent)
-      return true;
+    if (scrollInfo.metrics.pixels != scrollInfo.metrics.maxScrollExtent) return true;
     if (eventsCtrl.isLoading.value || eventsCtrl.loadedAll.value) return true;
     if (eventsCtrl.pageCtrl.value >= 20) {
       return true;
@@ -101,7 +97,6 @@ class _EventsPageState extends State<EventsPage> {
     if (eventsCtrl.pageCtrl.value >= 20 || eventsCtrl.loadedAll.value) {
       return Container(height: 100);
     }
-    return PageReloadButton(
-        onPressed: () => eventsCtrl.loadEvents(newPage: true));
+    return PageReloadButton(onPressed: () => eventsCtrl.loadEvents(newPage: true));
   }
 }

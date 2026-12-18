@@ -4,9 +4,10 @@ import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
 
 import '../../shared/views/widgets/other/app_page.dart';
-import 'widgets/books_filter_bar.dart';
+import '../../shared/views/widgets/other/list_page_widgets.dart';
 import '../controllers/books_controller.dart';
 import 'components/book_widget.dart';
+import 'widgets/books_filter_bar.dart';
 
 class BooksPage extends StatefulWidget {
   @override
@@ -23,17 +24,14 @@ class _BooksPageState extends State<BooksPage> {
       screenName: 'books',
       postFrameCallback: booksCtrl.getAll,
       onRefresh: booksCtrl.getAll,
-      padding:
-          wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
       topWidget: wide ? BooksFilterBar() : null,
       body: Column(
         children: <Widget>[
           if (!wide) BooksFilterBar(),
           if (!wide) const SizedBox(height: 5),
           Padding(
-            padding: wide
-                ? EdgeInsets.zero
-                : const EdgeInsets.symmetric(horizontal: 16),
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
             child: Column(
               children: <Widget>[
                 _title(),
@@ -59,29 +57,10 @@ class _BooksPageState extends State<BooksPage> {
 
   Widget _body() => Obx(
         () {
-          if (booksCtrl.isLoading.value) return _loading();
-          if (booksCtrl.response.error) {
-            return ErrorBuilder(
-              'Internal server error',
-              reloadButtonText: 'Try again',
-              onTapReload: booksCtrl.getAll,
-            );
-          }
+          if (booksCtrl.isLoading.value) return const PageLoading();
+          if (booksCtrl.response.error) PageReloadButton(onPressed: booksCtrl.getAll);
           return _listBuilder();
         },
-      );
-
-  Widget _loading() => Center(
-        child: Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(37.5),
-          child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
-          ),
-        ),
       );
 
   Widget _listBuilder() => ListView.builder(
@@ -95,7 +74,7 @@ class _BooksPageState extends State<BooksPage> {
     final Book book = booksCtrl.books[index];
 
     return Padding(
-      padding: EdgeInsets.only(top: index == 0 ? 0 : 10),
+      padding: EdgeInsets.only(top: index == 0 ? 0 : 8),
       child: BookWidget(book),
     );
   }

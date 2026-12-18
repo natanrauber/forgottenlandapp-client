@@ -184,7 +184,7 @@ class _LoginPageState extends State<LoginPage> {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: AppColors.bgPaper,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(AppRadius.panel),
               ),
               child: BetterText(
                 userCtrl.code?.value ?? '',

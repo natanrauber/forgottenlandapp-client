@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 
@@ -132,7 +131,6 @@ class FeatureButtons {
         icon: CupertinoIcons.money_dollar_circle_fill,
         onTap: () => Get.toNamed<dynamic>(Routes.bazaar.name),
       );
-
 
   GridButtonModel _books() => GridButtonModel(
         enabled: _isEnabled('Books'),

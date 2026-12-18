@@ -63,8 +63,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
       postFrameCallback: _postFrameCallback,
       onRefresh: _loadHighscores,
       onNotification: _onScrollNotification,
-      padding:
-          wide ? const EdgeInsets.fromLTRB(16, 16, 16, 60) : EdgeInsets.zero,
+      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
       topWidget: wide ? HighscoresFilterBar() : null,
       body: Column(
         children: <Widget>[
@@ -73,9 +72,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
           if (!wide) const SizedBox(height: 5),
 
           Padding(
-            padding: wide
-                ? EdgeInsets.zero
-                : const EdgeInsets.symmetric(horizontal: 16),
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
             child: _body(),
           ),
         ],
@@ -103,7 +100,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
 
   Widget _body() => Obx(
         () {
-          if (userCtrl.isLoading.value) return _loading();
+          if (userCtrl.isLoading.value) return const PageLoading();
           if (highscoresCtrl.filteredList.isNotEmpty) return _listBuilder();
           if (!highscoresCtrl.isLoading.value) return _reloadButton();
           return Container();
@@ -112,8 +109,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
 
   Widget _listBuilder() {
     final bool hideData =
-        LIST.premiumCategories.contains(highscoresCtrl.category.value) &&
-            userCtrl.isLoggedIn.value != true;
+        LIST.premiumCategories.contains(highscoresCtrl.category.value) && userCtrl.isLoggedIn.value != true;
     final int listLength = highscoresCtrl.filteredList.length;
     int itemCount = hideData ? 3 : listLength;
     if (itemCount > listLength) itemCount = listLength;
@@ -127,8 +123,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: itemCount + 1,
-          itemBuilder: (BuildContext context, int index) =>
-              _itemBuilder(context, index, itemCount),
+          itemBuilder: (BuildContext context, int index) => _itemBuilder(context, index, itemCount),
         ),
       ],
     );
@@ -137,8 +132,8 @@ class _HighscoresPageState extends State<HighscoresPage> {
   Widget _itemBuilder(BuildContext context, int index, int itemCount) {
     if (index == itemCount) {
       if (highscoresCtrl.loadedAll.value) return Container();
-      if (highscoresCtrl.isLoading.value) return _loading();
-      if (userCtrl.isLoading.value) return _loading();
+      if (highscoresCtrl.isLoading.value) return const PageLoading();
+      if (userCtrl.isLoading.value) return const PageLoading();
       if (highscoresCtrl.rawList.length < 1000) return _reloadButton();
       return Container();
     }
@@ -154,15 +149,11 @@ class _HighscoresPageState extends State<HighscoresPage> {
     );
   }
 
-  Widget _loading() => const PageLoading();
-
   Widget _reloadButton() {
     final bool hideData =
-        LIST.premiumCategories.contains(highscoresCtrl.category.value) &&
-            userCtrl.isLoggedIn.value != true;
+        LIST.premiumCategories.contains(highscoresCtrl.category.value) && userCtrl.isLoggedIn.value != true;
     if (highscoresCtrl.pageCtrl.value >= 20) return Container(height: 100);
-    if (hideData && highscoresCtrl.filteredList.length > 3)
-      return Container(height: 100);
+    if (hideData && highscoresCtrl.filteredList.length > 3) return Container(height: 100);
     if (highscoresCtrl.loadedAll.value) return Container(height: 100);
     return PageReloadButton(onPressed: () => _loadHighscores(newPage: true));
   }
@@ -184,8 +175,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
                   decoration: TextDecoration.underline,
                   decorationColor: AppColors.blue,
                 ),
-                recognizer: TapGestureRecognizer()
-                  ..onTap = () => Get.toNamed<dynamic>(Routes.login.name),
+                recognizer: TapGestureRecognizer()..onTap = () => Get.toNamed<dynamic>(Routes.login.name),
               ),
 
               const TextSpan(

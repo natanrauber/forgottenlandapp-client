@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 
@@ -8,8 +9,7 @@ class PageLoading extends StatelessWidget {
   const PageLoading({super.key});
   @override
   Widget build(BuildContext context) => const Center(
-        child: SizedBox(
-            height: 100, width: 100, child: Center(child: LoadingIndicator())),
+        child: SizedBox(height: 100, width: 100, child: Center(child: LoadingIndicator())),
       );
 }
 
@@ -94,7 +94,7 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
           color: AppColors.bgDefault,
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
         child: Column(
           children: <Widget>[
             if (widget.header != null) ...<Widget>[
@@ -107,8 +107,7 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
               controller: widget.controller,
               onChanged: (_) {
                 _timer?.cancel();
-                _timer =
-                    Timer(const Duration(milliseconds: 250), widget.onSearch);
+                _timer = Timer(const Duration(milliseconds: 250), widget.onSearch);
               },
             ),
           ],

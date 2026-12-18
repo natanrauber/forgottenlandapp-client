@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
@@ -20,8 +19,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
   );
 
   // Same categories as the mobile home grid.
-  List<(String?, List<GridButtonModel>)> get _sections =>
-      <(String?, List<GridButtonModel>)>[
+  List<(String?, List<GridButtonModel>)> get _sections => <(String?, List<GridButtonModel>)>[
         (null, <GridButtonModel>[_featureButtons.home]),
         ('Highscores', _featureButtons.highscores),
         ('Other', _featureButtons.other),
@@ -30,17 +28,17 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
 
   @override
   Widget build(BuildContext context) => Obx(() => Container(
-        width: 225,
-        padding: EdgeInsets.all(12),
+        width: 200,
+        padding: EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: AppColors.bgDefault,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(AppRadius.card),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             for (int i = 0; i < _sections.length; i++) ...<Widget>[
-              if (i != 0) SizedBox(height: 24),
+              if (i != 0) SizedBox(height: 12),
               _section(_sections[i]),
             ],
           ],
@@ -55,7 +53,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
               padding: const EdgeInsets.only(left: 3),
               child: SelectableText(
                 section.$1!,
-                style: TextStyle(fontSize: 12, height: 22 / 12),
+                style: TextStyle(fontSize: 11, height: 22 / 11),
               ),
             ),
             const SizedBox(height: 3),
@@ -74,30 +72,31 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(5),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
           border: Border.all(
             width: 2,
             color: AppColors.textSecondary.withValues(alpha: 0.25),
           ),
         ),
-        padding: EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: <Widget>[
-            Icon(
-              item.icon,
-              size: 22 + item.resizeBy,
-              color: item.enabled
-                  ? AppColors.primary
-                  : AppColors.textSecondary.withValues(alpha: 0.5),
+            Container(
+              width: 45,
+              alignment: Alignment.center,
+              child: Icon(
+                item.icon,
+                size: 22 + item.resizeBy,
+                color: item.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
+              ),
             ),
-            SizedBox(width: 12),
+            SizedBox(width: 4),
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Text(
                 item.shortName ?? item.name,
                 style: TextStyle(
                   height: 1,
-                  fontSize: 12,
+                  fontSize: 11,
                 ),
               ),
             ),

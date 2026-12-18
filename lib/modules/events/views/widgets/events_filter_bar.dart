@@ -38,7 +38,7 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
             color: AppColors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.card),
           ),
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+          padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
           child: Column(
             children: <Widget>[
               Row(

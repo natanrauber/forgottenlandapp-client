@@ -34,9 +34,7 @@ class EventItemCard extends StatelessWidget {
     final String reason = item.reason?.trim() ?? '';
     if (reason.isNotEmpty) {
       final String assists = item.assists?.trim() ?? '';
-      return assists.isEmpty || reason.contains(assists)
-          ? reason
-          : '$reason Assisted by $assists.';
+      return assists.isEmpty || reason.contains(assists) ? reason : '$reason Assisted by $assists.';
     }
     final String killer = item.killer?.trim() ?? '';
     return killer.isEmpty ? '' : 'Killed by $killer';
@@ -64,25 +62,21 @@ class EventItemCard extends StatelessWidget {
           child: ClickableContainer(
             onTap: _onTap,
             padding: const EdgeInsets.all(12),
-            color: index.isEven
-                ? AppColors.bgPaper
-                : AppColors.bgPaper.withValues(alpha: 0.5),
+            color: index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
             hoverColor: AppColors.bgHover,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(index == 0 ? AppRadius.card : 0),
                 topRight: Radius.circular(index == 0 ? AppRadius.card : 0),
-                bottomLeft: Radius.circular(
-                    index == itemCount - 1 ? AppRadius.card : 0),
-                bottomRight: Radius.circular(
-                    index == itemCount - 1 ? AppRadius.card : 0),
+                bottomLeft: Radius.circular(index == itemCount - 1 ? AppRadius.card : 0),
+                bottomRight: Radius.circular(index == itemCount - 1 ? AppRadius.card : 0),
               ),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Icon(_style.icon, size: 22, color: _style.color),
-                const SizedBox(width: 10),
+                Icon(_style.icon, size: 18, color: _style.color),
+                const SizedBox(width: 8),
                 Expanded(child: _info()),
               ],
             ),
@@ -94,19 +88,12 @@ class EventItemCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _row(
-            Text(item.character ?? '',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 13, height: 20 / 13)),
-            Text('Lv ${item.displayLevel ?? ''}',
-                style: const TextStyle(
-                    fontSize: 13, height: 20 / 13, color: AppColors.primary)),
+            Text(item.character ?? '', maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text('Lv ${item.displayLevel ?? ''}', style: const TextStyle(color: AppColors.primary)),
           ),
           _row(
             Row(children: <Widget>[
-              Flexible(
-                  child:
-                      _secondary('${item.world ?? ''} · ${item.displayDate}')),
+              Flexible(child: _secondary('${item.world ?? ''} · ${item.displayDate}')),
               if (item.isProvisional) ...<Widget>[
                 const SizedBox(width: 4),
                 const Icon(Icons.schedule, size: 12, color: Colors.orange),
@@ -116,43 +103,27 @@ class EventItemCard extends StatelessWidget {
           ),
           _row(
             Row(children: <Widget>[
-              Text(item.label,
-                  style: TextStyle(
-                      fontSize: 12, height: 18 / 12, color: _style.color)),
-              if (!_isDeath && item.levelChange.trim() != '→')
-                _secondary('  ${item.levelChange}'),
+              Text(item.label, style: TextStyle(color: _style.color)),
+              if (!_isDeath && item.levelChange.trim() != '→') _secondary('  ${item.levelChange}'),
             ]),
             _amount(item.expAmountText),
           ),
           if (_isDeath && _deathReason.isNotEmpty)
             Text(_deathReason,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    fontSize: 12,
-                    height: 18 / 12,
-                    color: AppColors.textSecondary)),
+                maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.textSecondary)),
         ],
       );
 
   Widget _row(Widget left, Widget right) => Row(
-        children: <Widget>[
-          Expanded(child: left),
-          const SizedBox(width: 10),
-          right
-        ],
+        children: <Widget>[Expanded(child: left), const SizedBox(width: 10), right],
       );
 
   Widget _secondary(String text) => Text(text,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(
-          fontSize: 12,
-          height: 18 / 12,
-          color: AppColors.textSecondary.withValues(alpha: 0.8)));
+      style: TextStyle(color: AppColors.textSecondary.withValues(alpha: 0.8)));
 
-  Widget _amount(String text) => Text(text,
-      style: TextStyle(fontSize: 12, height: 18 / 12, color: _style.color));
+  Widget _amount(String text) => Text(text, style: TextStyle(color: _style.color));
 
   void _onTap() {
     DsAnalytics.componentTap('event_card', 'event_card_${item.type}');

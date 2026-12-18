@@ -24,7 +24,7 @@ class _CardAppInfoState extends State<CardAppInfo> {
       );
 
   BoxDecoration get _decoration => BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppRadius.panel),
         border: Border.all(
           color: AppColors.bgPaper,
         ),
@@ -33,8 +33,6 @@ class _CardAppInfoState extends State<CardAppInfo> {
   Widget _body() => SelectableText.rich(
         TextSpan(
           style: const TextStyle(
-            fontSize: 12,
-            height: 1.5,
             fontWeight: FontWeight.w200,
             color: AppColors.textSecondary,
           ),

@@ -82,7 +82,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
             Expanded(
               child: SelectableText(
                 widget.title,
-                style: TextStyle(fontSize: 13, height: 22 / 13),
+                style: TextStyle(fontSize: 11, height: 22 / 11),
               ),
             ),
             if (widget.titleTrailing != null) widget.titleTrailing!,
@@ -93,16 +93,21 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _body() => ShimmerLoading(
         isLoading: widget.isLoading,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(5),
+          borderRadius: BorderRadius.circular(AppRadius.panel),
           child: ClickableContainer(
             enabled: widget.isEnabled,
-            height: 150,
+            height: 154,
             onTap: widget.onTap,
             alignment: Alignment.centerLeft,
-            color: widget.isLoading || widget.isEmpty
-                ? AppColors.bgPaper
-                : Colors.transparent,
+            color: widget.isLoading || widget.isEmpty ? AppColors.bgPaper : Colors.transparent,
             hoverColor: AppColors.bgHover,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(9),
+              border: Border.all(
+                width: 2,
+                color: AppColors.textSecondary.withValues(alpha: 0.25),
+              ),
+            ),
             child: Builder(
               builder: (_) {
                 if (widget.isLoading) return _loading();
@@ -166,8 +171,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
             ),
             name: item.name ?? '',
             world: item.world?.name,
-            value:
-                widget.customValueText?.call(item) ?? item.stringValue ?? '',
+            value: widget.customValueText?.call(item) ?? item.stringValue ?? '',
             valueColor: _valueColor(item),
             bar: widget.showBar ? _bar(item) : null,
           ),
@@ -176,22 +180,21 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _item(int index, OverviewRow row) => Container(
         height: 30,
         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
-        color: index.isOdd
-            ? AppColors.bgPaper
-            : AppColors.bgPaper.withValues(alpha: 0.5),
+        color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
         child: Column(
           children: <Widget>[
             Expanded(
               child: Row(
                 children: <Widget>[
-                  row.leading,
+                  Container(
+                    width: 18,
+                    child: row.leading,
+                  ),
                   const SizedBox(width: 2),
                   _itemName(row),
                   const SizedBox(width: 2),
-                  if (MediaQuery.of(context).size.width >= 1280)
-                    _itemWorld(row),
-                  if (MediaQuery.of(context).size.width >= 1280)
-                    const SizedBox(width: 10),
+                  if (MediaQuery.of(context).size.width >= 1280) _itemWorld(row),
+                  if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
                   if (row.trailing != null) ...<Widget>[
                     row.trailing!,
                     const SizedBox(width: 6),
@@ -211,9 +214,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         style: TextStyle(
           fontSize: 11,
           height: 17 / 11,
-          color: item.isOnline
-              ? Colors.transparent
-              : AppColors.textSecondary.withValues(alpha: 0.5),
+          color: item.isOnline ? Colors.transparent : AppColors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 
@@ -289,8 +290,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   }
 
   Color _valueColor(HighscoresEntry item) => valueGradientColor(
-      widget.barColorLast, widget.barColorFirst, item.value ?? 0,
-      widget.topValue ?? widget.list.first.value ?? 0);
+      widget.barColorLast, widget.barColorFirst, item.value ?? 0, widget.topValue ?? widget.list.first.value ?? 0);
 }
 
 /// Value gradient shared by the overview previews and the highscores
@@ -299,4 +299,3 @@ Color valueGradientColor(Color last, Color first, int current, int top) {
   final double t = top <= 0 ? 0 : (current / top).clamp(0.0, 1.0);
   return Color.lerp(last, first, t)!;
 }
-

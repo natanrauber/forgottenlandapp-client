@@ -112,21 +112,12 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         ),
       );
 
-  // Widget _rankImage() {
-  //   final int length = (_rankValue ?? ' ').length;
-  //   final AssetImage? image = widget.highscoresCtrl.images['assets/icons/rank/rank$length.png'];
-  //   if (image == null) return Container();
-  //   return Image(image: image);
-  // }
-
   String? get _rankValue {
     if (_showFilteredRank) return (widget.index + 1).toString();
     return widget.item.rank?.toString();
   }
 
   bool get _showFilteredRank {
-    // if (widget.highscoresCtrl.category.value == 'Experience gained') return true;
-    // if (widget.highscoresCtrl.category.value == 'Online time') return true;
     if (widget.highscoresCtrl.searchController.text.isNotEmpty) return false;
     return widget.highscoresCtrl.rawList.length != widget.highscoresCtrl.filteredList.length;
   }
@@ -148,7 +139,6 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                 selectable: false,
                 maxLines: 1,
                 style: TextStyle(
-                  fontSize: 12,
                   color: AppColors.textSecondary.withValues(alpha: opacity),
                 ),
               )
@@ -161,7 +151,6 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                 ]),
                 maxLines: 1,
                 style: TextStyle(
-                  fontSize: 12,
                   color: AppColors.textSecondary.withValues(alpha: opacity),
                 ),
               ),
@@ -279,71 +268,4 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
           ),
         ],
       );
-
-  // Widget _infoIcons(BuildContext context) => Column(
-  //       crossAxisAlignment: CrossAxisAlignment.end,
-  //       children: <Widget>[
-  //         if (_showGlobalRank) _globalRank(),
-  //         _battleyeTypeIcon(),
-  //         _pvpType(),
-  //       ],
-  //     );
-
-  // Widget _infoIcon({required Widget child}) => Container(
-  //       height: 20,
-  //       margin: const EdgeInsets.only(bottom: 4),
-  //       child: child,
-  //     );
-
-  // Widget _battleyeTypeIcon() {
-  //   final String? type = widget.item.world?.battleyeType?.toLowerCase();
-  //   final AssetImage? image = widget.highscoresCtrl.images['assets/icons/battleye_type/$type.png'];
-  //   if (image == null) return _infoIcon(child: Container());
-  //   return _infoIcon(child: Image(image: image));
-  // }
-
-  // Widget _pvpType() {
-  //   final String? type = widget.item.world?.pvpType?.toLowerCase().replaceAll(' ', '_');
-  //   final AssetImage? image = widget.highscoresCtrl.images['assets/icons/pvp_type/$type.png'];
-  //   if (image == null) return _infoIcon(child: Container());
-  //   return _infoIcon(child: Image(image: image));
-  // }
-
-  // Widget _globalRank() => _infoIcon(
-  //       child: Stack(
-  //         alignment: Alignment.center,
-  //         children: <Widget>[
-  //           _globalRankImage(),
-  //           Container(
-  //             padding: const EdgeInsets.only(left: 16),
-  //             child: Text(
-  //               _globalRankValue ?? '',
-  //               style: const TextStyle(
-  //                 fontSize: 11,
-  //                 height: 13 / 11,
-  //                 fontWeight: FontWeight.w600,
-  //                 color: AppColors.bgDefault,
-  //               ),
-  //             ),
-  //           ),
-  //         ],
-  //       ),
-  //     );
-
-  // Widget _globalRankImage() {
-  //   final int length = (_globalRankValue ?? ' ').length;
-  //   final AssetImage? image = widget.highscoresCtrl.images['assets/icons/rank/globalrank$length.png'];
-  //   if (image == null) return Container();
-  //   return Image(image: image);
-  // }
-
-  // String? get _globalRankValue {
-  //   if (widget.highscoresCtrl.category.value == 'Experience gained') {
-  //     return (widget.highscoresCtrl.rawList.indexOf(widget.item) + 1).toString();
-  //   }
-  //   if (widget.highscoresCtrl.category.value == 'Online time') {
-  //     return (widget.highscoresCtrl.rawList.indexOf(widget.item) + 1).toString();
-  //   }
-  //   return widget.item.rank.toString();
-  // }
 }

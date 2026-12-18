@@ -25,11 +25,8 @@ class CharacterController extends Controller {
 
     try {
       final String name = searchCtrl.text.toLowerCase();
-      response = await httpClient.get(
-          '${env[EnvVar.pathForgottenLandApi]}/character/${name.replaceAll(' ', '%20')}');
-      if (response.success)
-        character.value = Character.fromJson(
-            response.dataAsMap['data'] as Map<String, dynamic>);
+      response = await httpClient.get('${env[EnvVar.pathForgottenLandApi]}/character/${name.replaceAll(' ', '%20')}');
+      if (response.success) character.value = Character.fromJson(response.dataAsMap['data'] as Map<String, dynamic>);
     } catch (e) {
       customPrint(e, color: PrintColor.red);
     }
