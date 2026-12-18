@@ -2,7 +2,7 @@ name: forgottenland
 description: Forgotten Land App
 publish_to: "none"
 
-version: 26.12.15+1
+version: 26.12.18+1
 
 environment:
   sdk: "3.6.0"
