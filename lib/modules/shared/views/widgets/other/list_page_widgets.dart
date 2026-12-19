@@ -44,7 +44,7 @@ class FilterActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ClickableContainer(
         onTap: onTap,
-        height: 48,
+        height: AppSize.control,
         constraints: BoxConstraints(minWidth: width),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         alignment: Alignment.center,

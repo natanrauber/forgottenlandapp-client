@@ -54,7 +54,7 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
               ),
               const SizedBox(height: AppSpacing.legacy5),
               SizedBox(
-                height: 53,
+                height: AppSize.control,
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchBar()),

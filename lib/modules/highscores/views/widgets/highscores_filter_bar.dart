@@ -39,7 +39,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
               const SizedBox(height: AppSpacing.sm),
 
               SizedBox(
-                height: 53,
+                height: AppSize.control,
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.legacy5, AppSpacing.sm, 0),
                   scrollDirection: Axis.horizontal,
@@ -60,7 +60,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
               const SizedBox(height: AppSpacing.legacy3),
 
               Container(
-                height: 53,
+                height: AppSize.control,
                 padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.legacy5, AppSpacing.sm, 0),
                 child: Row(
                   children: <Widget>[

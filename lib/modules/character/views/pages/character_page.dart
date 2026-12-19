@@ -25,7 +25,7 @@ class _CharacterPageState extends State<CharacterPage> {
           body: Column(
             children: <Widget>[
               Container(
-                height: 53,
+                height: AppSize.control,
                 padding: const EdgeInsets.only(top: AppSpacing.legacy5),
                 child: Row(
                   children: <Widget>[
@@ -56,7 +56,7 @@ class _CharacterPageState extends State<CharacterPage> {
 
   Widget _searchButton() => ClickableContainer(
         onTap: _search,
-        height: 48,
+        height: AppSize.control,
         alignment: Alignment.center,
         padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
         color: context.colors.bgPaper,
