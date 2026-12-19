@@ -45,7 +45,7 @@ class _CreaturesPageState extends State<CreaturesPage> {
     );
   }
 
-  Widget _title() => SelectableText(
+  Widget _title() => Text(
         'Creatures',
         style: appTheme().textTheme.titleMedium,
       );

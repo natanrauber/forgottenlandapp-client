@@ -19,7 +19,7 @@ class _StreamWidgetState extends State<StreamWidget> {
   final CharacterController characterCtrl = Get.find<CharacterController>();
 
   @override
-  Widget build(BuildContext context) => MouseRegion(
+  Widget build(BuildContext context) => SelectionContainer.disabled(child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           onTap: _onTap,
@@ -29,7 +29,7 @@ class _StreamWidgetState extends State<StreamWidget> {
             child: MediaQuery.of(context).size.width < 770 ? _verticalLayout() : _horizontalLayout(),
           ),
         ),
-      );
+      ));
 
   Widget _horizontalLayout() => Row(
         crossAxisAlignment: CrossAxisAlignment.start,

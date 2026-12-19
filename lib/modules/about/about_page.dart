@@ -57,7 +57,7 @@ class AboutPage extends StatelessWidget {
 
   Widget _text(BuildContext context, String text) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
-        child: SelectableText(
+        child: Text(
           text,
           style: TextStyle(
             color: context.colors.textSecondary,

@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
@@ -30,7 +29,7 @@ class _NewsWidgetState extends State<NewsWidget> {
   Widget _title() => Container(
         height: 22,
         padding: const EdgeInsets.only(left: AppSpacing.xs),
-        child: SelectableText(
+        child: Text(
           'Latest news',
           style: TextStyle(
             fontSize: AppTypography.body,

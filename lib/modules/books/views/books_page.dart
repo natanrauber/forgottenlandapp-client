@@ -45,7 +45,7 @@ class _BooksPageState extends State<BooksPage> {
     );
   }
 
-  Widget _title() => SelectableText(
+  Widget _title() => Text(
         'Rookgaard Books',
         style: appTheme().textTheme.titleMedium,
       );

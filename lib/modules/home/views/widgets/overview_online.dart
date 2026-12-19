@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
@@ -31,7 +30,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
   Widget _title() => Container(
         height: 22,
         padding: const EdgeInsets.only(left: AppSpacing.xs),
-        child: SelectableText(
+        child: Text(
           'Online now',
           style: TextStyle(
             fontSize: AppTypography.body,

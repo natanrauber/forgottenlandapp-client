@@ -174,7 +174,7 @@ class _AppPageState extends State<AppPage> {
         margin: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           children: <Widget>[
-            SelectableText.rich(
+            Text.rich(
               TextSpan(
                 style: TextStyle(
                   fontSize: AppTypography.bodyLarge,

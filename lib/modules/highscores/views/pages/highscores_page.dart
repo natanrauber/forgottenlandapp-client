@@ -161,7 +161,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
   Widget _loginText() => Container(
         alignment: Alignment.center,
         margin: const EdgeInsets.only(top: AppSpacing.xl, bottom: 30),
-        child: SelectableText.rich(
+        child: Text.rich(
           TextSpan(
             style: TextStyle(
               color: context.colors.textPrimary,

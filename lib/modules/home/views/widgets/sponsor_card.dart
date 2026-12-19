@@ -28,7 +28,7 @@ class _SponsorCardState extends State<SponsorCard> {
   Widget _title() => Container(
         height: 22,
         padding: const EdgeInsets.only(left: AppSpacing.xs),
-        child: const SelectableText(
+        child: const Text(
           'Sponsor',
           style: TextStyle(
             fontSize: AppTypography.title,

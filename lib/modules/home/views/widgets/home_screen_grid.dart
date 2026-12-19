@@ -111,7 +111,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
 
   Widget _title(String text) => Padding(
         padding: const EdgeInsets.only(left: AppSpacing.xs),
-        child: SelectableText(text),
+        child: Text(text),
       );
 
   Widget _gridItemBuilder(List<GridButtonModel> list, int index, int crossAxisCount, bool asRow) {

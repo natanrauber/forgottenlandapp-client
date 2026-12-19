@@ -206,7 +206,7 @@ class _BookWidgetState extends State<BookWidget> {
   Widget _locations() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          SelectableText(
+          Text(
             'Locations:',
             style: TextStyle(
               color: context.colors.textSecondary,
@@ -227,13 +227,12 @@ class _BookWidgetState extends State<BookWidget> {
                   ),
                 ),
                 Expanded(
-                  child: SelectableText(
+                  child: Text(
                     '${widget.book.locations[i].area ?? ''}: ${widget.book.locations[i].subArea ?? ''}',
                     style: TextStyle(
                       color: context.colors.textSecondary,
                     ),
                     textAlign: TextAlign.left,
-                    scrollPhysics: const NeverScrollableScrollPhysics(),
                   ),
                 ),
               ],

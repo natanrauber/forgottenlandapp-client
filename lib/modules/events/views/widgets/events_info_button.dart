@@ -39,7 +39,7 @@ class EventsInfoButton extends StatelessWidget {
         title: const Text('About events',
             style: TextStyle(color: AppColors.bgDefault)),
         content: const SingleChildScrollView(
-          child: SelectableText(
+          child: Text(
             "Today's level events update hourly. They show the net "
             'movement so far today and are provisional — marked "Today" '
             'with a clock — so they can still change or disappear until '

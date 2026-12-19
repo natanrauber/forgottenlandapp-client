@@ -35,7 +35,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
         ),
       );
 
-  Widget _title() => SelectableText(
+  Widget _title() => Text(
         'Live streams',
         style: appTheme().textTheme.titleMedium,
       );
@@ -52,7 +52,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
           color: context.colors.bgPaper,
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
-        child: SelectableText(
+        child: Text(
           'Live streams on Twitch containing the word "Rookgaard" in their title or tags will be shown here.',
           style: TextStyle(
             fontSize: AppTypography.body,

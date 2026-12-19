@@ -66,7 +66,7 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
         ),
       );
 
-  Widget _itemBuilder(BuildContext context, int index) => MouseRegion(
+  Widget _itemBuilder(BuildContext context, int index) => SelectionContainer.disabled(child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: GestureDetector(
           onTap: () => launchUrlString(
@@ -81,7 +81,7 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      SelectableText(
+                      Text(
                         guildsCtrl.list[index].name ?? '',
                         style: const TextStyle(fontSize: AppTypography.heading),
                       ),
@@ -97,5 +97,5 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
             ),
           ),
         ),
-      );
+      ));
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
@@ -57,7 +56,7 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget _title(String text) => Padding(
         padding: const EdgeInsets.only(left: AppSpacing.xs),
-        child: SelectableText(text),
+        child: Text(text),
       );
 
   CustomTextField _nameInput() => CustomTextField(

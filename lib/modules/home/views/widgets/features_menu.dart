@@ -51,7 +51,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           if (section.$1 != null) ...<Widget>[
             Padding(
               padding: const EdgeInsets.only(left: AppSpacing.xs),
-              child: SelectableText(
+              child: Text(
                 section.$1!,
                 style: TextStyle(fontSize: AppTypography.body, height: 22 / 11),
               ),

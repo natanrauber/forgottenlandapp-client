@@ -45,7 +45,7 @@ class _NpcsPageState extends State<NpcsPage> {
     );
   }
 
-  Widget _title() => SelectableText(
+  Widget _title() => Text(
         'Rookgaard NPCs transcripts',
         style: appTheme().textTheme.titleMedium,
       );

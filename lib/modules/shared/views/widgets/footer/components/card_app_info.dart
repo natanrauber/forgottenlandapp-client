@@ -30,7 +30,7 @@ class _CardAppInfoState extends State<CardAppInfo> {
         ),
       );
 
-  Widget _body() => SelectableText.rich(
+  Widget _body() => Text.rich(
         TextSpan(
           style: TextStyle(
             fontWeight: FontWeight.w200,

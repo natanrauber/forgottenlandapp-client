@@ -48,7 +48,7 @@ class _ShareButtonState extends State<ShareButton> {
 
   PopupMenuItem<Widget> _copyUrlButton() => PopupMenuItem<Widget>(
         onTap: appCtrl.copyUrl,
-        child: MouseRegion(
+        child: SelectionContainer.disabled(child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
             children: <Widget>[
@@ -67,12 +67,12 @@ class _ShareButtonState extends State<ShareButton> {
               ),
             ],
           ),
-        ),
+        )),
       );
 
   PopupMenuItem<Widget> _downloadScreenshotButton() => PopupMenuItem<Widget>(
         onTap: () => appCtrl.shareScreenshot(widget.screenshotCtrl!),
-        child: MouseRegion(
+        child: SelectionContainer.disabled(child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
             children: <Widget>[
@@ -91,12 +91,12 @@ class _ShareButtonState extends State<ShareButton> {
               ),
             ],
           ),
-        ),
+        )),
       );
 
   PopupMenuItem<Widget> _shareAltButton() => PopupMenuItem<Widget>(
         onTap: () => SharePlus.instance.share(ShareParams(uri: Uri.base)),
-        child: MouseRegion(
+        child: SelectionContainer.disabled(child: MouseRegion(
           cursor: SystemMouseCursors.click,
           child: Row(
             children: <Widget>[
@@ -115,6 +115,6 @@ class _ShareButtonState extends State<ShareButton> {
               ),
             ],
           ),
-        ),
+        )),
       );
 }
