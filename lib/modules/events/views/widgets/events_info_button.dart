@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 
@@ -22,7 +23,7 @@ class EventsInfoButton extends StatelessWidget {
               child: SizedBox(
                 width: 28,
                 height: 22,
-                child: Icon(Icons.info_outline,
+                child: Icon(CupertinoIcons.info_circle,
                     size: size, color: context.colors.textSecondary),
               ),
             ),

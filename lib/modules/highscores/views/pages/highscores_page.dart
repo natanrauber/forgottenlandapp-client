@@ -69,7 +69,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
         children: <Widget>[
           //
           if (!wide) HighscoresFilterBar(),
-          if (!wide) const SizedBox(height: AppSpacing.legacy5),
+          if (!wide) const SizedBox(height: AppSpacing.compact),
 
           Padding(
             padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

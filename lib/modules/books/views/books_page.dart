@@ -29,7 +29,7 @@ class _BooksPageState extends State<BooksPage> {
       body: Column(
         children: <Widget>[
           if (!wide) BooksFilterBar(),
-          if (!wide) const SizedBox(height: AppSpacing.legacy5),
+          if (!wide) const SizedBox(height: AppSpacing.compact),
           Padding(
             padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             child: Column(
@@ -51,7 +51,7 @@ class _BooksPageState extends State<BooksPage> {
       );
 
   Widget _divider() => Container(
-        margin: const EdgeInsets.only(top: AppSpacing.legacy10, bottom: AppSpacing.xl),
+        margin: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xl),
         child: const Divider(height: 1),
       );
 

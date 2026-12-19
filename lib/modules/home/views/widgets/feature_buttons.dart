@@ -73,7 +73,7 @@ class FeatureButtons {
         enabled: _isEnabled('Highscores'),
         name: 'Exp\ngained',
         shortName: 'Exp gained',
-        icon: FontAwesomeIcons.chartLine,
+        icon: CupertinoIcons.chart_bar_square_fill,
         resizeBy: -4,
         onTap: () {
           final String timeframe = highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
@@ -94,7 +94,7 @@ class FeatureButtons {
         enabled: _isEnabled('Highscores'),
         name: 'Online\ntime',
         shortName: 'Online time',
-        icon: FontAwesomeIcons.solidClock,
+        icon: CupertinoIcons.clock_fill,
         resizeBy: -4,
         onTap: () {
           final String timeframe = highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
@@ -135,7 +135,7 @@ class FeatureButtons {
   GridButtonModel _books() => GridButtonModel(
         enabled: _isEnabled('Books'),
         name: 'Books',
-        icon: FontAwesomeIcons.book,
+        icon: CupertinoIcons.book_fill,
         resizeBy: -2,
         onTap: () => Get.toNamed<dynamic>(Routes.books.name),
       );

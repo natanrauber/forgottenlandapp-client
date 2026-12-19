@@ -26,7 +26,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
             _title(),
             _divider(),
             _description(),
-            const SizedBox(height: AppSpacing.legacy10),
+            const SizedBox(height: AppSpacing.md),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               child: _body(),
@@ -41,13 +41,13 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
       );
 
   Widget _divider() => Container(
-        margin: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.legacy10, AppSpacing.xl, AppSpacing.xl),
+        margin: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.md, AppSpacing.xl, AppSpacing.xl),
         child: const Divider(height: 1),
       );
 
   Widget _description() => Container(
         margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.legacy10, horizontal: AppSpacing.xl),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md, horizontal: AppSpacing.xl),
         decoration: BoxDecoration(
           color: context.colors.bgPaper,
           borderRadius: BorderRadius.circular(AppRadius.panel),

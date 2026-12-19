@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
@@ -21,7 +22,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             _title(),
-            const SizedBox(height: AppSpacing.legacy3),
+            const SizedBox(height: AppSpacing.xs),
             _body(),
           ],
         ),
@@ -29,7 +30,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
 
   Widget _title() => Container(
         height: 22,
-        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
+        padding: const EdgeInsets.only(left: AppSpacing.xs),
         child: SelectableText(
           'Online now',
           style: TextStyle(
@@ -73,8 +74,8 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           width: 125,
           padding: const EdgeInsets.all(42.5),
           child: Icon(
-            Icons.refresh,
-            size: 40,
+            CupertinoIcons.refresh,
+            size: AppIconSize.empty,
             color: context.colors.textSecondary.withValues(alpha: 0.5),
           ),
         ),
@@ -106,13 +107,13 @@ class _OverviewOnlineState extends State<OverviewOnline> {
 
   Widget _item(HighscoresEntry item) => Container(
         height: 19,
-        margin: const EdgeInsets.only(bottom: AppSpacing.legacy6),
+        margin: const EdgeInsets.only(bottom: AppSpacing.sm),
         child: Row(
           children: <Widget>[
-            if (homeCtrl.isLoadingOverview.value) const SizedBox(width: AppSpacing.legacy10) else _onlineIndicator(),
+            if (homeCtrl.isLoadingOverview.value) const SizedBox(width: AppSpacing.md) else _onlineIndicator(),
             const SizedBox(width: 9),
             _itemName(item),
-            const SizedBox(width: AppSpacing.legacy10),
+            const SizedBox(width: AppSpacing.md),
             _itemValue(item),
           ],
         ),

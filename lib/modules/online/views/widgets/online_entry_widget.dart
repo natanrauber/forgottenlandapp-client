@@ -43,7 +43,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
                   const BlinkingCircle(size: 12),
                   const SizedBox(width: AppSpacing.xs),
                   Expanded(child: _name()),
-                  const SizedBox(width: AppSpacing.legacy10),
+                  const SizedBox(width: AppSpacing.md),
                   _info('Level <blue>${widget.item.level ?? ''}<blue>'),
                 ],
               ),

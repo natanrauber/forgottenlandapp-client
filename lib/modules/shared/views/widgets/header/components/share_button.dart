@@ -25,12 +25,12 @@ class _ShareButtonState extends State<ShareButton> {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(right: AppSpacing.legacy10),
+        padding: const EdgeInsets.only(right: AppSpacing.md),
         child: PopupMenuButton<Widget>(
           tooltip: 'Share',
           color: context.colors.bgPaper,
           icon: const Icon(
-            Icons.share,
+            CupertinoIcons.share,
             color: AppColors.bgDefault,
           ),
           itemBuilder: (_) => <PopupMenuEntry<Widget>>[
@@ -54,10 +54,10 @@ class _ShareButtonState extends State<ShareButton> {
             children: <Widget>[
               Icon(
                 CupertinoIcons.link,
-                size: 20,
+                size: AppIconSize.xl,
                 color: context.colors.textPrimary,
               ),
-              SizedBox(width: AppSpacing.legacy10),
+              SizedBox(width: AppSpacing.md),
               Text(
                 'Copy link',
                 style: TextStyle(
@@ -78,10 +78,10 @@ class _ShareButtonState extends State<ShareButton> {
             children: <Widget>[
               Icon(
                 CupertinoIcons.photo_on_rectangle,
-                size: 20,
+                size: AppIconSize.xl,
                 color: context.colors.textPrimary,
               ),
-              SizedBox(width: AppSpacing.legacy10),
+              SizedBox(width: AppSpacing.md),
               Text(
                 'Screenshot',
                 style: TextStyle(
@@ -102,10 +102,10 @@ class _ShareButtonState extends State<ShareButton> {
             children: <Widget>[
               Icon(
                 CupertinoIcons.share,
-                size: 20,
+                size: AppIconSize.xl,
                 color: context.colors.textPrimary,
               ),
-              SizedBox(width: AppSpacing.legacy10),
+              SizedBox(width: AppSpacing.md),
               Text(
                 'Share via...',
                 style: TextStyle(

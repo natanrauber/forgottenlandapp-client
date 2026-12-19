@@ -26,11 +26,11 @@ class _CharacterPageState extends State<CharacterPage> {
             children: <Widget>[
               Container(
                 height: AppSize.control,
-                padding: const EdgeInsets.only(top: AppSpacing.legacy5),
+                padding: const EdgeInsets.only(top: AppSpacing.compact),
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchField()),
-                    const SizedBox(width: AppSpacing.legacy10),
+                    const SizedBox(width: AppSpacing.md),
                     _searchButton(),
                   ],
                 ),
@@ -91,7 +91,7 @@ class _CharacterPageState extends State<CharacterPage> {
           children: <Widget>[
             const Icon(
               CupertinoIcons.search,
-              size: 32,
+              size: AppIconSize.feature,
               color: AppColors.primary,
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -153,7 +153,7 @@ class _CharacterPageState extends State<CharacterPage> {
         children: <Widget>[
           const SizedBox(height: AppSpacing.lg),
           _title(title),
-          const SizedBox(height: AppSpacing.legacy3),
+          const SizedBox(height: AppSpacing.xs),
           ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.panel),
             child: ListView.builder(
@@ -205,7 +205,7 @@ class _CharacterPageState extends State<CharacterPage> {
 
   Widget _title(String title) => Container(
         height: 22,
-        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
+        padding: const EdgeInsets.only(left: AppSpacing.xs),
         child: SelectableText(
           title,
           style: const TextStyle(
@@ -400,7 +400,7 @@ class _CharacterPageState extends State<CharacterPage> {
             ),
             Icon(
               CupertinoIcons.arrow_up_right_square,
-              size: 18,
+              size: AppIconSize.lg,
               color: AppColors.primary,
             ),
           ],

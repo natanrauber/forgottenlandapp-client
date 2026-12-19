@@ -54,7 +54,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
               _rank(),
               const SizedBox(width: AppSpacing.xs),
               Expanded(child: _name()),
-              if (wide) const SizedBox(width: AppSpacing.legacy10),
+              if (wide) const SizedBox(width: AppSpacing.md),
               if (wide) _info(_value, opacity: 0.5, valueColor: _onlineTimeColor),
             ],
           ),
@@ -188,7 +188,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                   _info(' Fishing:'),
                 ],
               ),
-              const SizedBox(width: AppSpacing.legacy10),
+              const SizedBox(width: AppSpacing.md),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -203,7 +203,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                   _info(' ${entry.expanded?.fishing.value ?? 'n/a'}'),
                 ],
               ),
-              const SizedBox(width: AppSpacing.legacy10),
+              const SizedBox(width: AppSpacing.md),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -218,7 +218,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                   _info(entry.expanded?.fishing.value == null ? '' : ' #${entry.expanded?.fishing.position}'),
                 ],
               ),
-              const SizedBox(width: AppSpacing.legacy10),
+              const SizedBox(width: AppSpacing.md),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[

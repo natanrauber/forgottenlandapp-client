@@ -20,7 +20,7 @@ class AboutPage extends StatelessWidget {
                   Container(
                     height: 200,
                     width: 200,
-                    padding: const EdgeInsets.all(AppSpacing.legacy10),
+                    padding: const EdgeInsets.all(AppSpacing.md),
                     decoration: BoxDecoration(
                       color: AppColors.black,
                       borderRadius: BorderRadius.circular(AppRadius.panel),
@@ -56,7 +56,7 @@ class AboutPage extends StatelessWidget {
       );
 
   Widget _text(BuildContext context, String text) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.legacy3),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
         child: SelectableText(
           text,
           style: TextStyle(
@@ -100,7 +100,7 @@ class AboutPage extends StatelessWidget {
   //           ),
   //           Icon(
   //             CupertinoIcons.arrow_up_right_square,
-  //             size: 18,
+  //             size: AppIconSize.lg,
   //             color: AppColors.primary,
   //           ),
   //         ],

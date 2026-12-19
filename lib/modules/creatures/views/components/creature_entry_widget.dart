@@ -45,9 +45,9 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         child: Row(
           children: <Widget>[
             _sprite(),
-            const SizedBox(width: AppSpacing.legacy10),
+            const SizedBox(width: AppSpacing.md),
             Expanded(child: _name()),
-            const SizedBox(width: AppSpacing.legacy5),
+            const SizedBox(width: AppSpacing.compact),
             _toggleViewButton(),
           ],
         ),
@@ -136,7 +136,7 @@ class _CreatureEntryWidgetState extends State<CreatureEntryWidget> {
         ),
         child: Icon(
           expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-          size: 17,
+          size: AppIconSize.lg,
         ),
       );
 

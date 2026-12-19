@@ -50,16 +50,16 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
         children: <Widget>[
           if (section.$1 != null) ...<Widget>[
             Padding(
-              padding: const EdgeInsets.only(left: AppSpacing.legacy3),
+              padding: const EdgeInsets.only(left: AppSpacing.xs),
               child: SelectableText(
                 section.$1!,
                 style: TextStyle(fontSize: AppTypography.body, height: 22 / 11),
               ),
             ),
-            const SizedBox(height: AppSpacing.legacy3),
+            const SizedBox(height: AppSpacing.xs),
           ],
           for (int i = 0; i < section.$2.length; i++) ...<Widget>[
-            if (i != 0) SizedBox(height: AppSpacing.legacy10),
+            if (i != 0) SizedBox(height: AppSpacing.md),
             _button(section.$2[i]),
           ],
         ],
@@ -85,7 +85,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
               alignment: Alignment.center,
               child: Icon(
                 item.icon,
-                size: 22 + item.resizeBy,
+                size: AppIconSize.menu + item.resizeBy,
                 color: item.enabled ? AppColors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
               ),
             ),

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
@@ -55,7 +56,7 @@ class _LoginPageState extends State<LoginPage> {
       );
 
   Widget _title(String text) => Padding(
-        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
+        padding: const EdgeInsets.only(left: AppSpacing.xs),
         child: SelectableText(text),
       );
 
@@ -206,7 +207,7 @@ class _LoginPageState extends State<LoginPage> {
                 setState(() {});
               },
               child: const Icon(
-                Icons.copy,
+                CupertinoIcons.doc_on_doc,
               ),
             ),
           ),
@@ -279,14 +280,14 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget _userInfo() => Container(
         alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.legacy5),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.compact),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             //
             Text('User: ${userCtrl.data?.value.name ?? ''}'),
 
-            const SizedBox(height: AppSpacing.legacy10),
+            const SizedBox(height: AppSpacing.md),
 
             Text('Status: ${userCtrl.data?.value.subscriber == true ? 'Premmium Account' : 'Free Account'}'),
           ],

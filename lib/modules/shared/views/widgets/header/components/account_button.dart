@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
@@ -18,9 +18,9 @@ class _AccountButtonState extends State<AccountButton> {
         child: GestureDetector(
           onTap: _pushLoginScreen,
           child: const Padding(
-            padding: EdgeInsets.only(left: AppSpacing.legacy5),
+            padding: EdgeInsets.only(left: AppSpacing.compact),
             child: Icon(
-              Icons.person,
+              CupertinoIcons.person_fill,
               color: AppColors.bgDefault,
             ),
           ),

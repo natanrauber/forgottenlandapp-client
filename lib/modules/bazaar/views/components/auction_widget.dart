@@ -85,7 +85,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
       );
 
   Widget _info(String text) => Container(
-        margin: const EdgeInsets.only(top: AppSpacing.legacy3),
+        margin: const EdgeInsets.only(top: AppSpacing.xs),
         child: BetterText(
           text,
           style: TextStyle(

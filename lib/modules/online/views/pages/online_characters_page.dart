@@ -44,7 +44,7 @@ class _OnlineCharactersPageState extends State<OnlineCharactersPage> {
         children: <Widget>[
           //
           if (!wide) OnlineFilters(),
-          if (!wide) const SizedBox(height: AppSpacing.legacy5),
+          if (!wide) const SizedBox(height: AppSpacing.compact),
 
           Padding(
             padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: AppSpacing.sm),

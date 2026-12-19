@@ -46,9 +46,9 @@ class _NpcWidgetState extends State<NpcWidget> {
         child: Row(
           children: <Widget>[
             _sprite(),
-            const SizedBox(width: AppSpacing.legacy10),
+            const SizedBox(width: AppSpacing.md),
             Expanded(child: _name()),
-            const SizedBox(width: AppSpacing.legacy5),
+            const SizedBox(width: AppSpacing.compact),
             _toggleViewButton(),
           ],
         ),
@@ -131,7 +131,7 @@ class _NpcWidgetState extends State<NpcWidget> {
             ? _loading()
             : Icon(
                 expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-                size: 17,
+                size: AppIconSize.lg,
               ),
       );
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
@@ -23,7 +24,7 @@ class PageReloadButton extends StatelessWidget {
         tooltip: 'Reload',
         constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
         onPressed: onPressed,
-        icon: Icon(Icons.refresh, size: 40, color: context.colors.textSecondary),
+        icon: Icon(CupertinoIcons.refresh, size: AppIconSize.empty, color: context.colors.textSecondary),
       );
 }
 
@@ -101,7 +102,7 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
           children: <Widget>[
             if (widget.header != null) ...<Widget>[
               widget.header!,
-              const SizedBox(height: AppSpacing.legacy10),
+              const SizedBox(height: AppSpacing.md),
             ],
             CustomTextField(
               loading: widget.loading,

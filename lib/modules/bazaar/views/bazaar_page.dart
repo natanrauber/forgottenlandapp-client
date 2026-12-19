@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
@@ -31,7 +31,7 @@ class _BazaarPageState extends State<BazaarPage> {
         children: <Widget>[
           //
           if (!wide) BazaarFilters(),
-          if (!wide) const SizedBox(height: AppSpacing.legacy5),
+          if (!wide) const SizedBox(height: AppSpacing.compact),
 
           Padding(
             padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
@@ -74,8 +74,8 @@ class _BazaarPageState extends State<BazaarPage> {
           width: 110,
           padding: const EdgeInsets.all(30),
           child: Icon(
-            Icons.refresh,
-            size: 50,
+            CupertinoIcons.refresh,
+            size: AppIconSize.empty,
             color: context.colors.bgPaper,
           ),
         ),

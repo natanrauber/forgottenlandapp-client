@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
 import 'package:get/get.dart';
@@ -41,7 +41,7 @@ class _OverviewEventsState extends State<OverviewEvents> {
           isLoading:
               homeCtrl.isLoadingOverview.value && homeCtrl.latestEvents.isEmpty,
           title: 'Latest events',
-          titleTrailing: const EventsInfoButton(size: 15),
+          titleTrailing: const EventsInfoButton(size: AppIconSize.sm),
           onTap: _onTap,
           list: const <HighscoresEntry>[],
           customRows: <OverviewRow>[
@@ -54,13 +54,13 @@ class _OverviewEventsState extends State<OverviewEvents> {
   OverviewRow _row(EventEntry item) {
     final EventStyle style = EventStyle.of(item.type);
     return OverviewRow(
-      leading: Icon(style.icon, size: 14, color: style.color),
+      leading: Icon(style.icon, size: AppIconSize.sm, color: style.color),
       name: item.character ?? '',
       world: item.world,
       value: item.type == 'death' ? 'Death' : item.levelAmountText,
       valueColor: style.color,
       trailing: item.isProvisional
-          ? const Icon(Icons.schedule, size: 11, color: AppColors.orange)
+          ? const Icon(CupertinoIcons.clock, size: AppIconSize.xs, color: AppColors.orange)
           : null,
     );
   }

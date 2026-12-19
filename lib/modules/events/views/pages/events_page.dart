@@ -42,7 +42,7 @@ class _EventsPageState extends State<EventsPage> {
       body: Column(
         children: <Widget>[
           if (!wide) EventsFilterBar(),
-          if (!wide) const SizedBox(height: AppSpacing.legacy5),
+          if (!wide) const SizedBox(height: AppSpacing.compact),
           Padding(
             padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             child: _body(),

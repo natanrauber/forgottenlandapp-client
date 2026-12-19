@@ -53,7 +53,7 @@ class AppController extends Controller {
       colorText: Get.context!.colors.textPrimary,
       borderRadius: 8,
       duration: const Duration(seconds: 2),
-      margin: const EdgeInsets.all(AppSpacing.legacy10),
+      margin: const EdgeInsets.all(AppSpacing.md),
     );
   }
 

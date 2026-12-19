@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
@@ -74,7 +74,7 @@ class EventItemCard extends StatelessWidget {
               Flexible(child: _secondary(context, '${item.world ?? ''} · ${item.displayDate}')),
               if (item.isProvisional) ...<Widget>[
                 const SizedBox(width: AppSpacing.xs),
-                const Icon(Icons.schedule, size: 12, color: AppColors.orange),
+                const Icon(CupertinoIcons.clock, size: AppIconSize.xs, color: AppColors.orange),
               ],
             ]),
             _amount(item.levelAmountText),
@@ -93,7 +93,7 @@ class EventItemCard extends StatelessWidget {
       );
 
   Widget _row(Widget left, Widget right) => Row(
-        children: <Widget>[Expanded(child: left), const SizedBox(width: AppSpacing.legacy10), right],
+        children: <Widget>[Expanded(child: left), const SizedBox(width: AppSpacing.md), right],
       );
 
   Widget _secondary(BuildContext context, String text) => Text(text,

@@ -41,7 +41,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
               SizedBox(
                 height: AppSize.control,
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.legacy5, AppSpacing.sm, 0),
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.compact, AppSpacing.sm, 0),
                   scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
                   physics: const BouncingScrollPhysics(),
@@ -57,11 +57,11 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
                 ),
               ),
 
-              const SizedBox(height: AppSpacing.legacy3),
+              const SizedBox(height: AppSpacing.xs),
 
               Container(
                 height: AppSize.control,
-                padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.legacy5, AppSpacing.sm, 0),
+                padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.compact, AppSpacing.sm, 0),
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchBar()),
@@ -76,7 +76,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
               const SizedBox(height: AppSpacing.sm),
               _selectedFilters(),
 
-              if (highscoresCtrl.rankLastUpdate != null) const SizedBox(height: AppSpacing.legacy3),
+              if (highscoresCtrl.rankLastUpdate != null) const SizedBox(height: AppSpacing.xs),
               if (highscoresCtrl.rankLastUpdate != null) _lastUpdated(),
 
               const SizedBox(height: AppSpacing.md),

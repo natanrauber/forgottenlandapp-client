@@ -83,9 +83,9 @@ class _BookWidgetState extends State<BookWidget> {
         child: Row(
           children: <Widget>[
             _sprites(),
-            const SizedBox(width: AppSpacing.legacy5),
+            const SizedBox(width: AppSpacing.compact),
             Expanded(child: _name()),
-            const SizedBox(width: AppSpacing.legacy5),
+            const SizedBox(width: AppSpacing.compact),
             _toggleViewButton(),
           ],
         ),
@@ -212,7 +212,7 @@ class _BookWidgetState extends State<BookWidget> {
               color: context.colors.textSecondary,
             ),
           ),
-          const SizedBox(height: AppSpacing.legacy5),
+          const SizedBox(height: AppSpacing.compact),
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -254,7 +254,7 @@ class _BookWidgetState extends State<BookWidget> {
         ),
         child: Icon(
           expandedView ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
-          size: 17,
+          size: AppIconSize.lg,
         ),
       );
 
@@ -323,7 +323,7 @@ class _SpriteImageState extends State<_SpriteImage> {
         builder: (BuildContext context, AsyncSnapshot<ui.Image?> snapshot) {
           if (snapshot.data != null) {
             return Container(
-              margin: const EdgeInsets.only(right: AppSpacing.legacy5),
+              margin: const EdgeInsets.only(right: AppSpacing.compact),
               child: WebImage(
                 widget.src,
                 fit: BoxFit.none,

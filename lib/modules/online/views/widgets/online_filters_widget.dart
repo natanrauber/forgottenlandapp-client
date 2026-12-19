@@ -33,7 +33,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
               SizedBox(
                 height: AppSize.control,
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.legacy5, AppSpacing.sm, 0),
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.compact, AppSpacing.sm, 0),
                   scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
                   physics: const BouncingScrollPhysics(),
@@ -47,11 +47,11 @@ class _OnlineFiltersState extends State<OnlineFilters> {
                 ),
               ),
 
-              const SizedBox(height: AppSpacing.legacy3),
+              const SizedBox(height: AppSpacing.xs),
 
               Container(
                 height: AppSize.control,
-                padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.legacy5, AppSpacing.sm, 0),
+                padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.compact, AppSpacing.sm, 0),
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchBar()),

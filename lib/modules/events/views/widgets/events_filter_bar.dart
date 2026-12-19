@@ -45,22 +45,22 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Expanded(child: _type()),
-                  const SizedBox(width: AppSpacing.legacy10),
+                  const SizedBox(width: AppSpacing.md),
                   Expanded(child: _world()),
                   const Padding(
                       padding: EdgeInsets.only(top: 14),
-                      child: EventsInfoButton(size: 18)),
+                      child: EventsInfoButton(size: AppIconSize.lg)),
                 ],
               ),
-              const SizedBox(height: AppSpacing.legacy5),
+              const SizedBox(height: AppSpacing.compact),
               SizedBox(
                 height: AppSize.control,
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchBar()),
-                    const SizedBox(width: AppSpacing.legacy10),
+                    const SizedBox(width: AppSpacing.md),
                     _searchButton(),
-                    if (_anyFilterSelected) const SizedBox(width: AppSpacing.legacy10),
+                    if (_anyFilterSelected) const SizedBox(width: AppSpacing.md),
                     if (_anyFilterSelected) _clearButton(),
                   ],
                 ),

@@ -85,10 +85,10 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         if (name != null) _title(name),
-        if (name != null) const SizedBox(height: AppSpacing.legacy3),
+        if (name != null) const SizedBox(height: AppSpacing.xs),
         Container(
           constraints: asRow ? null : const BoxConstraints(maxWidth: 404),
-          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.legacy10),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.md),
           decoration: BoxDecoration(
             color: asRow && MediaQuery.of(context).size.width >= AppBreakpoints.wide ? context.colors.bgDefault : context.colors.bgPaper,
             borderRadius: BorderRadius.circular(AppRadius.panel),
@@ -110,7 +110,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   }
 
   Widget _title(String text) => Padding(
-        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
+        padding: const EdgeInsets.only(left: AppSpacing.xs),
         child: SelectableText(text),
       );
 
@@ -148,7 +148,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
       ),
       child: Icon(
         item.icon,
-        size: 30 + item.resizeBy,
+        size: AppIconSize.feature + item.resizeBy,
         color: item.enabled ? AppColors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
       ),
     );
@@ -159,7 +159,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         textAlign: TextAlign.center,
         maxLines: !asRow && item.name.contains('\n') ? 2 : 1,
         style: TextStyle(
-          fontSize: asRow ? 10 : 11,
+          fontSize: asRow ? AppTypography.small : AppTypography.body,
           height: asRow ? 15 / 10 : 15 / 11,
           color: item.enabled ? context.colors.textPrimary : context.colors.textSecondary.withValues(alpha: 0.5),
           overflow: TextOverflow.ellipsis,

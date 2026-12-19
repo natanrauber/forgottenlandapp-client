@@ -90,7 +90,7 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
                   Expanded(child: Container()),
                   const Icon(
                     CupertinoIcons.chevron_right,
-                    size: 17,
+                    size: AppIconSize.lg,
                   ),
                 ],
               ),

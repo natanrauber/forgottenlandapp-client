@@ -65,7 +65,7 @@ class _StreamWidgetState extends State<StreamWidget> {
         children: <Widget>[
           //
           _thumbnail(),
-          const SizedBox(height: AppSpacing.legacy10),
+          const SizedBox(height: AppSpacing.md),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
@@ -176,8 +176,8 @@ class _StreamWidgetState extends State<StreamWidget> {
     final String tag = tags[index];
 
     return Container(
-      margin: const EdgeInsets.only(right: AppSpacing.legacy5),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.legacy5),
+      margin: const EdgeInsets.only(right: AppSpacing.compact),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.compact),
       height: 20,
       decoration: BoxDecoration(
         color: context.colors.bgDefault,

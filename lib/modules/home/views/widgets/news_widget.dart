@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_models/models.dart';
@@ -21,14 +22,14 @@ class _NewsWidgetState extends State<NewsWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _title(),
-          const SizedBox(height: AppSpacing.legacy3),
+          const SizedBox(height: AppSpacing.xs),
           _body(),
         ],
       );
 
   Widget _title() => Container(
         height: 22,
-        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
+        padding: const EdgeInsets.only(left: AppSpacing.xs),
         child: SelectableText(
           'Latest news',
           style: TextStyle(
@@ -67,8 +68,8 @@ class _NewsWidgetState extends State<NewsWidget> {
           width: 100,
           padding: const EdgeInsets.all(30),
           child: Icon(
-            Icons.refresh,
-            size: 40,
+            CupertinoIcons.refresh,
+            size: AppIconSize.empty,
             color: context.colors.textSecondary.withValues(alpha: 0.5),
           ),
         ),

@@ -69,7 +69,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           SectionHeader(widget.title, trailing: widget.titleTrailing),
-          const SizedBox(height: AppSpacing.legacy3),
+          const SizedBox(height: AppSpacing.xs),
           _body(),
         ],
       );
@@ -148,7 +148,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
 
   Widget _item(int index, OverviewRow row) => Container(
         height: 30,
-        padding: EdgeInsets.symmetric(vertical: AppSpacing.legacy3, horizontal: AppSpacing.md),
+        padding: EdgeInsets.symmetric(vertical: AppSpacing.xs, horizontal: AppSpacing.md),
         color: index.isOdd ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
         child: Column(
           children: <Widget>[
@@ -163,16 +163,16 @@ class _OverviewWidgetState extends State<OverviewWidget> {
                   _itemName(row),
                   const SizedBox(width: AppSpacing.xxs),
                   if (MediaQuery.of(context).size.width >= AppBreakpoints.wide) _itemWorld(row),
-                  if (MediaQuery.of(context).size.width >= AppBreakpoints.wide) const SizedBox(width: AppSpacing.legacy10),
+                  if (MediaQuery.of(context).size.width >= AppBreakpoints.wide) const SizedBox(width: AppSpacing.md),
                   if (row.trailing != null) ...<Widget>[
                     row.trailing!,
-                    const SizedBox(width: AppSpacing.legacy6),
+                    const SizedBox(width: AppSpacing.sm),
                   ],
                   _itemValue(row),
                 ],
               ),
             ),
-            if (row.bar != null) const SizedBox(height: AppSpacing.legacy3),
+            if (row.bar != null) const SizedBox(height: AppSpacing.xs),
             if (row.bar != null) row.bar!,
           ],
         ),
