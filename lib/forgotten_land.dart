@@ -21,6 +21,7 @@ class ForgottenLand extends StatelessWidget {
         initialRoute: Routes.splash.name,
         initialBinding: AppBinding(),
         getPages: Routes.getPages(),
+        builder: (BuildContext context, Widget? child) => SelectionArea(child: child!),
         scrollBehavior: const MaterialScrollBehavior().copyWith(
           dragDevices: <PointerDeviceKind>{
             PointerDeviceKind.mouse,

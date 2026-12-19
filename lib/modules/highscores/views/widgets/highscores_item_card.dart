@@ -33,12 +33,11 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
   bool expand = false;
 
   @override
-  Widget build(BuildContext context) => ClickableContainer(
+  Widget build(BuildContext context) => PlayerEntryCard(
+        index: widget.index,
+        itemCount: widget.highscoresCtrl.filteredList.length,
         onTap: _onTap,
-        padding: EdgeInsets.all(AppSpacing.md),
-        color: widget.index.isEven ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
-        hoverColor: context.colors.bgHover,
-        decoration: _decoration,
+        borderColor: widget.item.supporterTitle == null ? null : AppColors.primary,
         child: _body(),
       );
 
@@ -80,37 +79,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
     widget.characterCtrl.searchCharacter();
   }
 
-  BoxDecoration get _decoration => BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(widget.index == 0 ? 8 : 0),
-          topRight: Radius.circular(widget.index == 0 ? 8 : 0),
-          bottomLeft: Radius.circular(widget.index == widget.highscoresCtrl.filteredList.length - 1 ? 8 : 0),
-          bottomRight: Radius.circular(widget.index == widget.highscoresCtrl.filteredList.length - 1 ? 8 : 0),
-        ),
-        border: widget.item.supporterTitle == null ? null : Border.all(color: AppColors.primary),
-      );
-
-  Widget _rank() => Container(
-        height: 18,
-        width: 11 + ((_rankValue ?? '').length * 7),
-        margin: const EdgeInsets.symmetric(vertical: 1),
-        padding: const EdgeInsets.all(AppSpacing.xxs),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppColors.primary,
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          border: Border.all(),
-        ),
-        child: Text(
-          _rankValue ?? '',
-          style: const TextStyle(
-            fontSize: AppTypography.body,
-            height: 14 / 11,
-            fontWeight: FontWeight.w600,
-            color: AppColors.bgDefault,
-          ),
-        ),
-      );
+  Widget _rank() => RankBadge(_rankValue ?? '');
 
   String? get _rankValue {
     if (_showFilteredRank) return (widget.index + 1).toString();

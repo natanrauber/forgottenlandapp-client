@@ -53,35 +53,13 @@ class EventItemCard extends StatelessWidget {
       ].where((String p) => p.trim().isNotEmpty).join(', ');
 
   @override
-  Widget build(BuildContext context) => Semantics(
-        container: true,
-        button: true,
-        label: _semanticLabel,
+  Widget build(BuildContext context) => PlayerEntryCard(
+        index: index,
+        itemCount: itemCount,
         onTap: _onTap,
-        child: ExcludeSemantics(
-          child: ClickableContainer(
-            onTap: _onTap,
-            padding: EdgeInsets.all(AppSpacing.md),
-            color: index.isEven ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
-            hoverColor: context.colors.bgHover,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(index == 0 ? AppRadius.card : 0),
-                topRight: Radius.circular(index == 0 ? AppRadius.card : 0),
-                bottomLeft: Radius.circular(index == itemCount - 1 ? AppRadius.card : 0),
-                bottomRight: Radius.circular(index == itemCount - 1 ? AppRadius.card : 0),
-              ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Icon(_style.icon, size: AppIconSize.lg, color: _style.color),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(child: _info(context)),
-              ],
-            ),
-          ),
-        ),
+        semanticLabel: _semanticLabel,
+        leading: Icon(_style.icon, size: AppIconSize.lg, color: _style.color),
+        child: _info(context),
       );
 
   Widget _info(BuildContext context) => Column(
