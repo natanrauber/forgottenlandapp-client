@@ -23,9 +23,9 @@ class AppPage extends StatefulWidget {
     this.postFrameCallback,
     this.onRefresh,
     this.onNotification,
-    this.padding = const EdgeInsets.fromLTRB(8, 8, 8, 64),
+    this.padding = const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.sm, AppSpacing.sm, 64),
     this.canPop = true,
-    this.maxWidth = 800,
+    this.maxWidth = AppBreakpoints.menu,
     this.fullScreen = false,
   });
 
@@ -108,13 +108,13 @@ class _AppPageState extends State<AppPage> {
                   onNotification: widget.onNotification,
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: width >= 600 ? EdgeInsets.fromLTRB(12, 12, 12, 0) : EdgeInsets.zero,
+                    padding: width >= AppBreakpoints.narrow ? EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, 0) : EdgeInsets.zero,
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        if (MediaQuery.of(context).size.width >= 800) ...<Widget>[
+                        if (MediaQuery.of(context).size.width >= AppBreakpoints.menu) ...<Widget>[
                           FeaturesMenu(),
-                          const SizedBox(width: 12),
+                          const SizedBox(width: AppSpacing.md),
                         ],
                         Expanded(
                           flex: 5,
@@ -122,7 +122,7 @@ class _AppPageState extends State<AppPage> {
                             children: <Widget>[
                               if (widget.topWidget != null) ...<Widget>[
                                 widget.topWidget!,
-                                const SizedBox(height: 12),
+                                const SizedBox(height: AppSpacing.md),
                               ],
                               Container(
                                 decoration: _bodyDecoration,
@@ -143,8 +143,8 @@ class _AppPageState extends State<AppPage> {
                             ],
                           ),
                         ),
-                        if (MediaQuery.of(context).size.width >= 1000) ...<Widget>[
-                          const SizedBox(width: 12),
+                        if (MediaQuery.of(context).size.width >= AppBreakpoints.sidebar) ...<Widget>[
+                          const SizedBox(width: AppSpacing.md),
                           Expanded(
                             flex: 3,
                             child: OverviewAll(),
@@ -171,13 +171,13 @@ class _AppPageState extends State<AppPage> {
   }
 
   Widget _disabledPageBody() => Container(
-        margin: const EdgeInsets.all(16),
+        margin: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
           children: <Widget>[
             SelectableText.rich(
               TextSpan(
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTypography.bodyLarge,
                   height: 1.5,
                   fontWeight: FontWeight.w200,
                   color: AppColors.textSecondary,
@@ -233,7 +233,7 @@ class _AppPageState extends State<AppPage> {
     final double verticalPadding = widget.padding?.along(Axis.vertical) ?? 0;
 
     return BoxConstraints(
-      minHeight: MediaQuery.of(context).size.width >= 800 ? 1500 : height - appBarHeight - verticalPadding,
+      minHeight: MediaQuery.of(context).size.width >= AppBreakpoints.menu ? 1500 : height - appBarHeight - verticalPadding,
     );
   }
 }

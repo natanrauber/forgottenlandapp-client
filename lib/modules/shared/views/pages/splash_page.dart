@@ -83,9 +83,7 @@ class _SplashPageState extends State<SplashPage> {
           width: 100,
           padding: const EdgeInsets.all(37.5),
           child: const Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textPrimary,
-            ),
+            child: LoadingIndicator(color: AppColors.textPrimary),
           ),
         ),
       );

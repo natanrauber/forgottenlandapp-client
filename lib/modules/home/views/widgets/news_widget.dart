@@ -21,18 +21,18 @@ class _NewsWidgetState extends State<NewsWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _title(),
-          const SizedBox(height: 3),
+          const SizedBox(height: AppSpacing.legacy3),
           _body(),
         ],
       );
 
   Widget _title() => Container(
         height: 22,
-        padding: const EdgeInsets.only(left: 3),
+        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
         child: SelectableText(
           'Latest news',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.body,
             height: 22 / 11,
           ),
         ),
@@ -80,15 +80,13 @@ class _NewsWidgetState extends State<NewsWidget> {
           width: 100,
           padding: const EdgeInsets.all(37.5),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );
 
   Widget _listBuilder() {
-    final bool wideBody = MediaQuery.of(context).size.width >= 600;
+    final bool wideBody = MediaQuery.of(context).size.width >= AppBreakpoints.narrow;
     final List<News> items = wideBody ? homeCtrl.news.toList() : homeCtrl.news.take(2).toList();
 
     return Flex(
@@ -97,7 +95,7 @@ class _NewsWidgetState extends State<NewsWidget> {
       mainAxisAlignment: MainAxisAlignment.start,
       children: <Widget>[
         for (int i = 0; i < items.length; i++) ...<Widget>[
-          if (i > 0) const SizedBox(height: 8, width: 8),
+          if (i > 0) const SizedBox(height: AppSpacing.sm, width: 8),
           _item(items[i]),
         ],
       ],
@@ -105,13 +103,13 @@ class _NewsWidgetState extends State<NewsWidget> {
   }
 
   Widget _item(News item) {
-    if (MediaQuery.of(context).size.width >= 600) return _itemBody(item);
+    if (MediaQuery.of(context).size.width >= AppBreakpoints.narrow) return _itemBody(item);
     return Expanded(child: _itemBody(item));
   }
 
   Widget _itemBody(News item) => ClickableContainer(
         onTap: () => _openSelectedNews(item),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         alignment: Alignment.centerLeft,
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
@@ -127,7 +125,7 @@ class _NewsWidgetState extends State<NewsWidget> {
               item.news ?? '',
               maxLines: 1,
               style: const TextStyle(
-                fontSize: 11,
+                fontSize: AppTypography.body,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -135,7 +133,7 @@ class _NewsWidgetState extends State<NewsWidget> {
             Text(
               '${item.date ?? ''} - ${item.category?.capitalizeString() ?? ''}',
               style: TextStyle(
-                fontSize: 10,
+                fontSize: AppTypography.small,
                 color: AppColors.textSecondary,
                 overflow: TextOverflow.ellipsis,
               ),

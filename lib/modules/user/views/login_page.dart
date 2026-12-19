@@ -23,7 +23,7 @@ class _LoginPageState extends State<LoginPage> {
         body: Obx(
           () => Container(
             constraints: const BoxConstraints(maxWidth: 400),
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, 0),
             child: _body(),
           ),
         ),
@@ -39,23 +39,23 @@ class _LoginPageState extends State<LoginPage> {
   Widget _signupBody() => Column(
         children: <Widget>[
           _title('Sign up'),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _nameInput(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _passwordInput(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _confirmPasswordInput(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _signupButton(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _errorText(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _switchButton(),
         ],
       );
 
   Widget _title(String text) => Padding(
-        padding: const EdgeInsets.only(left: 3),
+        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
         child: SelectableText(text),
       );
 
@@ -107,7 +107,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget _errorText() => Text(
         userCtrl.error?.value ?? '',
         style: const TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.title,
           height: 20 / 14,
           color: AppColors.red,
         ),
@@ -137,19 +137,19 @@ class _LoginPageState extends State<LoginPage> {
   Widget _verifyAccBody() => Column(
         children: <Widget>[
           _title('Verify account'),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _codeInfoText1(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _exampleButton(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _codeText(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _infoText(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _codeInfoText2(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _verifyButton(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _errorText(),
         ],
       );
@@ -181,7 +181,7 @@ class _LoginPageState extends State<LoginPage> {
         children: <Widget>[
           Flexible(
             child: Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.md),
               decoration: BoxDecoration(
                 color: AppColors.bgPaper,
                 borderRadius: BorderRadius.circular(AppRadius.panel),
@@ -190,13 +190,13 @@ class _LoginPageState extends State<LoginPage> {
                 userCtrl.code?.value ?? '',
                 maxLines: 1,
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: AppTypography.bodyLarge,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: AppSpacing.lg),
           MouseRegion(
             cursor: SystemMouseCursors.click,
             child: GestureDetector(
@@ -216,7 +216,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget _infoText() => Text(
         userCtrl.info?.value ?? '',
         style: const TextStyle(
-          fontSize: 14,
+          fontSize: AppTypography.title,
           height: 20 / 14,
           color: AppColors.green,
         ),
@@ -256,13 +256,13 @@ class _LoginPageState extends State<LoginPage> {
   Widget _signinBody() => Column(
         children: <Widget>[
           _title('Sign in'),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _nameInput(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _passwordInput(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _signinButton(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _errorText(),
           const SizedBox(height: 52),
           _switchButton(),
@@ -272,21 +272,21 @@ class _LoginPageState extends State<LoginPage> {
   Widget _signoutBody() => Column(
         children: <Widget>[
           _userInfo(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _signoutButton(),
         ],
       );
 
   Widget _userInfo() => Container(
         alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: 5),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.legacy5),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             //
             Text('User: ${userCtrl.data?.value.name ?? ''}'),
 
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.legacy10),
 
             Text('Status: ${userCtrl.data?.value.subscriber == true ? 'Premmium Account' : 'Free Account'}'),
           ],

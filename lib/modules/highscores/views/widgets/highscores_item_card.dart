@@ -35,7 +35,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
   @override
   Widget build(BuildContext context) => ClickableContainer(
         onTap: _onTap,
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         color: widget.index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
         hoverColor: AppColors.bgHover,
         decoration: _decoration,
@@ -43,7 +43,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
       );
 
   Widget _body() {
-    final bool wide = MediaQuery.of(context).size.width >= 600;
+    final bool wide = MediaQuery.of(context).size.width >= AppBreakpoints.narrow;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,9 +53,9 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
           child: Row(
             children: <Widget>[
               _rank(),
-              const SizedBox(width: 4),
+              const SizedBox(width: AppSpacing.xs),
               Expanded(child: _name()),
-              if (wide) const SizedBox(width: 10),
+              if (wide) const SizedBox(width: AppSpacing.legacy10),
               if (wide) _info(_value, opacity: 0.5, valueColor: _onlineTimeColor),
             ],
           ),
@@ -94,17 +94,17 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
         height: 18,
         width: 11 + ((_rankValue ?? '').length * 7),
         margin: const EdgeInsets.symmetric(vertical: 1),
-        padding: const EdgeInsets.all(2),
+        padding: const EdgeInsets.all(AppSpacing.xxs),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: AppColors.primary,
-          borderRadius: BorderRadius.circular(100),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(),
         ),
         child: Text(
           _rankValue ?? '',
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.body,
             height: 14 / 11,
             fontWeight: FontWeight.w600,
             color: AppColors.bgDefault,
@@ -132,7 +132,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
 
   Widget _info(String text, {double opacity = 0.75, Color? valueColor}) =>
       Padding(
-        padding: const EdgeInsets.only(top: 2),
+        padding: const EdgeInsets.only(top: AppSpacing.xxs),
         child: valueColor == null
             ? BetterText(
                 text,
@@ -219,7 +219,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                   _info(' Fishing:'),
                 ],
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AppSpacing.legacy10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -234,7 +234,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                   _info(' ${entry.expanded?.fishing.value ?? 'n/a'}'),
                 ],
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AppSpacing.legacy10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
@@ -249,7 +249,7 @@ class _HighscoresItemCardState extends State<HighscoresItemCard> {
                   _info(entry.expanded?.fishing.value == null ? '' : ' #${entry.expanded?.fishing.position}'),
                 ],
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: AppSpacing.legacy10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[

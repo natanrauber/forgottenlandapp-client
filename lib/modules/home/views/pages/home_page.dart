@@ -29,14 +29,14 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) => AppPage(
         screenName: 'home',
         canPop: false,
-        fullScreen: MediaQuery.of(context).size.width >= 1000,
+        fullScreen: MediaQuery.of(context).size.width >= AppBreakpoints.sidebar,
         postFrameCallback: _loadHomeData,
         onRefresh: _refreshHomeData,
         body: Shimmer(
           child: Builder(
             builder: (_) {
-              if (MediaQuery.of(context).size.width >= 1000) return _bodyWide();
-              if (MediaQuery.of(context).size.width >= 600) return _bodyMedium();
+              if (MediaQuery.of(context).size.width >= AppBreakpoints.sidebar) return _bodyWide();
+              if (MediaQuery.of(context).size.width >= AppBreakpoints.narrow) return _bodyMedium();
               return _bodyNarrow();
             },
           ),
@@ -49,16 +49,16 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Expanded(child: NewsWidget()),
-          const SizedBox(height: 16, width: 16),
+          const SizedBox(height: AppSpacing.lg, width: 16),
           Expanded(
             child: Column(
               children: <Widget>[
                 OverviewExpgain(),
-                const SizedBox(height: 16, width: 16),
+                const SizedBox(height: AppSpacing.lg, width: 16),
                 OverviewOnlinetime(),
-                const SizedBox(height: 16, width: 16),
+                const SizedBox(height: AppSpacing.lg, width: 16),
                 OverviewRookmaster(),
-                const SizedBox(height: 16, width: 16),
+                const SizedBox(height: AppSpacing.lg, width: 16),
                 OverviewExperience(),
               ],
             ),
@@ -70,11 +70,11 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           OverviewExpgain(),
-          const SizedBox(height: 16, width: 16),
+          const SizedBox(height: AppSpacing.lg, width: 16),
           OverviewOnlinetime(),
-          const SizedBox(height: 16, width: 16),
+          const SizedBox(height: AppSpacing.lg, width: 16),
           NewsWidget(),
-          const SizedBox(height: 16, width: 16),
+          const SizedBox(height: AppSpacing.lg, width: 16),
           HomeScreenGrid(),
         ],
       );

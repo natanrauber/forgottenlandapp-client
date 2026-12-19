@@ -25,7 +25,7 @@ class _ShareButtonState extends State<ShareButton> {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(right: 10),
+        padding: const EdgeInsets.only(right: AppSpacing.legacy10),
         child: PopupMenuButton<Widget>(
           tooltip: 'Share',
           color: AppColors.bgPaper,
@@ -57,11 +57,11 @@ class _ShareButtonState extends State<ShareButton> {
                 size: 20,
                 color: AppColors.textPrimary,
               ),
-              SizedBox(width: 10),
+              SizedBox(width: AppSpacing.legacy10),
               Text(
                 'Copy link',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTypography.subtitle,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -81,11 +81,11 @@ class _ShareButtonState extends State<ShareButton> {
                 size: 20,
                 color: AppColors.textPrimary,
               ),
-              SizedBox(width: 10),
+              SizedBox(width: AppSpacing.legacy10),
               Text(
                 'Screenshot',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTypography.subtitle,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -105,11 +105,11 @@ class _ShareButtonState extends State<ShareButton> {
                 size: 20,
                 color: AppColors.textPrimary,
               ),
-              SizedBox(width: 10),
+              SizedBox(width: AppSpacing.legacy10),
               Text(
                 'Share via...',
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: AppTypography.subtitle,
                   color: AppColors.textPrimary,
                 ),
               ),

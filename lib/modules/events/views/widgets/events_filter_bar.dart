@@ -38,29 +38,29 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
             color: AppColors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.card),
           ),
-          padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.md, AppSpacing.sm, AppSpacing.sm),
           child: Column(
             children: <Widget>[
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Expanded(child: _type()),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSpacing.legacy10),
                   Expanded(child: _world()),
                   const Padding(
                       padding: EdgeInsets.only(top: 14),
                       child: EventsInfoButton(size: 18)),
                 ],
               ),
-              const SizedBox(height: 5),
+              const SizedBox(height: AppSpacing.legacy5),
               SizedBox(
                 height: 53,
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchBar()),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSpacing.legacy10),
                     _searchButton(),
-                    if (_anyFilterSelected) const SizedBox(width: 10),
+                    if (_anyFilterSelected) const SizedBox(width: AppSpacing.legacy10),
                     if (_anyFilterSelected) _clearButton(),
                   ],
                 ),
@@ -101,11 +101,11 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
       );
 
   Widget _popupItem(String? value, String? selected) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 25),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: 25),
         child: Text(
           value ?? '',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: AppTypography.title,
             color:
                 value == selected ? AppColors.primary : AppColors.textPrimary,
           ),

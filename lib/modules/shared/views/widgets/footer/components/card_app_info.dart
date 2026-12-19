@@ -17,8 +17,8 @@ class _CardAppInfoState extends State<CardAppInfo> {
   @override
   Widget build(BuildContext context) => Container(
         width: double.maxFinite,
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.all(12),
+        margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: _decoration,
         child: _body(),
       );

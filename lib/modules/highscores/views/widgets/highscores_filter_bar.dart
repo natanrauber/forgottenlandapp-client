@@ -36,12 +36,12 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               //
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.sm),
 
               SizedBox(
                 height: 53,
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(8, 5, 8, 0),
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.legacy5, AppSpacing.sm, 0),
                   scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
                   physics: const BouncingScrollPhysics(),
@@ -57,29 +57,29 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
                 ),
               ),
 
-              const SizedBox(height: 3),
+              const SizedBox(height: AppSpacing.legacy3),
 
               Container(
                 height: 53,
-                padding: const EdgeInsets.fromLTRB(8, 5, 8, 0),
+                padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.legacy5, AppSpacing.sm, 0),
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchBar()),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSpacing.sm),
                     _searchButton(),
-                    if (anyFilterSelected) const SizedBox(width: 8),
+                    if (anyFilterSelected) const SizedBox(width: AppSpacing.sm),
                     if (anyFilterSelected) _clearButton(),
                   ],
                 ),
               ),
 
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSpacing.sm),
               _selectedFilters(),
 
-              if (highscoresCtrl.rankLastUpdate != null) const SizedBox(height: 3),
+              if (highscoresCtrl.rankLastUpdate != null) const SizedBox(height: AppSpacing.legacy3),
               if (highscoresCtrl.rankLastUpdate != null) _lastUpdated(),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
             ],
           ),
         ),
@@ -91,10 +91,10 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
     T? selectedItem,
     required List<T>? itemList,
     void Function(T?)? onChanged,
-    EdgeInsets margin = const EdgeInsets.only(right: 8),
+    EdgeInsets margin = const EdgeInsets.only(right: AppSpacing.sm),
   }) =>
       Container(
-        width: _dropdownWidth,
+        width: filterDropdownWidth(context),
         margin: margin,
         child: CustomDropdown<T>(
           loading: highscoresCtrl.isLoading.value,
@@ -102,101 +102,13 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
           labelText: labelText,
           selectedItem: selectedItem,
           itemList: itemList,
-          popupItemBuilder: (_, T? value, __) => _popupItemBuilder(value, enabled, selectedItem, labelText),
+          popupItemBuilder: (_, T? value, __) => FilterPopupItem(value: value, selectedItem: selectedItem, labelText: labelText),
           onChanged: (T? value) {
             if (value == selectedItem) return;
             onChanged?.call(value);
           },
         ),
       );
-
-  double get _dropdownWidth {
-    final double width = MediaQuery.of(context).size.width;
-    if (width < 460) return (width - 42) / 2;
-    if (width < 630) return (width - 52) / 3;
-    if (width < 800) return (width - 62) / 4;
-    return (800 - 62) / 4;
-  }
-
-  Widget _popupItemBuilder(dynamic value, bool enabled, dynamic selectedItem, String labelText) => Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 8,
-          horizontal: 25,
-        ),
-        child: Row(
-          children: <Widget>[
-            //
-            _popupItemText(value, selectedItem),
-
-            Flexible(child: Container()),
-
-            if (value is World && value.pvpType != null) _pvpTypeIcon(value),
-            if (labelText.toLowerCase().contains('pvp')) _pvpTypeIcon(value),
-
-            if (value is World && value.battleyeType != null) _battleyeTypeIcon(value),
-            if (labelText.toLowerCase().contains('battleye')) _battleyeTypeIcon(value),
-
-            if (value is World && value.location != null) _locationIcon(value.location),
-            if (LIST.location.contains(value)) _locationIcon(value),
-          ],
-        ),
-      );
-
-  Widget _popupItemText(dynamic value, dynamic selectedItem) => Text(
-        value.toString(),
-        style: TextStyle(
-          fontSize: 14,
-          color: _popupItemTextColor(value, selectedItem),
-        ),
-      );
-
-  Color _popupItemTextColor(dynamic value, dynamic selectedItem) {
-    final dynamic a = value;
-    final dynamic b = selectedItem;
-    if (a is World && b is World) return a.name == b.name ? AppColors.primary : AppColors.textPrimary;
-    return a == b ? AppColors.primary : AppColors.textPrimary;
-  }
-
-  Widget _infoIcon({required Widget child, Color? backgroundColor, EdgeInsets? padding}) => Container(
-        height: 20,
-        width: 20,
-        margin: const EdgeInsets.only(left: 4),
-        padding: padding,
-        decoration: BoxDecoration(
-          color: backgroundColor ?? Colors.transparent,
-          shape: BoxShape.circle,
-        ),
-        child: child,
-      );
-
-  Widget _pvpTypeIcon(dynamic value) {
-    String image = '${value?.toString().toLowerCase().replaceAll(' ', '_')}';
-    if (value is World) image = '${value.pvpType?.toLowerCase().replaceAll(' ', '_')}';
-    if (image == 'all') return Container();
-    return _infoIcon(child: Image.asset('assets/icons/pvp_type/$image.png'));
-  }
-
-  Widget _battleyeTypeIcon(dynamic value) {
-    String image = '${value?.toString().toLowerCase().replaceAll(' ', '_')}';
-    if (value is World) image = '${value.battleyeType?.toLowerCase().replaceAll(' ', '_')}';
-    if (image == 'all') return Container();
-    return _infoIcon(child: Image.asset('assets/icons/battleye_type/$image.png'));
-  }
-
-  Widget _locationIcon(dynamic value) {
-    final Map<String, String> map = <String, String>{
-      'Europe': 'EU',
-      'North America': 'NA',
-      'South America': 'SA',
-    };
-    if (value is! String) return Container();
-    if (!map.containsKey(value)) return Container();
-    return _infoIcon(
-      backgroundColor: Colors.black87,
-      padding: const EdgeInsets.all(1.5),
-      child: SvgImage(asset: 'assets/icons/location/${map[value]}.svg'),
-    );
-  }
 
   Widget _searchBar() => CustomTextField(
         loading: highscoresCtrl.isLoading.isTrue,
@@ -214,14 +126,14 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   Widget _searchButton() => FilterActionButton(
         label: 'Search',
         onTap: _search,
-        width: (_dropdownWidth - 10) / 2,
+        width: (filterDropdownWidth(context) - 10) / 2,
         isLoading: highscoresCtrl.isLoading.value,
       );
 
   Widget _clearButton() => FilterActionButton(
         label: 'Clear',
         onTap: highscoresCtrl.isLoading.value ? null : _clearFilters,
-        width: (_dropdownWidth - 10) / 2,
+        width: (filterDropdownWidth(context) - 10) / 2,
         isLoading: highscoresCtrl.isLoading.value,
       );
 
@@ -243,11 +155,11 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   }
 
   Widget _selectedFilters() => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: Text(
           _selectedFiltersText,
           style: const TextStyle(
-            fontSize: 10,
+            fontSize: AppTypography.small,
             color: AppColors.textSecondary,
           ),
         ),
@@ -275,11 +187,11 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   }
 
   Widget _lastUpdated() => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: Text(
           'Updated: ${highscoresCtrl.rankLastUpdate?.replaceAll('-', '.')}',
           style: const TextStyle(
-            fontSize: 10,
+            fontSize: AppTypography.small,
             color: AppColors.textSecondary,
           ),
         ),

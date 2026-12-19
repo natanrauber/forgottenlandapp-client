@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:get/get.dart';
 
 import '../../../character/controllers/character_controller.dart';
@@ -30,20 +31,20 @@ class _EventsPageState extends State<EventsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final bool wide = MediaQuery.of(context).size.width >= 800;
+    final bool wide = MediaQuery.of(context).size.width >= AppBreakpoints.menu;
     return AppPage(
       screenName: 'events',
       postFrameCallback: _postFrameCallback,
       onRefresh: () => eventsCtrl.loadEvents(),
       onNotification: _onScrollNotification,
-      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
+      padding: wide ? const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.sm, AppSpacing.sm, 64) : EdgeInsets.zero,
       topWidget: wide ? EventsFilterBar() : null,
       body: Column(
         children: <Widget>[
           if (!wide) EventsFilterBar(),
-          if (!wide) const SizedBox(height: 5),
+          if (!wide) const SizedBox(height: AppSpacing.legacy5),
           Padding(
-            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             child: _body(),
           ),
         ],

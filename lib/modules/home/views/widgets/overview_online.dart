@@ -21,7 +21,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             _title(),
-            const SizedBox(height: 3),
+            const SizedBox(height: AppSpacing.legacy3),
             _body(),
           ],
         ),
@@ -29,11 +29,11 @@ class _OverviewOnlineState extends State<OverviewOnline> {
 
   Widget _title() => Container(
         height: 22,
-        padding: const EdgeInsets.only(left: 3),
+        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
         child: SelectableText(
           'Online now',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.body,
             height: 22 / 11,
           ),
         ),
@@ -46,7 +46,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           enabled: !homeCtrl.isLoadingOverview.value && homeCtrl.overviewOnline.isEmpty,
           onTap: homeCtrl.getOverview,
           alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppSpacing.md),
           color: AppColors.bgPaper,
           hoverColor: AppColors.bgHover,
           decoration: BoxDecoration(
@@ -86,9 +86,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           width: 125,
           padding: const EdgeInsets.all(50),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );
@@ -108,13 +106,13 @@ class _OverviewOnlineState extends State<OverviewOnline> {
 
   Widget _item(HighscoresEntry item) => Container(
         height: 19,
-        margin: const EdgeInsets.only(bottom: 6),
+        margin: const EdgeInsets.only(bottom: AppSpacing.legacy6),
         child: Row(
           children: <Widget>[
-            if (homeCtrl.isLoadingOverview.value) const SizedBox(width: 10) else _onlineIndicator(),
+            if (homeCtrl.isLoadingOverview.value) const SizedBox(width: AppSpacing.legacy10) else _onlineIndicator(),
             const SizedBox(width: 9),
             _itemName(item),
-            const SizedBox(width: 10),
+            const SizedBox(width: AppSpacing.legacy10),
             _itemValue(item),
           ],
         ),
@@ -130,7 +128,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
           item.name ?? '',
           maxLines: 1,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.body,
             height: 19 / 11,
             overflow: TextOverflow.ellipsis,
           ),
@@ -141,7 +139,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         '${item.world?.name ?? ''} <blue>${item.level?.toString() ?? ''}<blue>',
         selectable: false,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.body,
           height: 19 / 11,
           color: AppColors.textSecondary.withValues(alpha: 0.5),
           overflow: TextOverflow.ellipsis,
@@ -151,7 +149,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
   Widget _buttonSeeAll() => ClickableContainer(
         onTap: () => Get.toNamed<dynamic>(Routes.online.name),
         height: 38,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         color: AppColors.bgDefault,
         hoverColor: AppColors.bgHover,
         alignment: Alignment.center,
@@ -165,7 +163,7 @@ class _OverviewOnlineState extends State<OverviewOnline> {
         child: const Text(
           'See all',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.body,
             color: AppColors.primary,
           ),
         ),

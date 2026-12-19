@@ -37,7 +37,7 @@ class _NpcWidgetState extends State<NpcWidget> {
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
@@ -46,9 +46,9 @@ class _NpcWidgetState extends State<NpcWidget> {
         child: Row(
           children: <Widget>[
             _sprite(),
-            const SizedBox(width: 10),
+            const SizedBox(width: AppSpacing.legacy10),
             Expanded(child: _name()),
-            const SizedBox(width: 5),
+            const SizedBox(width: AppSpacing.legacy5),
             _toggleViewButton(),
           ],
         ),
@@ -58,7 +58,7 @@ class _NpcWidgetState extends State<NpcWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _header(),
-          _divider(margin: const EdgeInsets.symmetric(horizontal: 12)),
+          _divider(margin: const EdgeInsets.symmetric(horizontal: AppSpacing.md)),
           _text(),
         ],
       );
@@ -96,7 +96,7 @@ class _NpcWidgetState extends State<NpcWidget> {
       );
 
   Widget _text() => Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         child: BetterText(
           _resultText,
           style: const TextStyle(
@@ -151,9 +151,7 @@ class _NpcWidgetState extends State<NpcWidget> {
         height: 17,
         width: 17,
         child: Center(
-          child: CircularProgressIndicator(
-            color: AppColors.primary,
-          ),
+          child: LoadingIndicator(color: AppColors.primary),
         ),
       );
 }

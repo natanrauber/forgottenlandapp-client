@@ -61,7 +61,7 @@ class EventItemCard extends StatelessWidget {
         child: ExcludeSemantics(
           child: ClickableContainer(
             onTap: _onTap,
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpacing.md),
             color: index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
             hoverColor: AppColors.bgHover,
             decoration: BoxDecoration(
@@ -75,8 +75,8 @@ class EventItemCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Icon(_style.icon, size: 18, color: _style.color),
-                const SizedBox(width: 8),
+                Icon(_style.icon, size: AppIconSize.lg, color: _style.color),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(child: _info()),
               ],
             ),
@@ -95,8 +95,8 @@ class EventItemCard extends StatelessWidget {
             Row(children: <Widget>[
               Flexible(child: _secondary('${item.world ?? ''} · ${item.displayDate}')),
               if (item.isProvisional) ...<Widget>[
-                const SizedBox(width: 4),
-                const Icon(Icons.schedule, size: 12, color: Colors.orange),
+                const SizedBox(width: AppSpacing.xs),
+                const Icon(Icons.schedule, size: 12, color: AppColors.orange),
               ],
             ]),
             _amount(item.levelAmountText),
@@ -115,7 +115,7 @@ class EventItemCard extends StatelessWidget {
       );
 
   Widget _row(Widget left, Widget right) => Row(
-        children: <Widget>[Expanded(child: left), const SizedBox(width: 10), right],
+        children: <Widget>[Expanded(child: left), const SizedBox(width: AppSpacing.legacy10), right],
       );
 
   Widget _secondary(String text) => Text(text,

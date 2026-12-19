@@ -32,7 +32,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         _featureButtons.settingsCtrl.features.length;
         return Builder(
           builder: (_) {
-            if (MediaQuery.of(context).size.width >= 1000) return _gridWide();
+            if (MediaQuery.of(context).size.width >= AppBreakpoints.sidebar) return _gridWide();
             if (MediaQuery.of(context).size.width >= 856) return _gridMedium();
             return _gridNarrow();
           },
@@ -48,9 +48,9 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _grid(name: 'Highscores', list: _highscoresButtons),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _grid(name: 'Other', list: _otherButtons),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _grid(name: 'Library', list: _libraryButtons),
         ],
       );
@@ -67,7 +67,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
               _grid(name: 'Other', list: _otherButtons),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _grid(name: 'Library', list: _libraryButtons),
         ],
       );
@@ -76,7 +76,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
     final int crossAxisCount = asRow ? list.length : 4;
     double screenWidth = MediaQuery.of(context).size.width;
     screenWidth = screenWidth > 436 && !asRow ? 436 : screenWidth;
-    if (screenWidth > 1280) screenWidth = 1280;
+    if (screenWidth > AppBreakpoints.wide) screenWidth = AppBreakpoints.wide;
     final double spacing = (crossAxisCount - 1) * crossAxisSpacing;
     final double buttonWidth = (screenWidth - spacing - 32 - 24) / crossAxisCount;
     final double buttonHeight = buttonWidth + (asRow ? 23 : 36);
@@ -85,12 +85,12 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         if (name != null) _title(name),
-        if (name != null) const SizedBox(height: 3),
+        if (name != null) const SizedBox(height: AppSpacing.legacy3),
         Container(
           constraints: asRow ? null : const BoxConstraints(maxWidth: 404),
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.legacy10),
           decoration: BoxDecoration(
-            color: asRow && MediaQuery.of(context).size.width >= 1280 ? AppColors.bgDefault : AppColors.bgPaper,
+            color: asRow && MediaQuery.of(context).size.width >= AppBreakpoints.wide ? AppColors.bgDefault : AppColors.bgPaper,
             borderRadius: BorderRadius.circular(AppRadius.panel),
           ),
           child: GridView.builder(
@@ -110,7 +110,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   }
 
   Widget _title(String text) => Padding(
-        padding: const EdgeInsets.only(left: 3),
+        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
         child: SelectableText(text),
       );
 
@@ -129,7 +129,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
   Widget _buttonBody(GridButtonModel item, int crossAxisCount, bool asRow) {
     double screenWidth = MediaQuery.of(context).size.width;
     screenWidth = screenWidth > 436 && !asRow ? 436 : screenWidth;
-    if (screenWidth > 1280) screenWidth = 1280;
+    if (screenWidth > AppBreakpoints.wide) screenWidth = AppBreakpoints.wide;
     final double spacing = (crossAxisCount - 1) * crossAxisSpacing;
     final double buttonSize = (screenWidth - spacing - 32 - 24) / crossAxisCount;
 
@@ -139,7 +139,7 @@ class _HomeScreenGridState extends State<HomeScreenGrid> {
       height: buttonSize,
       width: buttonSize,
       constraints: const BoxConstraints(maxHeight: 86, maxWidth: 86),
-      color: asRow && MediaQuery.of(context).size.width >= 1280
+      color: asRow && MediaQuery.of(context).size.width >= AppBreakpoints.wide
           ? AppColors.bgPaper
           : AppColors.bgDefault.withValues(alpha: 0.75),
       hoverColor: AppColors.bgHover,

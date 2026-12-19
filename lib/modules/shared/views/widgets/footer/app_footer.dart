@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'components/card_app_info.dart';
 import 'components/card_donate.dart';
 
@@ -11,11 +12,11 @@ class _AppFooterState extends State<AppFooter> {
   @override
   Widget build(BuildContext context) => const Column(
         children: <Widget>[
-          SizedBox(height: 20),
+          SizedBox(height: AppSpacing.xl),
           CardDonate(),
-          SizedBox(height: 20),
+          SizedBox(height: AppSpacing.xl),
           CardAppInfo(),
-          SizedBox(height: 20),
+          SizedBox(height: AppSpacing.xl),
         ],
       );
 }

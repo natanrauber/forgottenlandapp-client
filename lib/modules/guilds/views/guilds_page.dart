@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import '../controllers/guilds_controller.dart';
 import '../../shared/controllers/worlds_controller.dart';
 import '../../shared/views/widgets/header/app_header.dart';
@@ -49,9 +50,9 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
                     width: MediaQuery.of(context).size.width,
                     child: ListView.builder(
                       padding: EdgeInsets.fromLTRB(
-                        MediaQuery.of(context).size.width > 1000 ? ((MediaQuery.of(context).size.width / 2) - 400) : 20,
+                        MediaQuery.of(context).size.width > AppBreakpoints.sidebar ? ((MediaQuery.of(context).size.width / 2) - 400) : 20,
                         20,
-                        MediaQuery.of(context).size.width > 1000 ? ((MediaQuery.of(context).size.width / 2) - 400) : 20,
+                        MediaQuery.of(context).size.width > AppBreakpoints.sidebar ? ((MediaQuery.of(context).size.width / 2) - 400) : 20,
                         270,
                       ),
                       itemCount: guildsCtrl.list.length,
@@ -82,7 +83,7 @@ class _GuildsHiddenPageState extends State<GuildsHiddenPage> {
                     children: <Widget>[
                       SelectableText(
                         guildsCtrl.list[index].name ?? '',
-                        style: const TextStyle(fontSize: 18),
+                        style: const TextStyle(fontSize: AppTypography.heading),
                       ),
                     ],
                   ),

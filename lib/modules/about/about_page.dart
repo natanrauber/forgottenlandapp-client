@@ -11,18 +11,18 @@ class AboutPage extends StatelessWidget {
           children: <Widget>[
             //
             Container(
-              constraints: const BoxConstraints(maxWidth: 600),
+              constraints: const BoxConstraints(maxWidth: AppBreakpoints.narrow),
               child: Column(
                 children: <Widget>[
                   //
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.lg),
 
                   Container(
                     height: 200,
                     width: 200,
-                    padding: const EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(AppSpacing.legacy10),
                     decoration: BoxDecoration(
-                      color: Colors.black,
+                      color: AppColors.black,
                       borderRadius: BorderRadius.circular(AppRadius.panel),
                     ),
                     child: Image.asset(
@@ -56,7 +56,7 @@ class AboutPage extends StatelessWidget {
       );
 
   Widget _text(String text) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 3),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.legacy3),
         child: SelectableText(
           text,
           style: const TextStyle(

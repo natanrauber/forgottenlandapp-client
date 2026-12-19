@@ -59,7 +59,7 @@ class EventsInfoButton extends StatelessWidget {
             'character page when available; that can lag behind the event '
             'itself, and older deaths may not have them.',
             style: TextStyle(
-                fontSize: 13, height: 20 / 13, color: AppColors.bgDefault),
+                fontSize: AppTypography.subtitle, height: 20 / 13, color: AppColors.bgDefault),
           ),
         ),
         actions: <Widget>[

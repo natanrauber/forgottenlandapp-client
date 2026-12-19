@@ -20,18 +20,18 @@ class _SponsorCardState extends State<SponsorCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _title(),
-          const SizedBox(height: 3),
+          const SizedBox(height: AppSpacing.legacy3),
           _body(),
         ],
       );
 
   Widget _title() => Container(
         height: 22,
-        padding: const EdgeInsets.only(left: 3),
+        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
         child: const SelectableText(
           'Sponsor',
           style: TextStyle(
-            fontSize: 14,
+            fontSize: AppTypography.title,
             height: 22 / 14,
           ),
         ),

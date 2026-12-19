@@ -41,14 +41,7 @@ class BlinkingCircleState extends State<BlinkingCircle> with SingleTickerProvide
         },
       );
 
-  Widget _body() => Container(
-        height: widget.size,
-        width: widget.size,
-        decoration: BoxDecoration(
-          color: widget.color,
-          shape: BoxShape.circle,
-        ),
-      );
+  Widget _body() => LiveDot(size: widget.size, color: widget.color);
 
   @override
   void dispose() {

@@ -29,7 +29,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
   @override
   Widget build(BuildContext context) => ClickableContainer(
         onTap: _onTap,
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         color: widget.index.isEven ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
         hoverColor: AppColors.bgHover,
         decoration: _decoration,
@@ -41,9 +41,9 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
               child: Row(
                 children: <Widget>[
                   const BlinkingCircle(size: 12),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: AppSpacing.xs),
                   Expanded(child: _name()),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSpacing.legacy10),
                   _info('Level <blue>${widget.item.level ?? ''}<blue>'),
                 ],
               ),
@@ -84,7 +84,7 @@ class _OnlineEntryWidgetState extends State<OnlineEntryWidget> {
       );
 
   Widget _info(String text) => Padding(
-        padding: const EdgeInsets.only(top: 2),
+        padding: const EdgeInsets.only(top: AppSpacing.xxs),
         child: BetterText(
           text,
           selectable: false,

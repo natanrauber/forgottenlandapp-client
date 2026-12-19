@@ -29,7 +29,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
   @override
   Widget build(BuildContext context) => Obx(() => Container(
         width: 200,
-        padding: EdgeInsets.all(8),
+        padding: EdgeInsets.all(AppSpacing.sm),
         decoration: BoxDecoration(
           color: AppColors.bgDefault,
           borderRadius: BorderRadius.circular(AppRadius.card),
@@ -38,7 +38,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             for (int i = 0; i < _sections.length; i++) ...<Widget>[
-              if (i != 0) SizedBox(height: 12),
+              if (i != 0) SizedBox(height: AppSpacing.md),
               _section(_sections[i]),
             ],
           ],
@@ -50,16 +50,16 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
         children: <Widget>[
           if (section.$1 != null) ...<Widget>[
             Padding(
-              padding: const EdgeInsets.only(left: 3),
+              padding: const EdgeInsets.only(left: AppSpacing.legacy3),
               child: SelectableText(
                 section.$1!,
-                style: TextStyle(fontSize: 11, height: 22 / 11),
+                style: TextStyle(fontSize: AppTypography.body, height: 22 / 11),
               ),
             ),
-            const SizedBox(height: 3),
+            const SizedBox(height: AppSpacing.legacy3),
           ],
           for (int i = 0; i < section.$2.length; i++) ...<Widget>[
-            if (i != 0) SizedBox(height: 10),
+            if (i != 0) SizedBox(height: AppSpacing.legacy10),
             _button(section.$2[i]),
           ],
         ],
@@ -89,14 +89,14 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
                 color: item.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
               ),
             ),
-            SizedBox(width: 4),
+            SizedBox(width: AppSpacing.xs),
             Padding(
-              padding: const EdgeInsets.only(top: 2),
+              padding: const EdgeInsets.only(top: AppSpacing.xxs),
               child: Text(
                 item.shortName ?? item.name,
                 style: TextStyle(
                   height: 1,
-                  fontSize: 11,
+                  fontSize: AppTypography.body,
                 ),
               ),
             ),

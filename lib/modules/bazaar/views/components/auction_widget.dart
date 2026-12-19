@@ -29,7 +29,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
           border: Border.all(color: AppColors.bgPaper),
         ),
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppSpacing.md),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -46,7 +46,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
                           //
                           Image.asset('assets/icons/tibia_coin_trusted.png'),
 
-                          const SizedBox(width: 4),
+                          const SizedBox(width: AppSpacing.xs),
 
                           Expanded(child: _name()),
                         ],
@@ -85,7 +85,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
       );
 
   Widget _info(String text) => Container(
-        margin: const EdgeInsets.only(top: 3),
+        margin: const EdgeInsets.only(top: AppSpacing.legacy3),
         child: BetterText(
           text,
           style: const TextStyle(
@@ -104,7 +104,7 @@ class _AuctionWidgetState extends State<AuctionWidget> {
 
   Widget _infoIcon({required Widget child}) => Container(
         height: 20,
-        margin: const EdgeInsets.only(bottom: 4),
+        margin: const EdgeInsets.only(bottom: AppSpacing.xs),
         child: child,
       );
 

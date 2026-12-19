@@ -36,9 +36,9 @@ class _BookWidgetState extends State<BookWidget> {
         children: <Widget>[
           _header(),
           if (_descriptionText != null) ...<Widget>[
-            _divider(margin: const EdgeInsets.symmetric(horizontal: 12)),
+            _divider(margin: const EdgeInsets.symmetric(horizontal: AppSpacing.md)),
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.md),
               child: _description(),
             ),
           ],
@@ -49,16 +49,16 @@ class _BookWidgetState extends State<BookWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           _header(),
-          _divider(margin: const EdgeInsets.symmetric(horizontal: 12)),
+          _divider(margin: const EdgeInsets.symmetric(horizontal: AppSpacing.md)),
           Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 if (_authorText != null) _author(),
-                if (_authorText != null) _divider(margin: const EdgeInsets.symmetric(vertical: 12)),
+                if (_authorText != null) _divider(margin: const EdgeInsets.symmetric(vertical: AppSpacing.md)),
                 _text(),
-                _divider(margin: const EdgeInsets.symmetric(vertical: 12)),
+                _divider(margin: const EdgeInsets.symmetric(vertical: AppSpacing.md)),
                 _locations(),
               ],
             ),
@@ -74,7 +74,7 @@ class _BookWidgetState extends State<BookWidget> {
 
   Widget _header() => ClickableContainer(
         onTap: _toggleView,
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
@@ -83,9 +83,9 @@ class _BookWidgetState extends State<BookWidget> {
         child: Row(
           children: <Widget>[
             _sprites(),
-            const SizedBox(width: 5),
+            const SizedBox(width: AppSpacing.legacy5),
             Expanded(child: _name()),
-            const SizedBox(width: 5),
+            const SizedBox(width: AppSpacing.legacy5),
             _toggleViewButton(),
           ],
         ),
@@ -212,7 +212,7 @@ class _BookWidgetState extends State<BookWidget> {
               color: AppColors.textSecondary,
             ),
           ),
-          const SizedBox(height: 5),
+          const SizedBox(height: AppSpacing.legacy5),
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -323,7 +323,7 @@ class _SpriteImageState extends State<_SpriteImage> {
         builder: (BuildContext context, AsyncSnapshot<ui.Image?> snapshot) {
           if (snapshot.data != null) {
             return Container(
-              margin: const EdgeInsets.only(right: 5),
+              margin: const EdgeInsets.only(right: AppSpacing.legacy5),
               child: WebImage(
                 widget.src,
                 fit: BoxFit.none,

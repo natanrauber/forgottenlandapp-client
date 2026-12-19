@@ -68,27 +68,12 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          _title(),
-          const SizedBox(height: 3),
+          SectionHeader(widget.title, trailing: widget.titleTrailing),
+          const SizedBox(height: AppSpacing.legacy3),
           _body(),
         ],
       );
 
-  Widget _title() => Container(
-        height: 22,
-        padding: const EdgeInsets.only(left: 3),
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              child: SelectableText(
-                widget.title,
-                style: TextStyle(fontSize: 11, height: 22 / 11),
-              ),
-            ),
-            if (widget.titleTrailing != null) widget.titleTrailing!,
-          ],
-        ),
-      );
 
   Widget _body() => ShimmerLoading(
         isLoading: widget.isLoading,
@@ -119,20 +104,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ),
       );
 
-  Widget _emptyBuilder() => Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Image.asset('assets/creatures/skeleton.gif'),
-          const SizedBox(width: 10),
-          const Text(
-            'Waiting for data...',
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
-      );
+  Widget _emptyBuilder() => EmptyState(leading: Image.asset('assets/creatures/skeleton.gif'));
 
   Widget _loading() => Center(
         child: Container(
@@ -140,9 +112,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
           width: 150,
           padding: const EdgeInsets.all(50),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );
@@ -179,7 +149,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
 
   Widget _item(int index, OverviewRow row) => Container(
         height: 30,
-        padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 12),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.legacy3, horizontal: AppSpacing.md),
         color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
         child: Column(
           children: <Widget>[
@@ -190,20 +160,20 @@ class _OverviewWidgetState extends State<OverviewWidget> {
                     width: 18,
                     child: row.leading,
                   ),
-                  const SizedBox(width: 2),
+                  const SizedBox(width: AppSpacing.xxs),
                   _itemName(row),
-                  const SizedBox(width: 2),
-                  if (MediaQuery.of(context).size.width >= 1280) _itemWorld(row),
-                  if (MediaQuery.of(context).size.width >= 1280) const SizedBox(width: 10),
+                  const SizedBox(width: AppSpacing.xxs),
+                  if (MediaQuery.of(context).size.width >= AppBreakpoints.wide) _itemWorld(row),
+                  if (MediaQuery.of(context).size.width >= AppBreakpoints.wide) const SizedBox(width: AppSpacing.legacy10),
                   if (row.trailing != null) ...<Widget>[
                     row.trailing!,
-                    const SizedBox(width: 6),
+                    const SizedBox(width: AppSpacing.legacy6),
                   ],
                   _itemValue(row),
                 ],
               ),
             ),
-            if (row.bar != null) const SizedBox(height: 3),
+            if (row.bar != null) const SizedBox(height: AppSpacing.legacy3),
             if (row.bar != null) row.bar!,
           ],
         ),
@@ -212,7 +182,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _itemRank(HighscoresEntry item) => Text(
         '${item.rank}.',
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.body,
           height: 17 / 11,
           color: item.isOnline ? Colors.transparent : AppColors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -226,7 +196,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
   Widget _itemWorld(OverviewRow row) => Text(
         row.world ?? '',
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.body,
           height: 17 / 11,
           color: AppColors.textSecondary.withValues(alpha: 0.5),
         ),
@@ -237,7 +207,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
           row.name,
           maxLines: 1,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.body,
             height: 17 / 11,
             overflow: TextOverflow.ellipsis,
           ),
@@ -248,7 +218,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         row.value,
         selectable: false,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: AppTypography.body,
           height: 17 / 11,
           color: row.valueColor,
           overflow: TextOverflow.ellipsis,

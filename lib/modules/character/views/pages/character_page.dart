@@ -21,16 +21,16 @@ class _CharacterPageState extends State<CharacterPage> {
   Widget build(BuildContext context) => Obx(
         () => AppPage(
           screenName: 'character',
-          padding: const EdgeInsets.fromLTRB(16, 11, 16, 60),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, 11, AppSpacing.lg, 60),
           body: Column(
             children: <Widget>[
               Container(
                 height: 53,
-                padding: const EdgeInsets.only(top: 5),
+                padding: const EdgeInsets.only(top: AppSpacing.legacy5),
                 child: Row(
                   children: <Widget>[
                     Expanded(child: _searchField()),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSpacing.legacy10),
                     _searchButton(),
                   ],
                 ),
@@ -58,7 +58,7 @@ class _CharacterPageState extends State<CharacterPage> {
         onTap: _search,
         height: 48,
         alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
         decoration: BoxDecoration(
@@ -80,8 +80,8 @@ class _CharacterPageState extends State<CharacterPage> {
   }
 
   Widget _initialState() => Container(
-        margin: const EdgeInsets.only(top: 16),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+        margin: const EdgeInsets.only(top: AppSpacing.lg),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl, vertical: 40),
         decoration: BoxDecoration(
           color: AppColors.bgPaper,
           borderRadius: BorderRadius.circular(AppRadius.panel),
@@ -94,13 +94,13 @@ class _CharacterPageState extends State<CharacterPage> {
               size: 32,
               color: AppColors.primary,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.lg),
             const Text(
               'Search for a character',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12),
+              style: TextStyle(fontSize: AppTypography.bodyLarge),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSpacing.xs),
             const Text(
               'Type a character name above to see their information.',
               textAlign: TextAlign.center,
@@ -118,9 +118,7 @@ class _CharacterPageState extends State<CharacterPage> {
           width: 100,
           padding: const EdgeInsets.all(37.5),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );
@@ -153,9 +151,9 @@ class _CharacterPageState extends State<CharacterPage> {
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           _title(title),
-          const SizedBox(height: 3),
+          const SizedBox(height: AppSpacing.legacy3),
           ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.panel),
             child: ListView.builder(
@@ -207,23 +205,23 @@ class _CharacterPageState extends State<CharacterPage> {
 
   Widget _title(String title) => Container(
         height: 22,
-        padding: const EdgeInsets.only(left: 3),
+        padding: const EdgeInsets.only(left: AppSpacing.legacy3),
         child: SelectableText(
           title,
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: AppTypography.title,
             height: 22 / 14,
           ),
         ),
       );
 
   Widget _info(String text, {String? hyperlink}) => Container(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.md),
         alignment: Alignment.centerLeft,
         child: BetterText(
           text,
           style: const TextStyle(
-            fontSize: 13,
+            fontSize: AppTypography.subtitle,
             height: 16 / 13,
             color: AppColors.textSecondary,
           ),
@@ -383,7 +381,7 @@ class _CharacterPageState extends State<CharacterPage> {
         onTap: () => launchUrlString(
           'https://www.tibia.com/community/?subtopic=characters&name=${characterCtrl.character.value.data?.name}',
         ),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         margin: const EdgeInsets.only(top: 25),
         color: AppColors.bgPaper,
         hoverColor: AppColors.bgHover,
@@ -396,7 +394,7 @@ class _CharacterPageState extends State<CharacterPage> {
             Text(
               'View on Tibia.com',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: AppTypography.subtitle,
                 color: AppColors.primary,
               ),
             ),

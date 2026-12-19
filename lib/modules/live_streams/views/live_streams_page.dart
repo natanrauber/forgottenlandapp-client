@@ -20,15 +20,15 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
         screenName: 'live_streams',
         postFrameCallback: liveStreamsCtrl.getStreams,
         onRefresh: liveStreamsCtrl.getStreams,
-        padding: const EdgeInsets.symmetric(vertical: 20),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
         body: Column(
           children: <Widget>[
             _title(),
             _divider(),
             _description(),
-            const SizedBox(height: 10),
+            const SizedBox(height: AppSpacing.legacy10),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               child: _body(),
             ),
           ],
@@ -41,13 +41,13 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
       );
 
   Widget _divider() => Container(
-        margin: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+        margin: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.legacy10, AppSpacing.xl, AppSpacing.xl),
         child: const Divider(height: 1),
       );
 
   Widget _description() => Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.legacy10, horizontal: AppSpacing.xl),
         decoration: BoxDecoration(
           color: AppColors.bgPaper,
           borderRadius: BorderRadius.circular(AppRadius.panel),
@@ -55,7 +55,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
         child: const SelectableText(
           'Live streams on Twitch containing the word "Rookgaard" in their title or tags will be shown here.',
           style: TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.body,
             color: AppColors.textSecondary,
           ),
         ),
@@ -87,9 +87,7 @@ class _LiveStreamsPageState extends State<LiveStreamsPage> {
           width: 100,
           padding: const EdgeInsets.all(37.5),
           child: Center(
-            child: CircularProgressIndicator(
-              color: AppColors.textSecondary.withValues(alpha: 0.5),
-            ),
+            child: LoadingIndicator(),
           ),
         ),
       );

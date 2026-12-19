@@ -34,7 +34,7 @@ class _OverviewAllState extends State<OverviewAll> {
   Widget build(BuildContext context) => Shimmer(
         child: Container(
           // width: 400,
-          padding: EdgeInsets.all(8),
+          padding: EdgeInsets.all(AppSpacing.sm),
           decoration: BoxDecoration(
             color: AppColors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.card),
@@ -42,17 +42,17 @@ class _OverviewAllState extends State<OverviewAll> {
           child: Column(
             children: <Widget>[
               _sinceServerSave(),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               OverviewExpgain(),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               OverviewOnlinetime(),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               OverviewEvents(),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               OverviewRookmaster(),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               OverviewExperience(),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSpacing.md),
               OverviewOnline(),
             ],
           ),
@@ -60,7 +60,7 @@ class _OverviewAllState extends State<OverviewAll> {
       );
 
   Widget _sinceServerSave() => Container(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
         decoration: BoxDecoration(
           color: AppColors.bgPaper,
           borderRadius: BorderRadius.circular(AppRadius.panel),
@@ -72,7 +72,7 @@ class _OverviewAllState extends State<OverviewAll> {
           textAlign: TextAlign.right,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 11,
+            fontSize: AppTypography.body,
             height: 22 / 11,
             color: AppColors.textSecondary.withValues(alpha: 0.8),
           ),

@@ -56,23 +56,23 @@ class _HighscoresPageState extends State<HighscoresPage> {
 
   @override
   Widget build(BuildContext context) {
-    final bool wide = MediaQuery.of(context).size.width >= 800;
+    final bool wide = MediaQuery.of(context).size.width >= AppBreakpoints.menu;
 
     return AppPage(
       screenName: 'highscores',
       postFrameCallback: _postFrameCallback,
       onRefresh: _loadHighscores,
       onNotification: _onScrollNotification,
-      padding: wide ? const EdgeInsets.fromLTRB(8, 8, 8, 64) : EdgeInsets.zero,
+      padding: wide ? const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.sm, AppSpacing.sm, 64) : EdgeInsets.zero,
       topWidget: wide ? HighscoresFilterBar() : null,
       body: Column(
         children: <Widget>[
           //
           if (!wide) HighscoresFilterBar(),
-          if (!wide) const SizedBox(height: 5),
+          if (!wide) const SizedBox(height: AppSpacing.legacy5),
 
           Padding(
-            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 8),
+            padding: wide ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
             child: _body(),
           ),
         ],
@@ -160,7 +160,7 @@ class _HighscoresPageState extends State<HighscoresPage> {
 
   Widget _loginText() => Container(
         alignment: Alignment.center,
-        margin: const EdgeInsets.only(top: 20, bottom: 30),
+        margin: const EdgeInsets.only(top: AppSpacing.xl, bottom: 30),
         child: SelectableText.rich(
           TextSpan(
             style: const TextStyle(

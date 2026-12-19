@@ -18,7 +18,7 @@ class _AccountButtonState extends State<AccountButton> {
         child: GestureDetector(
           onTap: _pushLoginScreen,
           child: const Padding(
-            padding: EdgeInsets.only(left: 5),
+            padding: EdgeInsets.only(left: AppSpacing.legacy5),
             child: Icon(
               Icons.person,
               color: AppColors.bgDefault,

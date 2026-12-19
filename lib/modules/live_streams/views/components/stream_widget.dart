@@ -24,7 +24,7 @@ class _StreamWidgetState extends State<StreamWidget> {
         child: GestureDetector(
           onTap: _onTap,
           child: Container(
-            padding: const EdgeInsets.fromLTRB(25, 20, 25, 20),
+            padding: const EdgeInsets.fromLTRB(25, AppSpacing.xl, 25, AppSpacing.xl),
             decoration: _decoration(context),
             child: MediaQuery.of(context).size.width < 770 ? _verticalLayout() : _horizontalLayout(),
           ),
@@ -37,7 +37,7 @@ class _StreamWidgetState extends State<StreamWidget> {
           //
           _thumbnail(height: 200),
 
-          const SizedBox(width: 20),
+          const SizedBox(width: AppSpacing.xl),
 
           Expanded(
             child: Column(
@@ -65,7 +65,7 @@ class _StreamWidgetState extends State<StreamWidget> {
         children: <Widget>[
           //
           _thumbnail(),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.legacy10),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
@@ -92,8 +92,8 @@ class _StreamWidgetState extends State<StreamWidget> {
         height: 20,
         child: Row(
           children: <Widget>[
-            const Icon(CupertinoIcons.person_fill, size: 18),
-            const SizedBox(width: 4),
+            const Icon(CupertinoIcons.person_fill, size: AppIconSize.lg),
+            const SizedBox(width: AppSpacing.xs),
             _name(),
           ],
         ),
@@ -103,8 +103,8 @@ class _StreamWidgetState extends State<StreamWidget> {
         height: 20,
         child: Row(
           children: <Widget>[
-            const Icon(CupertinoIcons.eye_fill, size: 16),
-            const SizedBox(width: 4),
+            const Icon(CupertinoIcons.eye_fill, size: AppIconSize.md),
+            const SizedBox(width: AppSpacing.xs),
             _viewerCount(),
           ],
         ),
@@ -138,11 +138,11 @@ class _StreamWidgetState extends State<StreamWidget> {
       );
 
   Widget _title() => Container(
-        margin: const EdgeInsets.only(top: 8),
+        margin: const EdgeInsets.only(top: AppSpacing.sm),
         child: BetterText(
           widget.item.title ?? '',
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppTypography.bodyLarge,
             color: AppColors.textSecondary,
           ),
         ),
@@ -176,19 +176,19 @@ class _StreamWidgetState extends State<StreamWidget> {
     final String tag = tags[index];
 
     return Container(
-      margin: const EdgeInsets.only(right: 5),
-      padding: const EdgeInsets.symmetric(horizontal: 5),
+      margin: const EdgeInsets.only(right: AppSpacing.legacy5),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.legacy5),
       height: 20,
       decoration: BoxDecoration(
         color: AppColors.bgDefault,
-        borderRadius: BorderRadius.circular(100),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Row(
         children: <Widget>[
           Text(
             _tagText(tag),
             style: TextStyle(
-              fontSize: 10,
+              fontSize: AppTypography.small,
               height: 20 / 10,
               color: tag == 'Verified' ? AppColors.green : AppColors.textSecondary,
             ),
@@ -198,7 +198,7 @@ class _StreamWidgetState extends State<StreamWidget> {
             const Text(
               '...',
               style: TextStyle(
-                fontSize: 10,
+                fontSize: AppTypography.small,
                 height: 20 / 10,
                 letterSpacing: -4,
                 color: AppColors.textSecondary,
