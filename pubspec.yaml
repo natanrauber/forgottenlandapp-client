@@ -15,7 +15,7 @@ dependencies:
   forgottenlandapp_designsystem:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-designsystem"
-      ref: feature/ds-tokens-reuse
+      ref: feature/ds-values-review
   forgottenlandapp_models:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-models"
