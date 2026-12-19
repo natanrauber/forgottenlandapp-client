@@ -116,9 +116,9 @@ class _StreamWidgetState extends State<StreamWidget> {
   }
 
   BoxDecoration _decoration(BuildContext context) => BoxDecoration(
-        color: AppColors.bgPaper,
+        color: context.colors.bgPaper,
         borderRadius: BorderRadius.circular(AppRadius.panel),
-        border: Border.all(color: AppColors.bgPaper),
+        border: Border.all(color: context.colors.bgPaper),
       );
 
   Widget _name() => Text(
@@ -141,9 +141,9 @@ class _StreamWidgetState extends State<StreamWidget> {
         margin: const EdgeInsets.only(top: AppSpacing.sm),
         child: BetterText(
           widget.item.title ?? '',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.bodyLarge,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -180,7 +180,7 @@ class _StreamWidgetState extends State<StreamWidget> {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.legacy5),
       height: 20,
       decoration: BoxDecoration(
-        color: AppColors.bgDefault,
+        color: context.colors.bgDefault,
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Row(
@@ -190,18 +190,18 @@ class _StreamWidgetState extends State<StreamWidget> {
             style: TextStyle(
               fontSize: AppTypography.small,
               height: 20 / 10,
-              color: tag == 'Verified' ? AppColors.green : AppColors.textSecondary,
+              color: tag == 'Verified' ? AppColors.green : context.colors.textSecondary,
             ),
           ),
           if (tag.length > 10) const SizedBox(width: 1),
           if (tag.length > 10)
-            const Text(
+            Text(
               '...',
               style: TextStyle(
                 fontSize: AppTypography.small,
                 height: 20 / 10,
                 letterSpacing: -4,
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ),
         ],

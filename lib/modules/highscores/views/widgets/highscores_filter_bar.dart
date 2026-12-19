@@ -29,7 +29,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   Widget build(BuildContext context) => Obx(
         () => Container(
           decoration: BoxDecoration(
-            color: AppColors.bgDefault,
+            color: context.colors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.card),
           ),
           child: Column(
@@ -158,9 +158,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: Text(
           _selectedFiltersText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.small,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );
@@ -190,9 +190,9 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: Text(
           'Updated: ${highscoresCtrl.rankLastUpdate?.replaceAll('-', '.')}',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.small,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );

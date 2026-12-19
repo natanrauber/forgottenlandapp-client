@@ -23,7 +23,7 @@ class PageReloadButton extends StatelessWidget {
         tooltip: 'Reload',
         constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
         onPressed: onPressed,
-        icon: Icon(Icons.refresh, size: 40, color: AppColors.textSecondary),
+        icon: Icon(Icons.refresh, size: 40, color: context.colors.textSecondary),
       );
 }
 
@@ -48,15 +48,15 @@ class FilterActionButton extends StatelessWidget {
         constraints: BoxConstraints(minWidth: width),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         alignment: Alignment.center,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isLoading ? AppColors.textSecondary : AppColors.primary,
+            color: isLoading ? context.colors.textSecondary : AppColors.primary,
           ),
         ),
       );
@@ -93,7 +93,7 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
   @override
   Widget build(BuildContext context) => Container(
         decoration: BoxDecoration(
-          color: AppColors.bgDefault,
+          color: context.colors.bgDefault,
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
         padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.md),
@@ -156,7 +156,7 @@ class FilterPopupItem extends StatelessWidget {
               value.toString(),
               style: TextStyle(
                 fontSize: AppTypography.title,
-                color: _selected ? AppColors.primary : AppColors.textPrimary,
+                color: _selected ? AppColors.primary : context.colors.textPrimary,
               ),
             ),
             if (value is World && worldAmount != null)
@@ -164,7 +164,7 @@ class FilterPopupItem extends StatelessWidget {
                 ' [${worldAmount!(value as World)}]',
                 style: TextStyle(
                   fontSize: AppTypography.title,
-                  color: _selected ? AppColors.primary : AppColors.textSecondary,
+                  color: _selected ? AppColors.primary : context.colors.textSecondary,
                 ),
               ),
             Flexible(child: Container()),

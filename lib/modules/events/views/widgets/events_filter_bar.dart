@@ -35,7 +35,7 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
   Widget build(BuildContext context) => Obx(
         () => Container(
           decoration: BoxDecoration(
-            color: AppColors.bgDefault,
+            color: context.colors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.card),
           ),
           padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.md, AppSpacing.sm, AppSpacing.sm),
@@ -107,7 +107,7 @@ class _EventsFilterBarState extends State<EventsFilterBar> {
           style: TextStyle(
             fontSize: AppTypography.title,
             color:
-                value == selected ? AppColors.primary : AppColors.textPrimary,
+                value == selected ? AppColors.primary : context.colors.textPrimary,
           ),
         ),
       );

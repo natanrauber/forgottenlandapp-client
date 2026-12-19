@@ -31,7 +31,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
         width: 200,
         padding: EdgeInsets.all(AppSpacing.sm),
         decoration: BoxDecoration(
-          color: AppColors.bgDefault,
+          color: context.colors.bgDefault,
           borderRadius: BorderRadius.circular(AppRadius.card),
         ),
         child: Column(
@@ -69,13 +69,13 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
         height: 45,
         enabled: item.enabled,
         onTap: item.onTap,
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
           border: Border.all(
             width: 2,
-            color: AppColors.textSecondary.withValues(alpha: 0.25),
+            color: context.colors.textSecondary.withValues(alpha: 0.25),
           ),
         ),
         child: Row(
@@ -86,7 +86,7 @@ class _FeaturesMenuState extends State<FeaturesMenu> {
               child: Icon(
                 item.icon,
                 size: 22 + item.resizeBy,
-                color: item.enabled ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
+                color: item.enabled ? AppColors.primary : context.colors.textSecondary.withValues(alpha: 0.5),
               ),
             ),
             SizedBox(width: AppSpacing.xs),

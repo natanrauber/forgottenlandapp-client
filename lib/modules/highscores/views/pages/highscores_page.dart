@@ -163,8 +163,8 @@ class _HighscoresPageState extends State<HighscoresPage> {
         margin: const EdgeInsets.only(top: AppSpacing.xl, bottom: 30),
         child: SelectableText.rich(
           TextSpan(
-            style: const TextStyle(
-              color: AppColors.textPrimary,
+            style: TextStyle(
+              color: context.colors.textPrimary,
             ),
             children: <InlineSpan>[
               //

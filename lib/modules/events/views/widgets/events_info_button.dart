@@ -23,7 +23,7 @@ class EventsInfoButton extends StatelessWidget {
                 width: 28,
                 height: 22,
                 child: Icon(Icons.info_outline,
-                    size: size, color: AppColors.textSecondary),
+                    size: size, color: context.colors.textSecondary),
               ),
             ),
           ),

@@ -33,13 +33,13 @@ class AboutPage extends StatelessWidget {
 
                   const SizedBox(height: 30),
 
-                  _text(
+                  _text(context,
                     'We live and fight for a forgotten land, where the first mysteries intrigued the first warriors. In time, many have left us, entering the depths of oblivion forever. Through this union, we forge eternal alliances, where we insert our name in history.',
                   ),
 
                   // const SizedBox(height: 20),
 
-                  // _text(
+                  // _text(context,
                   //   'The guild was founded on Calmera on Apr 14 2020. It is currently active and always open for applications.',
                   // ),
 
@@ -55,12 +55,12 @@ class AboutPage extends StatelessWidget {
         ),
       );
 
-  Widget _text(String text) => Padding(
+  Widget _text(BuildContext context, String text) => Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.legacy3),
         child: SelectableText(
           text,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.justify,
         ),
@@ -83,8 +83,8 @@ class AboutPage extends StatelessWidget {
   //         'https://www.tibia.com/community/?subtopic=guilds&page=view&GuildName=Forgotten+Land',
   //       ),
   //       padding: const EdgeInsets.all(12),
-  //       color: AppColors.bgPaper,
-  //       hoverColor: AppColors.bgHover,
+  //       color: context.colors.bgPaper,
+  //       hoverColor: context.colors.bgHover,
   //       decoration: BoxDecoration(
   //         borderRadius: BorderRadius.circular(AppRadius.panel),
   //       ),

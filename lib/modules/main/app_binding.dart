@@ -18,7 +18,6 @@ import '../events/controllers/events_controller.dart';
 import '../live_streams/controllers/live_streams_controller.dart';
 import '../npcs/controllers/npcs_controller.dart';
 import '../settings/controllers/settings_controller.dart';
-import 'app_controller.dart';
 
 class AppBinding implements Bindings {
   final IDatabaseClient _databaseClient = MySupabaseClient(
@@ -29,7 +28,6 @@ class AppBinding implements Bindings {
 
   @override
   void dependencies() {
-    Get.put(AppController());
     Get.put(UserController(_httpClient));
     Get.put(HomeController(_httpClient));
     Get.put(CharacterController(_httpClient));

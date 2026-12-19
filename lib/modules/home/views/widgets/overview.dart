@@ -84,13 +84,13 @@ class _OverviewWidgetState extends State<OverviewWidget> {
             height: 154,
             onTap: widget.onTap,
             alignment: Alignment.centerLeft,
-            color: widget.isLoading || widget.isEmpty ? AppColors.bgPaper : Colors.transparent,
-            hoverColor: AppColors.bgHover,
+            color: widget.isLoading || widget.isEmpty ? context.colors.bgPaper : Colors.transparent,
+            hoverColor: context.colors.bgHover,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(9),
               border: Border.all(
                 width: 2,
-                color: AppColors.textSecondary.withValues(alpha: 0.25),
+                color: context.colors.textSecondary.withValues(alpha: 0.25),
               ),
             ),
             child: Builder(
@@ -105,7 +105,6 @@ class _OverviewWidgetState extends State<OverviewWidget> {
       );
 
   Widget _emptyBuilder() => EmptyState(leading: Image.asset('assets/creatures/skeleton.gif'));
-
   Widget _loading() => Center(
         child: Container(
           height: 150,
@@ -149,8 +148,8 @@ class _OverviewWidgetState extends State<OverviewWidget> {
 
   Widget _item(int index, OverviewRow row) => Container(
         height: 30,
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.legacy3, horizontal: AppSpacing.md),
-        color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+        padding: EdgeInsets.symmetric(vertical: AppSpacing.legacy3, horizontal: AppSpacing.md),
+        color: index.isOdd ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
         child: Column(
           children: <Widget>[
             Expanded(
@@ -184,7 +183,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         style: TextStyle(
           fontSize: AppTypography.body,
           height: 17 / 11,
-          color: item.isOnline ? Colors.transparent : AppColors.textSecondary.withValues(alpha: 0.5),
+          color: item.isOnline ? Colors.transparent : context.colors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 
@@ -198,7 +197,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         style: TextStyle(
           fontSize: AppTypography.body,
           height: 17 / 11,
-          color: AppColors.textSecondary.withValues(alpha: 0.5),
+          color: context.colors.textSecondary.withValues(alpha: 0.5),
         ),
       );
 
@@ -238,7 +237,7 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         children: <Widget>[
           Container(
             decoration: BoxDecoration(
-              color: AppColors.bgDefault,
+              color: context.colors.bgDefault,
               borderRadius: BorderRadius.circular(3),
             ),
           ),

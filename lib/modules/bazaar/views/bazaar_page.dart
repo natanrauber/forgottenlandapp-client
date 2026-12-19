@@ -73,10 +73,10 @@ class _BazaarPageState extends State<BazaarPage> {
           height: 110,
           width: 110,
           padding: const EdgeInsets.all(30),
-          child: const Icon(
+          child: Icon(
             Icons.refresh,
             size: 50,
-            color: AppColors.bgPaper,
+            color: context.colors.bgPaper,
           ),
         ),
       );

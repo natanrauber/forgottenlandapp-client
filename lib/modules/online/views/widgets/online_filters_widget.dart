@@ -21,7 +21,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   Widget build(BuildContext context) => Obx(
         () => Container(
           decoration: BoxDecoration(
-            color: AppColors.bgDefault,
+            color: context.colors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.panel),
           ),
           child: Column(
@@ -158,8 +158,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           child: Text(
             _selectedFiltersText,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
+            style: TextStyle(
+              color: context.colors.textSecondary,
             ),
           ),
         ),
@@ -184,8 +184,8 @@ class _OnlineFiltersState extends State<OnlineFilters> {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: Text(
           _amountText,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
+          style: TextStyle(
+            color: context.colors.textSecondary,
           ),
         ),
       );

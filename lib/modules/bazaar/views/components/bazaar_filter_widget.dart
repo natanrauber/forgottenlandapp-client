@@ -25,7 +25,7 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   Widget build(BuildContext context) => Obx(
         () => Container(
           decoration: BoxDecoration(
-            color: AppColors.bgDefault,
+            color: context.colors.bgDefault,
             borderRadius: BorderRadius.circular(AppRadius.panel),
           ),
           child: Column(
@@ -167,8 +167,8 @@ class _BazaarFiltersState extends State<BazaarFilters> {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           child: Text(
             _selectedFiltersText,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
+            style: TextStyle(
+              color: context.colors.textSecondary,
             ),
           ),
         ),
@@ -193,9 +193,9 @@ class _BazaarFiltersState extends State<BazaarFilters> {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         child: Text(
           _amountText,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.body,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
         ),
       );

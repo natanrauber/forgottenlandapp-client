@@ -58,16 +58,16 @@ class _CharacterPageState extends State<CharacterPage> {
         onTap: _search,
         height: 48,
         alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         child: Text(
           'Search',
           style: TextStyle(
-            color: characterCtrl.isLoading.value ? AppColors.textSecondary : AppColors.primary,
+            color: characterCtrl.isLoading.value ? context.colors.textSecondary : AppColors.primary,
           ),
         ),
       );
@@ -83,7 +83,7 @@ class _CharacterPageState extends State<CharacterPage> {
         margin: const EdgeInsets.only(top: AppSpacing.lg),
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl, vertical: 40),
         decoration: BoxDecoration(
-          color: AppColors.bgPaper,
+          color: context.colors.bgPaper,
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),
         alignment: Alignment.center,
@@ -101,11 +101,11 @@ class _CharacterPageState extends State<CharacterPage> {
               style: TextStyle(fontSize: AppTypography.bodyLarge),
             ),
             const SizedBox(height: AppSpacing.xs),
-            const Text(
+            Text(
               'Type a character name above to see their information.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: AppColors.textSecondary,
+                color: context.colors.textSecondary,
               ),
             ),
           ],
@@ -161,7 +161,7 @@ class _CharacterPageState extends State<CharacterPage> {
               physics: const NeverScrollableScrollPhysics(),
               itemCount: list.length,
               itemBuilder: (_, int index) => ColoredBox(
-                color: index.isOdd ? AppColors.bgPaper : AppColors.bgPaper.withValues(alpha: 0.5),
+                color: index.isOdd ? context.colors.bgPaper : context.colors.bgPaper.withValues(alpha: 0.5),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -174,10 +174,10 @@ class _CharacterPageState extends State<CharacterPage> {
                       Flexible(
                         flex: _flex,
                         child: Container(
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             border: Border(
                               left: BorderSide(
-                                color: AppColors.bgDefault,
+                                color: context.colors.bgDefault,
                               ),
                             ),
                           ),
@@ -220,10 +220,10 @@ class _CharacterPageState extends State<CharacterPage> {
         alignment: Alignment.centerLeft,
         child: BetterText(
           text,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: AppTypography.subtitle,
             height: 16 / 13,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
           hyperlink: hyperlink,
         ),
@@ -383,8 +383,8 @@ class _CharacterPageState extends State<CharacterPage> {
         ),
         padding: const EdgeInsets.all(AppSpacing.md),
         margin: const EdgeInsets.only(top: 25),
-        color: AppColors.bgPaper,
-        hoverColor: AppColors.bgHover,
+        color: context.colors.bgPaper,
+        hoverColor: context.colors.bgHover,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.panel),
         ),

@@ -176,11 +176,11 @@ class _AppPageState extends State<AppPage> {
           children: <Widget>[
             SelectableText.rich(
               TextSpan(
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: AppTypography.bodyLarge,
                   height: 1.5,
                   fontWeight: FontWeight.w200,
-                  color: AppColors.textSecondary,
+                  color: context.colors.textSecondary,
                 ),
                 children: <InlineSpan>[
                   //
@@ -223,7 +223,7 @@ class _AppPageState extends State<AppPage> {
         topLeft: Radius.circular(borderRadius),
         topRight: Radius.circular(borderRadius),
       ),
-      color: AppColors.bgDefault,
+      color: context.colors.bgDefault,
     );
   }
 

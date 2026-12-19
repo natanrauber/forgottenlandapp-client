@@ -5,13 +5,19 @@ import 'package:get/get.dart';
 
 import 'core/routes.dart';
 import 'modules/main/app_binding.dart';
+import 'modules/main/app_controller.dart';
 
 class ForgottenLand extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => GetMaterialApp(
+  Widget build(BuildContext context) {
+    final AppController appCtrl = Get.find<AppController>();
+    return Obx(
+      () => GetMaterialApp(
         title: 'Forgotten Land',
         debugShowCheckedModeBanner: false,
-        theme: appTheme(),
+        theme: appTheme(Brightness.light),
+        darkTheme: appTheme(Brightness.dark),
+        themeMode: appCtrl.isLightTheme.value ? ThemeMode.light : ThemeMode.dark,
         initialRoute: Routes.splash.name,
         initialBinding: AppBinding(),
         getPages: Routes.getPages(),
@@ -23,5 +29,7 @@ class ForgottenLand extends StatelessWidget {
             PointerDeviceKind.unknown,
           },
         ),
-      );
+      ),
+    );
+  }
 }

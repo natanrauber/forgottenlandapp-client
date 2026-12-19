@@ -6,9 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:forgottenlandapp_designsystem/designsystem.dart';
 import 'package:forgottenlandapp_utils/utils.dart';
+import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'firebase_options.dart';
+import 'modules/main/app_controller.dart';
 import 'forgotten_land.dart';
 
 final List<EnvVar> _required = <EnvVar>[
@@ -32,6 +34,8 @@ Future<void> main() async {
   final PackageInfo packageInfo = await PackageInfo.fromPlatform();
   appVersion = '${packageInfo.version}+${packageInfo.buildNumber}';
   await _initializeFirebase();
+  final AppController appCtrl = Get.put(AppController(), permanent: true);
+  await appCtrl.loadTheme();
   runApp(ForgottenLand());
 }
 

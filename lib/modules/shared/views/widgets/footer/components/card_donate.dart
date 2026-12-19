@@ -30,15 +30,15 @@ class _CardDonateState extends State<CardDonate> {
   BoxDecoration get _decoration => BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.panel),
         border: Border.all(
-          color: AppColors.bgPaper,
+          color: context.colors.bgPaper,
         ),
       );
 
   Widget _body() => SelectableText.rich(
         TextSpan(
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.w200,
-            color: AppColors.textSecondary,
+            color: context.colors.textSecondary,
           ),
           children: <InlineSpan>[
             //
