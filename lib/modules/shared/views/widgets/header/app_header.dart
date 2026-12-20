@@ -36,6 +36,7 @@ class _AppHeaderState extends State<AppHeader> {
         leading: const AccountButton(),
         actions: <Widget>[
           Obx(() => ThemeSwitch(isLight: appCtrl.isLightTheme.value, onChanged: appCtrl.setLightTheme)),
+          const SizedBox(width: AppSpacing.md),
           ShareButton(
             screenshotCtrl: widget.screenshotCtrl,
           ),

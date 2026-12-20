@@ -73,8 +73,8 @@ class FeatureButtons {
         enabled: _isEnabled('Highscores'),
         name: 'Exp\ngained',
         shortName: 'Exp gained',
-        icon: CupertinoIcons.chart_bar_square_fill,
-        resizeBy: -4,
+        icon: CupertinoIcons.bolt_fill,
+        resizeBy: -2,
         onTap: () {
           final String timeframe = highscoresCtrl.timeframe.value.toLowerCase().replaceAll(' ', '');
           return Get.toNamed<dynamic>('${Routes.highscores.name}/experiencegained/$timeframe');
@@ -135,8 +135,8 @@ class FeatureButtons {
   GridButtonModel _books() => GridButtonModel(
         enabled: _isEnabled('Books'),
         name: 'Books',
-        icon: CupertinoIcons.book_fill,
-        resizeBy: -2,
+        icon: CupertinoIcons.book_circle_fill,
+        resizeBy: -4,
         onTap: () => Get.toNamed<dynamic>(Routes.books.name),
       );
 
