@@ -112,7 +112,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
 
   Widget _searchBar() => CustomTextField(
         loading: highscoresCtrl.isLoading.isTrue,
-        label: 'Search',
+        label: 'Search', primary: true,
         controller: highscoresCtrl.searchController,
         onEditingComplete: _search,
       );
@@ -124,7 +124,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
   }
 
   Widget _searchButton() => FilterActionButton(
-        label: 'Search',
+        label: 'Search', primary: true,
         onTap: _search,
         width: (filterDropdownWidth(context) - 10) / 2,
         isLoading: highscoresCtrl.isLoading.value,

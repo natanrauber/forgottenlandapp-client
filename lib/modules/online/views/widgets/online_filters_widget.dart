@@ -117,7 +117,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
   Widget _searchBar() => CustomTextField(
         loading: onlineCtrl.isLoading.isTrue,
-        label: 'Search',
+        label: 'Search', primary: true,
         controller: onlineCtrl.searchController,
         onEditingComplete: _search,
       );
@@ -129,7 +129,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
   }
 
   Widget _searchButton() => FilterActionButton(
-      label: 'Search', onTap: _search, width: (filterDropdownWidth(context) - 10) / 2, isLoading: onlineCtrl.isLoading.value);
+      label: 'Search', primary: true, onTap: _search, width: (filterDropdownWidth(context) - 10) / 2, isLoading: onlineCtrl.isLoading.value);
 
   Widget _clearButton() => FilterActionButton(
       label: 'Clear',

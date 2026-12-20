@@ -120,7 +120,7 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
   Widget _searchBar() => CustomTextField(
         loading: bazaarCtrl.isLoading.isTrue,
-        label: 'Search',
+        label: 'Search', primary: true,
         controller: bazaarCtrl.searchController,
         onEditingComplete: _search,
       );
@@ -132,7 +132,7 @@ class _BazaarFiltersState extends State<BazaarFilters> {
   }
 
   Widget _searchButton() => FilterActionButton(
-        label: 'Search',
+        label: 'Search', primary: true,
         onTap: _search,
         width: (filterDropdownWidth(context) - 10) / 2,
         isLoading: bazaarCtrl.isLoading.value,

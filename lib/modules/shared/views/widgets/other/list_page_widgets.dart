@@ -106,7 +106,7 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
             ],
             CustomTextField(
               loading: widget.loading,
-              label: 'Search',
+              label: 'Search', primary: true,
               controller: widget.controller,
               onChanged: (_) {
                 _timer?.cancel();
