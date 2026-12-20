@@ -53,22 +53,10 @@ class _CharacterPageState extends State<CharacterPage> {
     characterCtrl.searchCharacter();
   }
 
-  Widget _searchButton() => ClickableContainer(
+  Widget _searchButton() => PrimaryButton(
+        text: 'Search',
         onTap: _search,
-        height: AppSize.control,
-        alignment: Alignment.center,
-        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        color: context.colors.bgPaper,
-        hoverColor: context.colors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.panel),
-        ),
-        child: Text(
-          'Search',
-          style: TextStyle(
-            color: characterCtrl.isLoading.value ? context.colors.textSecondary : AppColors.primary,
-          ),
-        ),
+        isLoading: characterCtrl.isLoading.value,
       );
 
   Widget _body() {
