@@ -31,6 +31,7 @@ class _ShareButtonState extends State<ShareButton> {
           color: context.colors.bgPaper,
           icon: const Icon(
             CupertinoIcons.share,
+            size: AppIconSize.xxl,
             color: AppColors.bgDefault,
           ),
           itemBuilder: (_) => <PopupMenuEntry<Widget>>[

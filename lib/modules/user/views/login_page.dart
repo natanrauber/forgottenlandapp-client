@@ -207,6 +207,7 @@ class _LoginPageState extends State<LoginPage> {
               },
               child: const Icon(
                 CupertinoIcons.doc_on_doc,
+                size: AppIconSize.xxl,
               ),
             ),
           ),

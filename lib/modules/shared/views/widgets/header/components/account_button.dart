@@ -21,6 +21,7 @@ class _AccountButtonState extends State<AccountButton> {
             padding: EdgeInsets.only(left: AppSpacing.compact),
             child: Icon(
               CupertinoIcons.person_fill,
+              size: AppIconSize.xxl,
               color: AppColors.bgDefault,
             ),
           ),

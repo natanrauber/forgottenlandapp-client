@@ -25,7 +25,7 @@ class FeatureButtons {
   GridButtonModel get home => GridButtonModel(
         enabled: true,
         name: 'Home',
-        icon: CupertinoIcons.home,
+        icon: CupertinoIcons.house_fill,
         onTap: () => Get.toNamed<dynamic>(Routes.home.name),
       );
 
@@ -151,7 +151,7 @@ class FeatureButtons {
   GridButtonModel _creatures() => GridButtonModel(
         enabled: _isEnabled('Creatures'),
         name: 'Creatures',
-        icon: FontAwesomeIcons.paw,
+        icon: CupertinoIcons.paw_solid,
         resizeBy: -2,
         onTap: () => Get.toNamed<dynamic>(Routes.creatures.name),
       );
