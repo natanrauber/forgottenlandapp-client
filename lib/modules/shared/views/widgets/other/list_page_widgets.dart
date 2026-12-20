@@ -35,31 +35,21 @@ class FilterActionButton extends StatelessWidget {
     required this.onTap,
     required this.width,
     required this.isLoading,
+    this.primary = false,
     this.analyticsLabel,
   });
   final String label;
   final VoidCallback? onTap;
   final double width;
   final bool isLoading;
+  final bool primary;
   final String? analyticsLabel;
   @override
-  Widget build(BuildContext context) => ClickableContainer(
-        onTap: onTap,
-        height: AppSize.control,
-        constraints: BoxConstraints(minWidth: width),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-        alignment: Alignment.center,
-        color: context.colors.bgPaper,
-        hoverColor: context.colors.bgHover,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isLoading ? context.colors.textSecondary : AppColors.primary,
-          ),
-        ),
+  Widget build(BuildContext context) => SizedBox(
+        width: width,
+        child: primary
+            ? PrimaryButton(text: label, onTap: onTap, isLoading: isLoading)
+            : SecondaryButton(text: label, onTap: onTap),
       );
 }
 
@@ -106,7 +96,7 @@ class _SearchFilterBarState extends State<SearchFilterBar> {
             ],
             CustomTextField(
               loading: widget.loading,
-              label: 'Search', primary: true,
+              label: 'Search',
               controller: widget.controller,
               onChanged: (_) {
                 _timer?.cancel();

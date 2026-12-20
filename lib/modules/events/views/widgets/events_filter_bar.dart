@@ -121,7 +121,7 @@ extension _EventsSearch on _EventsFilterBarState {
 
   Widget _searchBar() => CustomTextField(
         loading: eventsCtrl.isLoading.isTrue,
-        label: 'Search', primary: true,
+        label: 'Search',
         controller: eventsCtrl.searchController,
         onEditingComplete: _search,
       );

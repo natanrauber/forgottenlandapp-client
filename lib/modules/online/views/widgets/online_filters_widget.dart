@@ -117,7 +117,7 @@ class _OnlineFiltersState extends State<OnlineFilters> {
 
   Widget _searchBar() => CustomTextField(
         loading: onlineCtrl.isLoading.isTrue,
-        label: 'Search', primary: true,
+        label: 'Search',
         controller: onlineCtrl.searchController,
         onEditingComplete: _search,
       );

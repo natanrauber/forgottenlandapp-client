@@ -112,7 +112,7 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
 
   Widget _searchBar() => CustomTextField(
         loading: highscoresCtrl.isLoading.isTrue,
-        label: 'Search', primary: true,
+        label: 'Search',
         controller: highscoresCtrl.searchController,
         onEditingComplete: _search,
       );

@@ -120,7 +120,7 @@ class _BazaarFiltersState extends State<BazaarFilters> {
 
   Widget _searchBar() => CustomTextField(
         loading: bazaarCtrl.isLoading.isTrue,
-        label: 'Search', primary: true,
+        label: 'Search',
         controller: bazaarCtrl.searchController,
         onEditingComplete: _search,
       );
