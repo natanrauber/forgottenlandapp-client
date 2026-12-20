@@ -135,8 +135,8 @@ class FeatureButtons {
   GridButtonModel _books() => GridButtonModel(
         enabled: _isEnabled('Books'),
         name: 'Books',
-        icon: CupertinoIcons.book_circle_fill,
-        resizeBy: -4,
+        icon: CupertinoIcons.book_fill,
+        resizeBy: 2,
         onTap: () => Get.toNamed<dynamic>(Routes.books.name),
       );
 
