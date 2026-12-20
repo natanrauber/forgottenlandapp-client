@@ -24,7 +24,7 @@ class _CharacterPageState extends State<CharacterPage> {
           body: Column(
             children: <Widget>[
               Container(
-                height: AppSize.control,
+                height: AppSize.control + AppSpacing.compact,
                 padding: const EdgeInsets.only(top: AppSpacing.compact),
                 child: Row(
                   children: <Widget>[

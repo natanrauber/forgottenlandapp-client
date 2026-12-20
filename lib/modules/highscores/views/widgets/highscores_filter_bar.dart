@@ -39,8 +39,10 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
               const SizedBox(height: AppSpacing.sm),
 
               SizedBox(
-                height: AppSize.control,
-                child: ListView(
+                height: AppSize.control + AppSpacing.compact,
+                child: ScrollFade(
+                  builder: (ScrollController controller) => ListView(
+                  controller: controller,
                   padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.compact, AppSpacing.sm, 0),
                   scrollDirection: Axis.horizontal,
                   shrinkWrap: true,
@@ -54,13 +56,14 @@ class _HighscoresFilterBarState extends State<HighscoresFilterBar> {
                     _pvpType(),
                     _worldType(),
                   ],
+                  ),
                 ),
               ),
 
               const SizedBox(height: AppSpacing.xs),
 
               Container(
-                height: AppSize.control,
+                height: AppSize.control + AppSpacing.compact,
                 padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.compact, AppSpacing.sm, 0),
                 child: Row(
                   children: <Widget>[

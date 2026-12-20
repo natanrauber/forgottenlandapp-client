@@ -45,8 +45,10 @@ class FilterActionButton extends StatelessWidget {
   final bool primary;
   final String? analyticsLabel;
   @override
-  Widget build(BuildContext context) => SizedBox(
-        width: width,
+  // width is a minimum: DS padding + label may need more, and the
+  // button must grow instead of wrapping its label.
+  Widget build(BuildContext context) => ConstrainedBox(
+        constraints: BoxConstraints(minWidth: width),
         child: primary
             ? PrimaryButton(text: label, onTap: onTap, isLoading: isLoading)
             : SecondaryButton(text: label, onTap: onTap),
