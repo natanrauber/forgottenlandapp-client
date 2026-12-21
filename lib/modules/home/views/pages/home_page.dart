@@ -53,6 +53,7 @@ class _HomePageState extends State<HomePage> {
           Expanded(
             child: Column(
               children: <Widget>[
+                const OverviewCalendar(spacing: 16),
                 OverviewExpgain(),
                 const SizedBox(height: 16, width: 16),
                 OverviewOnlinetime(),
@@ -69,6 +70,7 @@ class _HomePageState extends State<HomePage> {
   Widget _bodyNarrow() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          const OverviewCalendar(spacing: 16),
           OverviewExpgain(),
           const SizedBox(height: 16, width: 16),
           OverviewOnlinetime(),
