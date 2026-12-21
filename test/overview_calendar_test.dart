@@ -7,7 +7,7 @@ void main() {
         OverviewCalendar.visibleOn(DateTime(2026, 12, 21));
     expect(visible.length, 2);
     expect(visible[0].statusOn(DateTime(2026, 12, 21)), 'Tomorrow');
-    expect(visible[1].statusOn(DateTime(2026, 12, 21)), 'in 2 days');
+    expect(visible[1].statusOn(DateTime(2026, 12, 21)), 'In 2 days');
   });
 
   test('double XP is active Dec 23-27 and gone at the Dec 28 save', () {
