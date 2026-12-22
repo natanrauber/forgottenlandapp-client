@@ -92,7 +92,7 @@ class CalendarEvent {
       return AppColors.blue;
     }
     if (lower.contains('moon')) return AppColors.lightBlue;
-    return AppColors.orange;
+    return AppColors.green;
   }
 
   static String _label(DateTime date) =>
