@@ -17,11 +17,13 @@ class _HomePageState extends State<HomePage> {
   final OnlineController onlineCtrl = Get.find<OnlineController>();
 
   Future<void> _loadHomeData() async {
+    homeCtrl.getCalendar();
     await homeCtrl.getNews();
     homeCtrl.runTimer();
   }
 
   Future<void> _refreshHomeData() async {
+    homeCtrl.getCalendar();
     await homeCtrl.getNews();
   }
 
@@ -43,7 +45,13 @@ class _HomePageState extends State<HomePage> {
         ),
       );
 
-  Widget _bodyWide() => NewsWidget();
+  Widget _bodyWide() => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const OverviewCalendar(),
+          NewsWidget(),
+        ],
+      );
 
   Widget _bodyMedium() => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,6 +61,7 @@ class _HomePageState extends State<HomePage> {
           Expanded(
             child: Column(
               children: <Widget>[
+                const OverviewCalendar(spacing: AppSpacing.lg),
                 OverviewExpgain(),
                 const SizedBox(height: AppSpacing.lg, width: 16),
                 OverviewOnlinetime(),
@@ -69,6 +78,7 @@ class _HomePageState extends State<HomePage> {
   Widget _bodyNarrow() => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
+          const OverviewCalendar(spacing: AppSpacing.lg),
           OverviewExpgain(),
           const SizedBox(height: AppSpacing.lg, width: 16),
           OverviewOnlinetime(),
