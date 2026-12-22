@@ -2,7 +2,7 @@ name: forgottenland
 description: Forgotten Land App
 publish_to: "none"
 
-version: 26.12.18+1
+version: 26.12.22+1
 
 environment:
   sdk: "3.6.0"
@@ -15,7 +15,7 @@ dependencies:
   forgottenlandapp_designsystem:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-designsystem"
-      ref: events
+      ref: master
   forgottenlandapp_models:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-models"
