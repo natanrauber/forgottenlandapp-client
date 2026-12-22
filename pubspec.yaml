@@ -15,7 +15,7 @@ dependencies:
   forgottenlandapp_designsystem:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-designsystem"
-      ref: feature/events-calendar
+      ref: events
   forgottenlandapp_models:
     git:
       url: "https://github.com/natanrauber/forgottenlandapp-models"
