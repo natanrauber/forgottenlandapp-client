@@ -9,6 +9,7 @@ import '../../../core/controller.dart';
 import '../../../core/routes.dart';
 import '../../../main.dart';
 import '../../events/models/event_entry.dart';
+import '../models/calendar_event.dart';
 
 class HomeController extends Controller {
   HomeController(this.httpClient);
@@ -23,6 +24,7 @@ class HomeController extends Controller {
   RxList<HighscoresEntry> overviewExperience = <HighscoresEntry>[].obs;
   RxList<HighscoresEntry> overviewOnline = <HighscoresEntry>[].obs;
   RxList<EventEntry> latestEvents = <EventEntry>[].obs;
+  RxList<CalendarEvent> calendarEvents = <CalendarEvent>[].obs;
   RxBool isLoadingLatestEvents = false.obs;
 
   Timer? timerOverview;
@@ -42,6 +44,29 @@ class HomeController extends Controller {
 
     isLoading.value = false;
     return response;
+  }
+
+  /// Official Tibia events from the FL API daily cache of the
+  /// Tibia.com event calendar. Empty (card hidden) until the API
+  /// serves data; never hardcoded dates.
+  Future<void> getCalendar() async {
+    try {
+      final MyHttpResponse response = await httpClient
+          .get('${env[EnvVar.pathForgottenLandApi]}/calendar');
+      final dynamic data = response.dataAsMap['data'];
+      if (response.success && data is Map<String, dynamic>) {
+        final dynamic list = data['events'];
+        if (list is List<dynamic>) {
+          calendarEvents.value = list
+              .whereType<Map<String, dynamic>>()
+              .map(CalendarEvent.fromJson)
+              .where((CalendarEvent e) => e.name.isNotEmpty)
+              .toList();
+        }
+      }
+    } catch (e) {
+      customPrint(e, color: PrintColor.red);
+    }
   }
 
   Future<MyHttpResponse> getOverview() async {
