@@ -17,11 +17,13 @@ class _HomePageState extends State<HomePage> {
   final OnlineController onlineCtrl = Get.find<OnlineController>();
 
   Future<void> _loadHomeData() async {
+    homeCtrl.getCalendar();
     await homeCtrl.getNews();
     homeCtrl.runTimer();
   }
 
   Future<void> _refreshHomeData() async {
+    homeCtrl.getCalendar();
     await homeCtrl.getNews();
   }
 
