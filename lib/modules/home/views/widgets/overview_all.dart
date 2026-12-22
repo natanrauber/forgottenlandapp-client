@@ -43,7 +43,6 @@ class _OverviewAllState extends State<OverviewAll> {
             children: <Widget>[
               _sinceServerSave(),
               const SizedBox(height: 12),
-              const OverviewCalendar(),
               OverviewExpgain(),
               const SizedBox(height: 12),
               OverviewOnlinetime(),

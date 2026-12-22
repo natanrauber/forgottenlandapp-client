@@ -43,7 +43,13 @@ class _HomePageState extends State<HomePage> {
         ),
       );
 
-  Widget _bodyWide() => NewsWidget();
+  Widget _bodyWide() => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const OverviewCalendar(),
+          NewsWidget(),
+        ],
+      );
 
   Widget _bodyMedium() => Row(
         crossAxisAlignment: CrossAxisAlignment.start,
