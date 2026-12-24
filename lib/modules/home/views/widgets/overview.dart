@@ -41,6 +41,7 @@ class OverviewWidget extends StatefulWidget {
     this.topValue,
     this.titleTrailing,
     this.customRows,
+    this.hasError = false,
   });
 
   final bool isEnabled;
@@ -57,6 +58,8 @@ class OverviewWidget extends StatefulWidget {
   // Rows that are not HighscoresEntry (e.g. Latest events) reuse the
   // same item builder/spacing; only the leading widget is dedicated.
   final List<OverviewRow>? customRows;
+  // Overview fetch failed: empty means error/retry, not waiting.
+  final bool hasError;
   bool get isEmpty => customRows?.isEmpty ?? list.isEmpty;
 
   @override
@@ -119,19 +122,9 @@ class _OverviewWidgetState extends State<OverviewWidget> {
         ),
       );
 
-  Widget _emptyBuilder() => Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: <Widget>[
-          Image.asset('assets/creatures/skeleton.gif'),
-          const SizedBox(width: 10),
-          const Text(
-            'Waiting for data...',
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
+  Widget _emptyBuilder() => EmptyState(
+        message: widget.hasError ? "Couldn't load data. Tap to retry." : 'Waiting for data...',
+        leading: Image.asset('assets/creatures/skeleton.gif'),
       );
 
   Widget _loading() => Center(
