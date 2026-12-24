@@ -68,15 +68,20 @@ class _OverviewOnlineState extends State<OverviewOnline> {
       );
 
   Widget _reloadButton() => Center(
-        child: Container(
-          height: 125,
-          width: 125,
-          padding: const EdgeInsets.all(42.5),
-          child: Icon(
-            Icons.refresh,
-            size: 40,
-            color: AppColors.textSecondary.withValues(alpha: 0.5),
-          ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Icon(
+              Icons.refresh,
+              size: 40,
+              color: AppColors.textSecondary.withValues(alpha: 0.5),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              homeCtrl.hasOverviewError.value ? "Couldn't load data. Tap to retry." : 'Waiting for data...',
+              style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+            ),
+          ],
         ),
       );
 

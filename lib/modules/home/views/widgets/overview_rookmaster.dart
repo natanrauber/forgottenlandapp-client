@@ -18,6 +18,7 @@ class _OverviewRookmasterState extends State<OverviewRookmaster> {
   Widget build(BuildContext context) => Obx(
         () => OverviewWidget(
           isEnabled: !homeCtrl.isLoadingOverview.value,
+          hasError: homeCtrl.hasOverviewError.value,
           isLoading: homeCtrl.isLoadingOverview.value && homeCtrl.overviewRookmaster.isEmpty,
           title: 'Rook Master',
           onTap: _onTap,

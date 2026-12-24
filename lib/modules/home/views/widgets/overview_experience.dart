@@ -18,6 +18,7 @@ class _OverviewExperienceState extends State<OverviewExperience> {
   Widget build(BuildContext context) => Obx(
         () => OverviewWidget(
           isEnabled: !homeCtrl.isLoadingOverview.value,
+          hasError: homeCtrl.hasOverviewError.value,
           isLoading: homeCtrl.isLoadingOverview.value && homeCtrl.overviewExperience.isEmpty,
           title: 'Top level',
           onTap: _onTap,

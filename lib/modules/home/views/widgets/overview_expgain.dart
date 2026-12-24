@@ -21,6 +21,7 @@ class _OverviewExpgainState extends State<OverviewExpgain> {
   Widget build(BuildContext context) => Obx(
         () => OverviewWidget(
           isEnabled: !homeCtrl.isLoadingOverview.value,
+          hasError: homeCtrl.hasOverviewError.value,
           isLoading: homeCtrl.isLoadingOverview.value && homeCtrl.overviewExpgain.isEmpty,
           title: 'Exp gained',
           onTap: _onTap,
