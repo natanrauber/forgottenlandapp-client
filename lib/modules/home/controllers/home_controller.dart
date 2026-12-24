@@ -17,6 +17,10 @@ class HomeController extends Controller {
   final IHttpClient httpClient;
 
   RxBool isLoadingOverview = false.obs;
+  // True when the last overview fetch failed (API error, or a partial
+  // payload with every Supabase-backed list empty). Widgets show a
+  // retry state instead of indefinite 'Waiting for data...'.
+  RxBool hasOverviewError = false.obs;
   RxList<News> news = <News>[].obs;
   RxList<HighscoresEntry> overviewExpgain = <HighscoresEntry>[].obs;
   RxList<HighscoresEntry> overviewOnlinetime = <HighscoresEntry>[].obs;
@@ -87,6 +91,7 @@ class HomeController extends Controller {
     final MyHttpResponse response = await httpClient
         .get('${env[EnvVar.pathForgottenLandApi]}/highscores/overview');
 
+    hasOverviewError.value = !response.success;
     if (response.success) {
       final Overview overview = Overview.fromJson(
         (response.dataAsMap['data'] as Map<String, dynamic>?) ??
@@ -107,6 +112,14 @@ class HomeController extends Controller {
       final Map<String, dynamic> data =
           (response.dataAsMap['data'] as Map<String, dynamic>?) ??
               <String, dynamic>{};
+      // Against an API that still returns a partial 200 when every
+      // Supabase source is down: experience (TibiaData) present but all
+      // Supabase-backed lists empty is an outage, not empty data.
+      hasOverviewError.value = overview.experiencegained.isEmpty &&
+          overview.onlinetime.isEmpty &&
+          overview.rookmaster.isEmpty &&
+          overview.online.isEmpty &&
+          overview.events.isEmpty;
       if (data.containsKey('events')) {
         latestEvents.value =
             overview.events.map(EventEntry.fromJson).take(5).toList();
