@@ -38,6 +38,7 @@ class _OverviewEventsState extends State<OverviewEvents> {
         }
         return OverviewWidget(
           isEnabled: !homeCtrl.isLoadingOverview.value,
+          hasError: homeCtrl.hasOverviewError.value,
           isLoading:
               homeCtrl.isLoadingOverview.value && homeCtrl.latestEvents.isEmpty,
           title: 'Latest events',
